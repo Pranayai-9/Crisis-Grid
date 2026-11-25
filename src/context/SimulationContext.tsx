@@ -15,7 +15,15 @@ import {
   IncidentStatus,
   HistoricalWeatherPoint,
   HistoricalWaterLevelPoint,
-  SimulationTimelineEvent
+  SimulationTimelineEvent,
+  SimulationMode,
+  SimulationSnapshot,
+  Warehouse,
+  BridgeInfrastructure,
+  DrainageInfrastructure,
+  FloodSimulationInputs,
+  HydrologicalTelemetry,
+  FloodSimulationPreset
 } from '../types';
 import {
   INITIAL_ZONES,
@@ -30,7 +38,10 @@ import {
   INITIAL_DECISION_LOG,
   HISTORICAL_WEATHER_OBSERVATIONS,
   HISTORICAL_WATER_OBSERVATIONS,
-  SIMULATION_TIMELINE_STAGES
+  SIMULATION_TIMELINE_STAGES,
+  INITIAL_WAREHOUSES,
+  INITIAL_BRIDGES,
+  INITIAL_DRAINAGE_NODES
 } from '../data/mockData';
 import {
   updateZonePriorities,
@@ -39,6 +50,18 @@ import {
   generatePrimaryRecommendation,
   OptimizationResult
 } from '../simulation/engine';
+import { buildCanonicalSnapshots } from '../simulation/snapshots';
+import {
+  calculateHydrologicalTelemetry,
+  calculateDynamicRoadStates,
+  calculateDynamicBridgeStates,
+  DEFAULT_FLOOD_INPUTS,
+  FLOOD_SIMULATION_PRESETS
+} from '../simulation/hydrology';
+import { checkBackendHealth } from '../services/apiClient';
+import { simulationApi, BackendSimulationState } from '../services/simulationApi';
+import { riskApi, RiskRankingResponse } from '../services/riskApi';
+import { dispatchApi, DispatchOptimizationResponse } from '../services/dispatchApi';
 
 export interface AlertNotification {
   id: string;
@@ -50,6 +73,31 @@ export interface AlertNotification {
 }
 
 interface SimulationContextType {
+  currentMode: SimulationMode;
+  setSimulationMode: (mode: SimulationMode) => void;
+  snapshots: SimulationSnapshot[];
+  activeSnapshot: SimulationSnapshot;
+  replayIndex: number;
+  setReplayIndex: (index: number) => void;
+  replayIsPlaying: boolean;
+  replaySpeed: 1 | 2 | 4;
+  setReplaySpeed: (speed: 1 | 2 | 4) => void;
+  toggleReplayPlay: () => void;
+  nextReplayStep: () => void;
+  prevReplayStep: () => void;
+  jumpToReplaySnapshot: (index: number) => void;
+  forkFromReplay: () => void;
+  triggerSimulationEvent: (
+    eventKey:
+      | 'CLOUDBURST'
+      | 'RIVER_BREACH'
+      | 'ROAD_BLOCK'
+      | 'ROAD_BLOCK_NH27'
+      | 'FLEET_STRAIN'
+      | 'RESOURCE_SHORTAGE'
+      | 'DEMAND_SURGE'
+      | 'REPLAN'
+  ) => void;
   zones: Zone[];
   hospitals: Hospital[];
   shelters: Shelter[];
@@ -74,6 +122,13 @@ interface SimulationContextType {
   currentRecommendation: Recommendation | null;
   optimizationResult: { baseline: OptimizationResult; crisisGrid: OptimizationResult };
   isOptimizing: boolean;
+  backendConnected: boolean;
+  backendSimulationId: string | null;
+  backendState: BackendSimulationState | null;
+  backendRisk: RiskRankingResponse | null;
+  backendDispatch: DispatchOptimizationResponse | null;
+  backendError: string | null;
+  stepBackendSimulation: (steps?: number, roadOverrides?: Record<string, number>) => Promise<void>;
   activeRoutes: RouteOption[];
   showIntroModal: boolean;
   showDemoModal: boolean;
@@ -83,6 +138,11 @@ interface SimulationContextType {
   timelineStages: SimulationTimelineEvent[];
   historicalWeather: HistoricalWeatherPoint[];
   historicalWaterLevels: HistoricalWaterLevelPoint[];
+  warehouses: Warehouse[];
+  bridges: BridgeInfrastructure[];
+  drainageNodes: DrainageInfrastructure[];
+  floodInputs: FloodSimulationInputs;
+  hydrologicalTelemetry: HydrologicalTelemetry;
   kpis: {
     activeIncidents: number;
     criticalZonesCount: number;
@@ -99,6 +159,9 @@ interface SimulationContextType {
   setActiveTab: (tab: string) => void;
   setPriorityWeights: (weights: PriorityWeights) => void;
   applyScenarioPreset: (presetId: string) => void;
+  updateFloodInputs: (inputs: Partial<FloodSimulationInputs>) => void;
+  applyFloodPreset: (presetId: string) => void;
+  runHydrologySimulation: () => void;
   updateConditionSliders: (params: {
     rainfallMultiplier?: number;
     waterLevelOffset?: number;
@@ -143,6 +206,23 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const [weatherSignals] = useState<WeatherSignal[]>(INITIAL_WEATHER_SIGNALS);
   const [forecastSeries] = useState<ForecastPoint[]>(FORECAST_SERIES);
   const [decisionLog, setDecisionLog] = useState<DecisionLogEntry[]>(INITIAL_DECISION_LOG);
+  const [warehouses] = useState<Warehouse[]>(INITIAL_WAREHOUSES);
+  const [bridges, setBridges] = useState<BridgeInfrastructure[]>(INITIAL_BRIDGES);
+  const [drainageNodes] = useState<DrainageInfrastructure[]>(INITIAL_DRAINAGE_NODES);
+
+  // Flood Simulation Inputs: Heavy Rainfall + Dam Release + Reservoir Condition + Drainage Leak
+  const [floodInputs, setFloodInputs] = useState<FloodSimulationInputs>(DEFAULT_FLOOD_INPUTS);
+
+  // Hydrological Telemetry based on multi-parameter simulation model
+  const hydrologicalTelemetry = useMemo(() => {
+    return calculateHydrologicalTelemetry(floodInputs);
+  }, [floodInputs]);
+
+  // Synchronize dynamic road and bridge states with compound hydrology model
+  useEffect(() => {
+    setRoads(prev => calculateDynamicRoadStates(prev, floodInputs, hydrologicalTelemetry));
+    setBridges(prev => calculateDynamicBridgeStates(prev, hydrologicalTelemetry));
+  }, [floodInputs, hydrologicalTelemetry]);
 
   // Simulation Controls & Modifiers
   const [rainfallMultiplier, setRainfallMultiplier] = useState(1.0);
@@ -175,16 +255,130 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const [demoStep, setDemoStep] = useState(0);
   const [showPresentationMode, setShowPresentationMode] = useState(false);
 
-  // Compute live updated zones using the engine
+  // Four Operational Modes
+  const [currentMode, setCurrentMode] = useState<SimulationMode>('LIVE_COMMAND');
+  const [snapshots, setSnapshots] = useState<SimulationSnapshot[]>(() => buildCanonicalSnapshots());
+  const [replayIndex, setReplayIndex] = useState<number>(0);
+  const [replayIsPlaying, setReplayIsPlaying] = useState<boolean>(false);
+  const [replaySpeed, setReplaySpeed] = useState<1 | 2 | 4>(1);
+
+  // Active snapshot for Mission Replay mode
+  const activeSnapshot = useMemo(() => {
+    return snapshots[replayIndex] || snapshots[0];
+  }, [snapshots, replayIndex]);
+
+  const [backendConnected, setBackendConnected] = useState<boolean>(false);
+  const [backendSimulationId, setBackendSimulationId] = useState<string | null>(null);
+  const [backendState, setBackendState] = useState<BackendSimulationState | null>(null);
+  const [backendRisk, setBackendRisk] = useState<RiskRankingResponse | null>(null);
+  const [backendDispatch, setBackendDispatch] = useState<DispatchOptimizationResponse | null>(null);
+  const [backendError, setBackendError] = useState<string | null>(null);
+
+  const syncFromBackend = useCallback(async (simId: string, stateSnapshot?: BackendSimulationState) => {
+    try {
+      const [st, rk, dp] = await Promise.all([
+        stateSnapshot ? Promise.resolve(stateSnapshot) : simulationApi.getState(simId),
+        riskApi.predict(simId),
+        dispatchApi.optimize({ simulation_id: simId })
+      ]);
+      setBackendState(st);
+      setBackendRisk(rk);
+      setBackendDispatch(dp);
+      setBackendConnected(true);
+      setBackendError(null);
+    } catch (err) {
+      setBackendError(err instanceof Error ? err.message : 'Backend sync failed');
+    }
+  }, []);
+
+  const stepBackendSimulation = useCallback(
+    async (steps = 1, roadOverrides?: Record<string, number>) => {
+      if (!backendSimulationId) return;
+      try {
+        const nextSt = await simulationApi.step(backendSimulationId, steps, roadOverrides);
+        await syncFromBackend(backendSimulationId, nextSt);
+      } catch (err) {
+        setBackendError(err instanceof Error ? err.message : 'Backend step failed');
+      }
+    },
+    [backendSimulationId, syncFromBackend]
+  );
+
+  // Initialize Python FastAPI backend session on mount
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const health = await checkBackendHealth();
+        if (!health.model_available || cancelled) return;
+        const started = await simulationApi.start({
+          scenario_id: 'E3',
+          rainfall_peak_mm_hr: DEFAULT_FLOOD_INPUTS.heavyRainfallMmHr,
+          dam_release_cusecs: DEFAULT_FLOOD_INPUTS.damReleaseCusecs,
+          initial_reservoir_pct: DEFAULT_FLOOD_INPUTS.reservoirStoragePercent,
+          drainage_blockage_pct: DEFAULT_FLOOD_INPUTS.drainageLeakPercent
+        });
+        if (cancelled) return;
+        setBackendSimulationId(started.simulation_id);
+        await syncFromBackend(started.simulation_id, started);
+      } catch {
+        if (!cancelled) {
+          setBackendConnected(false);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [syncFromBackend]);
+
+  // Compute live updated zones: use authoritative Python backend ML risk + simulation state when connected
   const zones = useMemo(() => {
-    return updateZonePriorities(
+    const baseZones = updateZonePriorities(
       INITIAL_ZONES,
       priorityWeights,
       rainfallMultiplier,
       waterLevelOffset,
       incidentMultiplier
     );
-  }, [priorityWeights, rainfallMultiplier, waterLevelOffset, incidentMultiplier]);
+    if (!backendConnected || !backendRisk || !backendState) {
+      return baseZones;
+    }
+    const riskByFrontendId = new Map(backendRisk.zones.map((z) => [z.frontend_id, z]));
+    const simByFrontendId = new Map(backendState.zones.map((z) => [z.frontend_id, z]));
+    return baseZones.map((z) => {
+      const rk = riskByFrontendId.get(z.id);
+      const st = simByFrontendId.get(z.id);
+      if (!rk || !st) return z;
+      const sevMap: Record<string, Zone['severity']> = {
+        Critical: 'CRITICAL',
+        'Very High': 'CRITICAL',
+        High: 'HIGH',
+        Moderate: 'MODERATE',
+        Low: 'LOW'
+      };
+      const factors = rk.main_contributing_factors.map(
+        (f) => `${f.feature}: ${f.value} (${f.direction === 'increases_risk' ? '+' : ''}${f.impact_contribution})`
+      );
+      return {
+        ...z,
+        priorityScore: Math.round(rk.current_risk_score),
+        priorityRank: rk.priority_rank,
+        severity: sevMap[rk.risk_classification] || z.severity,
+        predictedDemandLevel: sevMap[rk.risk_classification] || z.predictedDemandLevel,
+        waterLevelMeters: Number((st.hydrological_state.flood_depth_cm / 100.0).toFixed(2)),
+        rainfallMm6h: Math.round(st.hydrological_state.rainfall_intensity_mm_hr),
+        populationExposed: Math.round(
+          st.population_state.total_population * (st.population_state.population_exposure_pct / 100.0)
+        ),
+        roadAccessibilityPercent: Math.round(st.infrastructure_state.road_accessibility_pct),
+        reasoning: [
+          `ML 30-min Predicted Impact: ${rk.predicted_future_impact.toFixed(1)}/100 (${rk.risk_classification})`,
+          ...factors
+        ]
+      };
+    });
+  }, [priorityWeights, rainfallMultiplier, waterLevelOffset, incidentMultiplier, backendConnected, backendRisk, backendState]);
 
   // Selected Zone instance
   const selectedZone = useMemo(() => {
@@ -521,6 +715,77 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     []
   );
 
+  // Update Flood Simulation Inputs (Heavy Rainfall, Dam Release, Reservoir %, Drainage Leak)
+  const updateFloodInputs = useCallback((inputs: Partial<FloodSimulationInputs>) => {
+    setFloodInputs((prev) => ({ ...prev, ...inputs }));
+  }, []);
+
+  // Apply dedicated Flood Simulation Preset
+  const applyFloodPreset = useCallback((presetId: string) => {
+    const preset = FLOOD_SIMULATION_PRESETS.find((p) => p.id === presetId);
+    if (!preset) return;
+
+    setFloodInputs(preset.inputs);
+    setCurrentScenarioName(`Flood Simulation — ${preset.name}`);
+
+    // Update general rainfall and water levels to match
+    setRainfallMultiplier(preset.inputs.heavyRainfallMmHr / 65);
+    setWaterLevelOffset((preset.inputs.damReleaseCusecs / 40000) * 1.8);
+
+    setActiveAlert({
+      id: `flood-preset-${Date.now()}`,
+      title: `HYDROLOGY PRESET: ${preset.name.toUpperCase()}`,
+      message: `${preset.description} (Rain: ${preset.inputs.heavyRainfallMmHr} mm/hr, Dam: ${preset.inputs.damReleaseCusecs.toLocaleString()} cfs, Reservoir: ${preset.inputs.reservoirStoragePercent}%, Drainage Leak: ${preset.inputs.drainageLeakPercent}%)`,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      type: preset.inputs.damReleaseCusecs > 35000 ? 'CRITICAL' : 'WARNING',
+      requiresReplanning: true
+    });
+  }, []);
+
+  // Run Hydrology Simulation model execution
+  const runHydrologySimulation = useCallback(() => {
+    const telemetry = calculateHydrologicalTelemetry(floodInputs);
+    const logEntry: DecisionLogEntry = {
+      id: `dec-hydro-${Date.now()}`,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      situation: `Compound flood simulation executed: Rain ${floodInputs.heavyRainfallMmHr} mm/hr, Dam release ${floodInputs.damReleaseCusecs.toLocaleString()} cusecs, Reservoir at ${floodInputs.reservoirStoragePercent}%, Drainage leak ${floodInputs.drainageLeakPercent}%.`,
+      recommendation: `Hydrological Status: ${telemetry.statusLabel}. River stage estimated at ${telemetry.riverStageMeters.toFixed(2)}m with ${telemetry.totalInundatedSqKm} km² district inundation and ${telemetry.populationAtSevereRisk.toLocaleString()} residents at risk.`,
+      reason: `Multi-input hydrological convergence model calculated peak river velocity of ${telemetry.riverVelocityMs} m/s and drainage backflow rate of ${telemetry.drainageBackflowM3s} m³/s.`,
+      operatorDecision: 'ACCEPTED',
+      operatorNotes: 'Automated hydrological simulation sweep completed; dynamic road inundation and bridge clearances re-evaluated across Varuna District.',
+      result: `${telemetry.inundatedRoadsCount} road corridors inundated; ${telemetry.criticalFacilitiesAtRisk} critical healthcare & relief facilities at hazard risk.`,
+      impactMetric: `Compound flood risk status updated to ${telemetry.statusLabel}; ${telemetry.damGatesOpen} dam radial gates active.`
+    };
+
+    setDecisionLog((prev) => [logEntry, ...prev]);
+
+    setActiveAlert({
+      id: `hydro-sim-${Date.now()}`,
+      title: 'COMPOUND FLOOD SIMULATION EXECUTED',
+      message: `Hydrology recomputed: Dam discharge ${floodInputs.damReleaseCusecs.toLocaleString()} cusecs + ${floodInputs.heavyRainfallMmHr} mm/hr precipitation with ${floodInputs.drainageLeakPercent}% drainage leak. Inundation extent: ${telemetry.totalInundatedSqKm} km² (${telemetry.statusLabel}).`,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      type: telemetry.statusLabel === 'EXTREME_DISASTER' || telemetry.statusLabel === 'HIGH_FLOOD' ? 'CRITICAL' : 'WARNING',
+      requiresReplanning: true
+    });
+
+    if (backendConnected) {
+      simulationApi
+        .start({
+          scenario_id: 'E3',
+          rainfall_peak_mm_hr: floodInputs.heavyRainfallMmHr,
+          dam_release_cusecs: floodInputs.damReleaseCusecs,
+          initial_reservoir_pct: floodInputs.reservoirStoragePercent,
+          drainage_blockage_pct: floodInputs.drainageLeakPercent
+        })
+        .then(async (started) => {
+          setBackendSimulationId(started.simulation_id);
+          const stepped = await simulationApi.step(started.simulation_id, 6);
+          await syncFromBackend(started.simulation_id, stepped);
+        })
+        .catch(() => {});
+    }
+  }, [floodInputs, backendConnected, syncFromBackend]);
+
   // Incident Actions
   const acknowledgeIncident = useCallback((incidentId: string) => {
     setIncidents((prev) =>
@@ -590,7 +855,13 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     setActiveAlert(null);
     setLastUpdated('Reset to baseline');
     setDemoStep(0);
-  }, []);
+    if (backendConnected && backendSimulationId) {
+      simulationApi
+        .reset(backendSimulationId)
+        .then((st) => syncFromBackend(backendSimulationId, st))
+        .catch(() => {});
+    }
+  }, [backendConnected, backendSimulationId, syncFromBackend]);
 
   // Sim time code mapped to demo progression
   const timeCodes = ['T+00', 'T+05', 'T+10', 'T+12', 'T+14', 'T+16', 'T+17', 'T+18', 'T+22', 'T+23', 'T+25'];
@@ -731,48 +1002,195 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     setShowDemoModal(false);
   }, []);
 
+  // Mission Replay Handlers
+  const jumpToReplaySnapshot = useCallback((index: number) => {
+    setReplayIndex(Math.max(0, Math.min(snapshots.length - 1, index)));
+  }, [snapshots.length]);
+
+  const nextReplayStep = useCallback(() => {
+    setReplayIndex((prev) => Math.min(snapshots.length - 1, prev + 1));
+  }, [snapshots.length]);
+
+  const prevReplayStep = useCallback(() => {
+    setReplayIndex((prev) => Math.max(0, prev - 1));
+  }, []);
+
+  const toggleReplayPlay = useCallback(() => {
+    setReplayIsPlaying((prev) => !prev);
+  }, []);
+
+  const forkFromReplay = useCallback(() => {
+    const snap = snapshots[replayIndex];
+    if (!snap) return;
+    setRoads(snap.roads);
+    setNh27Blocked(snap.nh27Blocked);
+    setRainfallMultiplier(snap.rainfallMultiplier);
+    setWaterLevelOffset(snap.waterLevelOffset);
+    setIncidentMultiplier(snap.incidentMultiplier);
+    setResources(snap.resources);
+    setIncidents(snap.incidents);
+    setSelectedZoneId(snap.selectedZoneId);
+    setCurrentRecommendation(snap.recommendation);
+    setDecisionLog(snap.decisionLog);
+    setCurrentMode('LIVE_COMMAND');
+    setActiveAlert({
+      id: `fork-${Date.now()}`,
+      title: `LIVE CONTROL FORKED AT ${snap.simTimeCode}`,
+      message: `Resumed active operations at: "${snap.title}". All telemetry, fleet positions, and road states restored.`,
+      timestamp: snap.clockTime,
+      type: 'SUCCESS'
+    });
+  }, [snapshots, replayIndex]);
+
+  // Unified Event Injection Engine (Step 2)
+  const triggerSimulationEvent = useCallback(
+    (
+      eventKey:
+        | 'CLOUDBURST'
+        | 'RIVER_BREACH'
+        | 'ROAD_BLOCK'
+        | 'ROAD_BLOCK_NH27'
+        | 'FLEET_STRAIN'
+        | 'RESOURCE_SHORTAGE'
+        | 'DEMAND_SURGE'
+        | 'REPLAN'
+    ) => {
+      if (eventKey === 'CLOUDBURST') {
+        setRainfallMultiplier((prev) => +(prev + 0.35).toFixed(2));
+        setActiveAlert({
+          id: `evt-cloudburst-${Date.now()}`,
+          title: 'RADAR INFLUX: MONSOON CLOUDBURST',
+          message: 'Doppler radar reflectivity spikes to 54 dBZ. Surface runoff intensity increases +35% across eastern catchment.',
+          timestamp: '15:52',
+          type: 'WARNING'
+        });
+      } else if (eventKey === 'RIVER_BREACH') {
+        setWaterLevelOffset((prev) => +(prev + 0.6).toFixed(2));
+        setActiveAlert({
+          id: `evt-river-${Date.now()}`,
+          title: 'CWC TELEMETRY: RIVER OVERFLOW',
+          message: 'Varuna gauge exceeds Danger Level by +0.6m. Embankment overtopping probability reaches Critical.',
+          timestamp: '15:53',
+          type: 'CRITICAL'
+        });
+      } else if (eventKey === 'ROAD_BLOCK' || eventKey === 'ROAD_BLOCK_NH27') {
+        simulateRoadBlockEvent();
+      } else if (eventKey === 'FLEET_STRAIN' || eventKey === 'RESOURCE_SHORTAGE') {
+        simulateResourceShortage();
+      } else if (eventKey === 'DEMAND_SURGE') {
+        simulateIncidentSurge();
+      } else if (eventKey === 'REPLAN') {
+        runReplanning();
+      }
+    },
+    [simulateRoadBlockEvent, simulateResourceShortage, simulateIncidentSurge, runReplanning]
+  );
+
+  // Auto-advance for Mission Replay playback
+  useEffect(() => {
+    if (!replayIsPlaying || currentMode !== 'MISSION_REPLAY') return;
+    const intervalMs = Math.round(2600 / replaySpeed);
+    const timer = setInterval(() => {
+      setReplayIndex((prev) => {
+        if (prev >= snapshots.length - 1) {
+          setReplayIsPlaying(false);
+          return prev;
+        }
+        return prev + 1;
+      });
+    }, intervalMs);
+    return () => clearInterval(timer);
+  }, [replayIsPlaying, currentMode, replaySpeed, snapshots.length]);
+
+  // Effective values: in Mission Replay, components view the historical snapshot;
+  // in Live Command, they view live operational state!
+  const effectiveZones = currentMode === 'MISSION_REPLAY' ? activeSnapshot.zones : zones;
+  const effectiveResources = currentMode === 'MISSION_REPLAY' ? activeSnapshot.resources : resources;
+  const effectiveIncidents = currentMode === 'MISSION_REPLAY' ? activeSnapshot.incidents : incidents;
+  const effectiveRoads = currentMode === 'MISSION_REPLAY' ? activeSnapshot.roads : roads;
+  const effectiveRoutes = currentMode === 'MISSION_REPLAY' ? activeSnapshot.activeRoutes : activeRoutes;
+  const effectiveRecommendation = currentMode === 'MISSION_REPLAY' ? activeSnapshot.recommendation : currentRecommendation;
+  const effectiveDecisionLog = currentMode === 'MISSION_REPLAY' ? activeSnapshot.decisionLog : decisionLog;
+  const effectiveKpis = currentMode === 'MISSION_REPLAY' ? activeSnapshot.kpis : kpis;
+  const effectiveSimTimeCode = currentMode === 'MISSION_REPLAY' ? activeSnapshot.simTimeCode : simTimeCode;
+  const effectiveSimulationTime = currentMode === 'MISSION_REPLAY' ? activeSnapshot.clockTime : simulationTime;
+  const effectiveNh27Blocked = currentMode === 'MISSION_REPLAY' ? activeSnapshot.nh27Blocked : nh27Blocked;
+  const effectiveSelectedZone = currentMode === 'MISSION_REPLAY'
+    ? (activeSnapshot.zones.find((z) => z.id === selectedZoneId) || activeSnapshot.zones[0])
+    : selectedZone;
+
   return (
     <SimulationContext.Provider
       value={{
-        zones,
+        currentMode,
+        setSimulationMode: setCurrentMode,
+        snapshots,
+        activeSnapshot,
+        replayIndex,
+        setReplayIndex,
+        replayIsPlaying,
+        replaySpeed,
+        setReplaySpeed,
+        toggleReplayPlay,
+        nextReplayStep,
+        prevReplayStep,
+        jumpToReplaySnapshot,
+        forkFromReplay,
+        triggerSimulationEvent,
+        zones: effectiveZones,
         hospitals,
         shelters,
-        resources,
-        incidents,
-        roads,
+        resources: effectiveResources,
+        incidents: effectiveIncidents,
+        roads: effectiveRoads,
         weatherSignals,
         forecastSeries,
-        decisionLog,
+        decisionLog: effectiveDecisionLog,
         priorityWeights,
-        selectedZone,
+        selectedZone: effectiveSelectedZone,
         selectedZoneId,
         selectedIncident,
         activeTab,
         isPaused,
-        simulationTime,
+        simulationTime: effectiveSimulationTime,
         lastUpdated,
         currentScenarioName,
         currentScenarioId,
-        nh27Blocked,
+        nh27Blocked: effectiveNh27Blocked,
         activeAlert,
-        currentRecommendation,
+        currentRecommendation: effectiveRecommendation,
         optimizationResult,
         isOptimizing,
-        activeRoutes,
+        backendConnected,
+        backendSimulationId,
+        backendState,
+        backendRisk,
+        backendDispatch,
+        backendError,
+        stepBackendSimulation,
+        activeRoutes: effectiveRoutes,
         showIntroModal,
         showDemoModal,
         demoStep,
         showPresentationMode,
-        simTimeCode,
+        simTimeCode: effectiveSimTimeCode,
         timelineStages,
         historicalWeather,
         historicalWaterLevels,
-        kpis,
+        warehouses,
+        bridges,
+        drainageNodes,
+        floodInputs,
+        hydrologicalTelemetry,
+        kpis: effectiveKpis,
         selectZone,
         selectIncident,
         setActiveTab,
         setPriorityWeights,
         applyScenarioPreset,
+        updateFloodInputs,
+        applyFloodPreset,
+        runHydrologySimulation,
         updateConditionSliders,
         runOptimization,
         acceptRecommendation,

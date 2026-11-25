@@ -1,0 +1,20 @@
+{
+  "experiment_run_id": "canonical_E3",
+  "scenario_id": "E3",
+  "scenario_name": "E3 \u2014 Compound Urban Flood",
+  "scenario_category": "compound_flooding",
+  "random_seed": 403,
+  "total_steps": 24,
+  "peak_flood_depth_cm": 420.0,
+  "mean_risk_score": 75.03,
+  "max_risk_score": 96.61,
+  "final_fulfillment_pct": 12.36,
+  "final_unmet_index": 24.0884,
+  "final_avg_delivery_min": 119.34,
+  "nh27_closed_steps": 9,
+  "performance_ms": {
+    "mean_sim_step_ms": 0.103,
+    "mean_risk_pred_ms": 94.667,
+    "mean_opt_solve_ms": 5.984
+  }
+}

@@ -11,74 +11,77 @@ import {
   ForecastPoint,
   HistoricalWeatherPoint,
   HistoricalWaterLevelPoint,
-  SimulationTimelineEvent
+  SimulationTimelineEvent,
+  Warehouse,
+  BridgeInfrastructure,
+  DrainageInfrastructure
 } from '../types';
 
 export const INITIAL_ZONES: Zone[] = [
   {
     id: 'zone-c',
-    code: 'ZONE C',
-    name: 'Lowland East',
-    subtext: 'High-density residential basin adjacent to east canal breach',
+    code: 'Z4',
+    name: 'Central Urban (Varunapur Core)',
+    subtext: 'Varunapur City Core, District EOC, Central Hospital H1, Fire HQ, Lake 1 & 2, Bridge B2',
     severity: 'CRITICAL',
-    populationExposed: 28400,
-    totalPopulation: 34500,
-    activeIncidents: 17,
+    populationExposed: 32400,
+    totalPopulation: 38500,
+    activeIncidents: 19,
     incidentGrowthRate: 38,
-    hospitalCapacityStress: 82,
+    hospitalCapacityStress: 85,
     shelterOccupancy: 91,
     waterLevelMeters: 4.8,
     rainfallMm6h: 112,
-    roadAccessibilityPercent: 62,
+    roadAccessibilityPercent: 58,
     predictedDemandLevel: 'CRITICAL',
-    priorityScore: 91,
+    priorityScore: 94,
     priorityRank: 1,
     coordinates: {
-      x: 670,
-      y: 360,
+      x: 465,
+      y: 500,
       polygon: [
-        [600, 290],
-        [750, 270],
-        [790, 390],
-        [740, 480],
-        [620, 460],
-        [580, 380]
+        [360, 380],
+        [540, 395],
+        [605, 440],
+        [580, 635],
+        [335, 630],
+        [330, 500]
       ]
     },
     resourceGaps: {
       medicalTeams: -2,
       ambulances: -3,
-      rescueTeams: -1,
+      rescueTeams: -2,
       reliefUnits: -2
     },
     resourceDemand: {
-      medicalTeams: 5,
-      ambulances: 6,
-      rescueTeams: 4,
-      reliefUnits: 5
+      medicalTeams: 6,
+      ambulances: 7,
+      rescueTeams: 5,
+      reliefUnits: 6
     },
     resourceAllocated: {
-      medicalTeams: 3,
-      ambulances: 3,
+      medicalTeams: 4,
+      ambulances: 4,
       rescueTeams: 3,
-      reliefUnits: 3
+      reliefUnits: 4
     },
-    recommendedAction: 'Prioritize mobile medical response units and evacuation support immediately.',
+    recommendedAction: 'Deploy high-capacity urban dewatering units and secure Bridge B2 approach corridor.',
     reasoning: [
-      '38% surge in emergency calls over past 120 minutes',
-      'Water ingress approaching 4.8m inundation mark',
-      'Shelter capacity exceeds safe operating threshold (91%)',
-      'East sub-district clinic at 82% bed occupancy'
+      '38% surge in emergency calls from Varunapur urban core over past 90 minutes',
+      'Urban drainage outfall experiencing reverse backflow from rising river stage',
+      'Central Hospital H1 trauma corridor inundated at km 6.8',
+      'Shelter S4 capacity at 91% with incoming evacuees'
     ]
   },
   {
     id: 'zone-h',
-    code: 'ZONE H',
-    name: 'River Junction',
-    subtext: 'Confluence of Varuna River and North Drainage Channel',
+    code: 'Z2',
+    name: 'Upper River – Agricultural',
+    subtext: 'Fertile river basin, Ramanahalli & Srirampur villages, Bridge B1, NH-48 north corridor',
     severity: 'CRITICAL',
-    populationExposed: 22100,
-    totalPopulation: 25800,
+    populationExposed: 24200,
+    totalPopulation: 28400,
     activeIncidents: 14,
     incidentGrowthRate: 31,
     hospitalCapacityStress: 76,
@@ -87,17 +90,18 @@ export const INITIAL_ZONES: Zone[] = [
     rainfallMm6h: 124,
     roadAccessibilityPercent: 54,
     predictedDemandLevel: 'CRITICAL',
-    priorityScore: 86,
+    priorityScore: 88,
     priorityRank: 2,
     coordinates: {
-      x: 480,
-      y: 220,
+      x: 600,
+      y: 190,
       polygon: [
-        [410, 150],
-        [550, 140],
-        [590, 260],
-        [520, 320],
-        [410, 290]
+        [440, 20],
+        [790, 20],
+        [820, 240],
+        [710, 310],
+        [530, 340],
+        [450, 160]
       ]
     },
     resourceGaps: {
@@ -118,40 +122,42 @@ export const INITIAL_ZONES: Zone[] = [
       rescueTeams: 3,
       reliefUnits: 3
     },
-    recommendedAction: 'Stage inflatable motorized rafts for rapid water evacuation along river embankment.',
+    recommendedAction: 'Stage swiftwater rescue boats near Bridge B1 and protect agricultural levee bunds.',
     reasoning: [
-      'Embankment stability under severe structural shear stress',
-      'Rising river level (5.2m) threatens 3 primary arterial roads',
-      'Significant elderly population in low-lying cluster'
+      'Dam spillway release surging downstream along upper Varuna River channel',
+      'Bridge B1 pier clearance reduced under rapid water level rise',
+      'Ramanahalli and Srirampur low-lying farm hamlets cut off'
     ]
   },
   {
     id: 'zone-a',
-    code: 'ZONE A',
-    name: 'Riverside',
-    subtext: 'Historic riverfront settlement with mixed commercial-residential lanes',
+    code: 'Z1',
+    name: 'Mountain – Reservoir (Non-Urban)',
+    subtext: 'Western Ghats headwaters, Varuna Dam & Reservoir, Pine Valley, Kavadi Falls, Stonepeak',
     severity: 'HIGH',
-    populationExposed: 19800,
-    totalPopulation: 23000,
-    activeIncidents: 11,
-    incidentGrowthRate: 24,
-    hospitalCapacityStress: 71,
-    shelterOccupancy: 80,
-    waterLevelMeters: 4.1,
-    rainfallMm6h: 98,
-    roadAccessibilityPercent: 68,
+    populationExposed: 12800,
+    totalPopulation: 16500,
+    activeIncidents: 8,
+    incidentGrowthRate: 22,
+    hospitalCapacityStress: 65,
+    shelterOccupancy: 61,
+    waterLevelMeters: 3.8,
+    rainfallMm6h: 148,
+    roadAccessibilityPercent: 72,
     predictedDemandLevel: 'HIGH',
-    priorityScore: 79,
-    priorityRank: 3,
+    priorityScore: 78,
+    priorityRank: 4,
     coordinates: {
-      x: 320,
-      y: 280,
+      x: 220,
+      y: 160,
       polygon: [
-        [240, 210],
-        [390, 200],
-        [400, 320],
-        [320, 390],
-        [220, 330]
+        [40, 20],
+        [420, 20],
+        [450, 160],
+        [390, 260],
+        [250, 320],
+        [140, 380],
+        [20, 370]
       ]
     },
     resourceGaps: {
@@ -162,125 +168,131 @@ export const INITIAL_ZONES: Zone[] = [
     },
     resourceDemand: {
       medicalTeams: 3,
-      ambulances: 4,
+      ambulances: 3,
       rescueTeams: 3,
-      reliefUnits: 3
+      reliefUnits: 2
     },
     resourceAllocated: {
       medicalTeams: 2,
-      ambulances: 3,
+      ambulances: 2,
       rescueTeams: 2,
-      reliefUnits: 3
+      reliefUnits: 2
     },
-    recommendedAction: 'Dispatch secondary rescue team and food ration trucks to sector 2 school.',
+    recommendedAction: 'Monitor reservoir dam spillway radial gates and clear mountain flash-flood debris.',
     reasoning: [
-      'Internal alleys submerged up to 1.2m',
-      'Drinking water pipelines reported contaminated'
+      'Catchment inflow surging into Varuna Reservoir at 48,500 cusecs',
+      'Pine Valley highland village access road experiencing rockfall seepage',
+      'Kavadi Falls drainage culverts at near-burst threshold'
     ]
   },
   {
     id: 'zone-b',
-    code: 'ZONE B',
-    name: 'Old Market',
-    subtext: 'Dense merchant bazaar with narrow alleys and masonry tenements',
+    code: 'Z3',
+    name: 'West Urban (Greenfield Industrial)',
+    subtext: 'Greenfield Industrial Area, Trauma Center H2, Warehouse W1, SH-27 lifeline corridor',
     severity: 'HIGH',
-    populationExposed: 17500,
-    totalPopulation: 21000,
-    activeIncidents: 9,
-    incidentGrowthRate: 19,
-    hospitalCapacityStress: 69,
-    shelterOccupancy: 74,
-    waterLevelMeters: 3.6,
-    rainfallMm6h: 88,
-    roadAccessibilityPercent: 71,
+    populationExposed: 21500,
+    totalPopulation: 26000,
+    activeIncidents: 11,
+    incidentGrowthRate: 26,
+    hospitalCapacityStress: 72,
+    shelterOccupancy: 75,
+    waterLevelMeters: 3.9,
+    rainfallMm6h: 118,
+    roadAccessibilityPercent: 62,
     predictedDemandLevel: 'HIGH',
-    priorityScore: 74,
-    priorityRank: 4,
+    priorityScore: 82,
+    priorityRank: 3,
     coordinates: {
-      x: 350,
-      y: 430,
+      x: 260,
+      y: 530,
       polygon: [
-        [260, 370],
-        [410, 350],
-        [430, 480],
-        [330, 530],
-        [250, 470]
+        [180, 360],
+        [360, 380],
+        [340, 520],
+        [320, 640],
+        [220, 660],
+        [150, 540]
       ]
     },
     resourceGaps: {
-      medicalTeams: 0,
+      medicalTeams: -1,
       ambulances: -1,
-      rescueTeams: 0,
+      rescueTeams: -1,
       reliefUnits: -1
     },
     resourceDemand: {
-      medicalTeams: 2,
+      medicalTeams: 4,
+      ambulances: 4,
+      rescueTeams: 3,
+      reliefUnits: 4
+    },
+    resourceAllocated: {
+      medicalTeams: 3,
       ambulances: 3,
       rescueTeams: 2,
       reliefUnits: 3
     },
-    resourceAllocated: {
-      medicalTeams: 2,
-      ambulances: 2,
-      rescueTeams: 2,
-      reliefUnits: 2
-    },
-    recommendedAction: 'Deploy high-capacity dewatering pump trailers to preserve substation perimeter.',
+    recommendedAction: 'Protect Greenfield industrial sub-stations and reinforce SH-27 km 6.8 culvert.',
     reasoning: [
-      'Substation 3 basement retaining water',
-      'Structural risk on heritage two-storey timber frames'
+      'SH-27 lifeline artery under high threat of submergence from industrial runoff',
+      'Greenfield Logistics Hub W1 staging critical relief supplies for district',
+      'Trauma Center H2 operating with emergency diesel backup'
     ]
   },
   {
     id: 'zone-e',
-    code: 'ZONE E',
-    name: 'Central Town',
-    subtext: 'Administrative civic center, magistrate office, and high-capacity shelters',
-    severity: 'MODERATE',
-    populationExposed: 16200,
-    totalPopulation: 29000,
-    activeIncidents: 7,
-    incidentGrowthRate: 12,
-    hospitalCapacityStress: 64,
-    shelterOccupancy: 78,
-    waterLevelMeters: 2.5,
-    rainfallMm6h: 74,
-    roadAccessibilityPercent: 88,
-    predictedDemandLevel: 'MODERATE',
-    priorityScore: 65,
+    code: 'Z5',
+    name: 'East – Coastal Urban',
+    subtext: 'Madhavpur village, East Port Warehouse W3, Lake 3, Estuary Delta, Lighthouse & Coast',
+    severity: 'HIGH',
+    populationExposed: 26800,
+    totalPopulation: 33000,
+    activeIncidents: 12,
+    incidentGrowthRate: 25,
+    hospitalCapacityStress: 78,
+    shelterOccupancy: 84,
+    waterLevelMeters: 4.2,
+    rainfallMm6h: 105,
+    roadAccessibilityPercent: 68,
+    predictedDemandLevel: 'HIGH',
+    priorityScore: 80,
     priorityRank: 5,
     coordinates: {
-      x: 480,
-      y: 450,
+      x: 740,
+      y: 590,
       polygon: [
-        [430, 360],
-        [570, 350],
-        [580, 520],
-        [450, 540]
+        [605, 440],
+        [800, 420],
+        [920, 530],
+        [890, 750],
+        [670, 730],
+        [580, 635]
       ]
     },
     resourceGaps: {
-      medicalTeams: 0,
-      ambulances: 0,
-      rescueTeams: 0,
-      reliefUnits: 0
+      medicalTeams: -1,
+      ambulances: -2,
+      rescueTeams: -1,
+      reliefUnits: -1
     },
     resourceDemand: {
-      medicalTeams: 2,
-      ambulances: 2,
-      rescueTeams: 1,
-      reliefUnits: 2
+      medicalTeams: 4,
+      ambulances: 5,
+      rescueTeams: 4,
+      reliefUnits: 4
     },
     resourceAllocated: {
-      medicalTeams: 2,
-      ambulances: 2,
-      rescueTeams: 1,
-      reliefUnits: 2
+      medicalTeams: 3,
+      ambulances: 3,
+      rescueTeams: 3,
+      reliefUnits: 3
     },
-    recommendedAction: 'Maintain as primary logistics staging hub for eastern district relief lines.',
+    recommendedAction: 'Activate tidal sluice barriers at estuary and support Madhavpur coastal clinic H5.',
     reasoning: [
-      'Paved dual-lane carriage way functional',
-      'Command center backup generators fueled for 72h'
+      'High tide convergence in Varuna Estuary creating water discharge resistance',
+      'Shelter S7 at 94% capacity with coastal evacuees',
+      'Lake 3 retention basin water line rising toward East Port road'
     ]
   },
   {
@@ -652,157 +664,376 @@ export const INITIAL_ZONES: Zone[] = [
 export const INITIAL_HOSPITALS: Hospital[] = [
   {
     id: 'hosp-1',
-    name: 'Varuna District Civil Hospital',
-    zoneId: 'zone-k',
-    zoneName: 'Hospital Corridor',
-    totalBeds: 450,
-    occupiedBeds: 396,
-    icuAvailable: 4,
+    name: 'H1 Central Hospital',
+    zoneId: 'zone-c',
+    zoneName: 'Central Urban (Varunapur Core)',
+    totalBeds: 480,
+    occupiedBeds: 418,
+    icuAvailable: 6,
     status: 'CRITICAL',
     floodRisk: 'HIGH',
     hasPowerBackup: true,
-    coordinates: { x: 550, y: 620 }
+    coordinates: { x: 395, y: 445 }
   },
   {
     id: 'hosp-2',
-    name: 'Apex Trauma Center',
-    zoneId: 'zone-e',
-    zoneName: 'Central Town',
-    totalBeds: 280,
-    occupiedBeds: 212,
-    icuAvailable: 12,
+    name: 'H2 Greenfield Trauma Center',
+    zoneId: 'zone-b',
+    zoneName: 'West Urban (Greenfield)',
+    totalBeds: 240,
+    occupiedBeds: 185,
+    icuAvailable: 8,
     status: 'NORMAL',
-    floodRisk: 'LOW',
+    floodRisk: 'MODERATE',
     hasPowerBackup: true,
-    coordinates: { x: 490, y: 460 }
+    coordinates: { x: 285, y: 565 }
   },
   {
     id: 'hosp-3',
-    name: 'Riverside Community Clinic',
-    zoneId: 'zone-a',
-    zoneName: 'Riverside',
-    totalBeds: 60,
-    occupiedBeds: 54,
-    icuAvailable: 1,
-    status: 'ELEVATED',
-    floodRisk: 'HIGH',
-    hasPowerBackup: true,
-    coordinates: { x: 330, y: 260 }
-  },
-  {
-    id: 'hosp-4',
-    name: 'St. Jude Memorial Hospital',
-    zoneId: 'zone-b',
-    zoneName: 'Old Market',
-    totalBeds: 180,
-    occupiedBeds: 142,
-    icuAvailable: 6,
+    name: 'H3 Srirampur Community Health Center',
+    zoneId: 'zone-h',
+    zoneName: 'Upper River – Agricultural',
+    totalBeds: 90,
+    occupiedBeds: 72,
+    icuAvailable: 2,
     status: 'ELEVATED',
     floodRisk: 'MODERATE',
     hasPowerBackup: true,
-    coordinates: { x: 360, y: 420 }
+    coordinates: { x: 625, y: 315 }
+  },
+  {
+    id: 'hosp-4',
+    name: 'H4 Madhavpur Sub-District Hospital',
+    zoneId: 'zone-e',
+    zoneName: 'East – Coastal Urban',
+    totalBeds: 160,
+    occupiedBeds: 138,
+    icuAvailable: 4,
+    status: 'ELEVATED',
+    floodRisk: 'HIGH',
+    hasPowerBackup: true,
+    coordinates: { x: 758, y: 680 }
   },
   {
     id: 'hosp-5',
-    name: 'East Sub-District Hospital',
-    zoneId: 'zone-c',
-    zoneName: 'Lowland East',
-    totalBeds: 120,
-    occupiedBeds: 104,
-    icuAvailable: 2,
+    name: 'H5 Coastal Emergency Clinic',
+    zoneId: 'zone-e',
+    zoneName: 'East – Coastal Urban',
+    totalBeds: 75,
+    occupiedBeds: 68,
+    icuAvailable: 1,
     status: 'CRITICAL',
     floodRisk: 'CRITICAL',
     hasPowerBackup: true,
-    coordinates: { x: 680, y: 350 }
+    coordinates: { x: 825, y: 700 }
   }
 ];
 
 export const INITIAL_SHELTERS: Shelter[] = [
   {
     id: 'sh-1',
-    name: 'Govt Boys Higher Secondary',
-    zoneId: 'zone-c',
-    zoneName: 'Lowland East',
-    capacity: 1200,
-    currentOccupants: 1092,
-    suppliesDaysRemaining: 1.5,
+    name: 'S1 Pine Valley Highland Shelter',
+    zoneId: 'zone-a',
+    zoneName: 'Mountain – Reservoir',
+    capacity: 850,
+    currentOccupants: 520,
+    suppliesDaysRemaining: 5.5,
     medicalOfficerPresent: true,
-    status: 'FULL',
-    coordinates: { x: 650, y: 380 }
+    status: 'OPEN',
+    coordinates: { x: 105, y: 215 }
   },
   {
     id: 'sh-2',
-    name: 'Community Hall Sector 4',
-    zoneId: 'zone-g',
-    zoneName: 'South Colony',
-    capacity: 1500,
-    currentOccupants: 1020,
-    suppliesDaysRemaining: 4.0,
-    medicalOfficerPresent: true,
-    status: 'OPEN',
-    coordinates: { x: 390, y: 720 }
-  },
-  {
-    id: 'sh-3',
-    name: 'Flood Relief Center Central',
-    zoneId: 'zone-e',
-    zoneName: 'Central Town',
-    capacity: 2200,
-    currentOccupants: 1716,
+    name: 'S2 Talavadi Village Shelter',
+    zoneId: 'zone-h',
+    zoneName: 'Upper River – Agricultural',
+    capacity: 700,
+    currentOccupants: 580,
     suppliesDaysRemaining: 3.5,
     medicalOfficerPresent: true,
     status: 'OPEN',
-    coordinates: { x: 470, y: 440 }
+    coordinates: { x: 610, y: 145 }
+  },
+  {
+    id: 'sh-3',
+    name: 'S3 Ramanahalli Community Hall',
+    zoneId: 'zone-h',
+    zoneName: 'Upper River – Agricultural',
+    capacity: 1100,
+    currentOccupants: 980,
+    suppliesDaysRemaining: 2.0,
+    medicalOfficerPresent: false,
+    status: 'FULL',
+    coordinates: { x: 430, y: 345 }
   },
   {
     id: 'sh-4',
-    name: 'Town Hall Pavilion',
-    zoneId: 'zone-b',
-    zoneName: 'Old Market',
-    capacity: 900,
-    currentOccupants: 666,
-    suppliesDaysRemaining: 2.0,
-    medicalOfficerPresent: false,
+    name: 'S4 Varunapur Central Stadium Shelter',
+    zoneId: 'zone-c',
+    zoneName: 'Central Urban (Varunapur Core)',
+    capacity: 2500,
+    currentOccupants: 2280,
+    suppliesDaysRemaining: 2.2,
+    medicalOfficerPresent: true,
     status: 'OPEN',
-    coordinates: { x: 340, y: 440 }
+    coordinates: { x: 490, y: 565 }
   },
   {
     id: 'sh-5',
-    name: 'Old Stadium Indoor Shelter',
-    zoneId: 'zone-h',
-    zoneName: 'River Junction',
-    capacity: 1100,
-    currentOccupants: 979,
-    suppliesDaysRemaining: 1.2,
-    medicalOfficerPresent: false,
-    status: 'FULL',
-    coordinates: { x: 490, y: 250 }
+    name: 'S5 Greenfield Industrial Relief Camp',
+    zoneId: 'zone-b',
+    zoneName: 'West Urban (Greenfield)',
+    capacity: 1400,
+    currentOccupants: 1050,
+    suppliesDaysRemaining: 4.0,
+    medicalOfficerPresent: true,
+    status: 'OPEN',
+    coordinates: { x: 270, y: 630 }
   },
   {
     id: 'sh-6',
-    name: 'Vocational Training Institute',
-    zoneId: 'zone-k',
-    zoneName: 'Hospital Corridor',
-    capacity: 800,
-    currentOccupants: 496,
-    suppliesDaysRemaining: 3.0,
+    name: 'S6 East Coastal Cyclone Shelter',
+    zoneId: 'zone-e',
+    zoneName: 'East – Coastal Urban',
+    capacity: 1800,
+    currentOccupants: 1650,
+    suppliesDaysRemaining: 2.8,
     medicalOfficerPresent: true,
     status: 'OPEN',
-    coordinates: { x: 530, y: 640 }
+    coordinates: { x: 685, y: 555 }
   },
   {
     id: 'sh-7',
-    name: 'North Panchayat Bhavan',
-    zoneId: 'zone-l',
-    zoneName: 'Northern Settlement',
-    capacity: 650,
-    currentOccupants: 384,
-    suppliesDaysRemaining: 2.5,
+    name: 'S7 Madhavpur High School Shelter',
+    zoneId: 'zone-e',
+    zoneName: 'East – Coastal Urban',
+    capacity: 950,
+    currentOccupants: 890,
+    suppliesDaysRemaining: 1.5,
     medicalOfficerPresent: false,
-    status: 'OPEN',
-    coordinates: { x: 670, y: 160 }
+    status: 'FULL',
+    coordinates: { x: 810, y: 735 }
   }
 ];
+
+export const INITIAL_WAREHOUSES: Warehouse[] = [
+  {
+    id: 'wh-1',
+    code: 'W1',
+    name: 'W1 Greenfield Logistics Hub',
+    zoneId: 'zone-b',
+    zoneName: 'West Urban (Greenfield)',
+    capacityTons: 1500,
+    currentStockTons: 1150,
+    rationPacksAvailable: 14500,
+    waterTanksAvailable: 420,
+    status: 'OPERATIONAL',
+    coordinates: { x: 265, y: 600 }
+  },
+  {
+    id: 'wh-2',
+    code: 'W2',
+    name: 'W2 Warehouse & Resource Depot',
+    zoneId: 'zone-g',
+    zoneName: 'Downstream Floodplain',
+    capacityTons: 2200,
+    currentStockTons: 1840,
+    rationPacksAvailable: 22000,
+    waterTanksAvailable: 680,
+    status: 'OPERATIONAL',
+    coordinates: { x: 540, y: 725 }
+  },
+  {
+    id: 'wh-3',
+    code: 'W3',
+    name: 'W3 East Industrial Port Warehouse',
+    zoneId: 'zone-e',
+    zoneName: 'East – Coastal Urban',
+    capacityTons: 1800,
+    currentStockTons: 1280,
+    rationPacksAvailable: 16200,
+    waterTanksAvailable: 510,
+    status: 'STANDBY',
+    coordinates: { x: 685, y: 458 }
+  }
+];
+
+export const INITIAL_BRIDGES: BridgeInfrastructure[] = [
+  {
+    id: 'bridge-1',
+    code: 'B1',
+    name: 'Bridge B1 (Upper River Bridge)',
+    crossingFeature: 'Varuna River Upper Reach',
+    fromZoneId: 'zone-h',
+    toZoneId: 'zone-c',
+    clearanceAboveWaterM: 3.2,
+    status: 'OPEN',
+    deckInundationCm: 0,
+    coordinates: { x: 535, y: 348 }
+  },
+  {
+    id: 'bridge-2',
+    code: 'B2',
+    name: 'Bridge B2 (Varunapur Central Bridge)',
+    crossingFeature: 'Varuna River Urban Reach',
+    fromZoneId: 'zone-c',
+    toZoneId: 'zone-g',
+    clearanceAboveWaterM: 1.8,
+    status: 'OPEN',
+    deckInundationCm: 0,
+    coordinates: { x: 560, y: 625 }
+  },
+  {
+    id: 'bridge-3',
+    code: 'B3',
+    name: 'Bridge B3 (Delta Estuary Bridge)',
+    crossingFeature: 'Varuna Estuary Outflow',
+    fromZoneId: 'zone-e',
+    toZoneId: 'zone-g',
+    clearanceAboveWaterM: 2.8,
+    status: 'OPEN',
+    deckInundationCm: 0,
+    coordinates: { x: 700, y: 760 }
+  }
+];
+
+export const INITIAL_DRAINAGE_NODES: DrainageInfrastructure[] = [
+  {
+    id: 'drain-dam',
+    code: 'DAM',
+    name: 'Varuna Dam & Spillway Gates',
+    type: 'DAM',
+    zoneId: 'zone-a',
+    zoneName: 'Mountain – Reservoir',
+    designCapacity: '85,000 cusecs maximum spillway discharge',
+    currentDischarge: '28,000 cusecs (4 / 6 radial gates active)',
+    status: 'ELEVATED',
+    coordinates: { x: 495, y: 160 }
+  },
+  {
+    id: 'drain-res',
+    code: 'RES',
+    name: 'Varuna Reservoir Catchment',
+    type: 'RESERVOIR',
+    zoneId: 'zone-a',
+    zoneName: 'Mountain – Reservoir',
+    designCapacity: '1,420 Million m³ (FRL: 502.5m MSL)',
+    currentDischarge: 'Inflow: 48,500 cusecs | Storage: 91%',
+    status: 'ELEVATED',
+    coordinates: { x: 480, y: 110 }
+  },
+  {
+    id: 'drain-lake1',
+    code: 'LK-1',
+    name: 'Lake 1 (Retention Basin - Flood Sink)',
+    type: 'LAKE',
+    zoneId: 'zone-c',
+    zoneName: 'Central Urban (Varunapur Core)',
+    designCapacity: '18.5 Million m³ storm buffer',
+    currentDischarge: 'Capacity utilized: 86% | Backflow risk elevated',
+    status: 'ELEVATED',
+    coordinates: { x: 390, y: 575 }
+  },
+  {
+    id: 'drain-lake2',
+    code: 'LK-2',
+    name: 'Lake 2 (Varunapur City Lake)',
+    type: 'LAKE',
+    zoneId: 'zone-c',
+    zoneName: 'Central Urban (Varunapur Core)',
+    designCapacity: '14.0 Million m³ city storage',
+    currentDischarge: 'Capacity utilized: 79%',
+    status: 'NORMAL',
+    coordinates: { x: 540, y: 580 }
+  },
+  {
+    id: 'drain-lake3',
+    code: 'LK-3',
+    name: 'Lake 3 (East Lowland Balancing Basin)',
+    type: 'LAKE',
+    zoneId: 'zone-e',
+    zoneName: 'East – Coastal Urban',
+    designCapacity: '22.0 Million m³ coastal balancing',
+    currentDischarge: 'Capacity utilized: 74%',
+    status: 'NORMAL',
+    coordinates: { x: 660, y: 620 }
+  },
+  {
+    id: 'drain-dps1',
+    code: 'DPS-1',
+    name: 'DPS-1 North Mountain Runoff Station',
+    type: 'PUMP_STATION',
+    zoneId: 'zone-a',
+    zoneName: 'Mountain – Reservoir',
+    designCapacity: '12,000 m³/hr dual axial lift',
+    currentDischarge: 'Operating at 100% capacity',
+    status: 'NORMAL',
+    coordinates: { x: 460, y: 280 }
+  },
+  {
+    id: 'drain-dps2',
+    code: 'DPS-2',
+    name: 'DPS-2 Varunapur Core Dewatering Station',
+    type: 'PUMP_STATION',
+    zoneId: 'zone-c',
+    zoneName: 'Central Urban (Varunapur Core)',
+    designCapacity: '28,000 m³/hr urban dewatering',
+    currentDischarge: 'Operating under severe head stress',
+    status: 'CRITICAL',
+    backflowRiskPercent: 65,
+    coordinates: { x: 430, y: 550 }
+  },
+  {
+    id: 'drain-dps3',
+    code: 'DPS-3',
+    name: 'DPS-3 East Canal Tidal Outfall Station',
+    type: 'PUMP_STATION',
+    zoneId: 'zone-e',
+    zoneName: 'East – Coastal Urban',
+    designCapacity: '18,000 m³/hr coastal outfall',
+    currentDischarge: 'Operating at 85% capacity',
+    status: 'NORMAL',
+    coordinates: { x: 670, y: 500 }
+  },
+  {
+    id: 'drain-sg1',
+    code: 'SG-1',
+    name: 'SG-1 Varunapur Central Sluice Gate',
+    type: 'SLUICE_GATE',
+    zoneId: 'zone-c',
+    zoneName: 'Central Urban (Varunapur Core)',
+    designCapacity: 'Non-return flap gate to river trunk',
+    currentDischarge: 'Backflow seepage detected during river surges',
+    status: 'BACKFLOW_LEAK',
+    backflowRiskPercent: 70,
+    coordinates: { x: 470, y: 650 }
+  },
+  {
+    id: 'drain-sg2',
+    code: 'SG-2',
+    name: 'SG-2 East Tidal Flap Gate',
+    type: 'SLUICE_GATE',
+    zoneId: 'zone-e',
+    zoneName: 'East – Coastal Urban',
+    designCapacity: 'Estuary tidal surge barrier',
+    currentDischarge: 'Holding against incoming high tide',
+    status: 'NORMAL',
+    coordinates: { x: 610, y: 630 }
+  },
+  {
+    id: 'drain-estuary',
+    code: 'ESTUARY',
+    name: 'Varuna Estuary & Sea Outfall',
+    type: 'ESTUARY',
+    zoneId: 'zone-e',
+    zoneName: 'East – Coastal Urban',
+    designCapacity: 'Tidal discharge mouth into Ocean',
+    currentDischarge: 'High water discharge with tidal resistance',
+    status: 'NORMAL',
+    coordinates: { x: 785, y: 795 }
+  }
+];
+
 
 export const INITIAL_RESOURCES: Resource[] = [
   // 6 Rescue Teams
@@ -1551,9 +1782,9 @@ export const INITIAL_INCIDENTS: Incident[] = [
 
 export const INITIAL_ROADS: RoadSegment[] = [
   {
-    id: 'road-nh27-main',
-    name: 'NH-27 Arterial Bypass',
-    fromZoneId: 'zone-e',
+    id: 'road-sh27-main',
+    name: 'SH-27 Lifeline Highway (Greenfield – Varunapur km 6.8)',
+    fromZoneId: 'zone-b',
     toZoneId: 'zone-c',
     lengthKm: 11.4,
     status: 'CLEAR',
@@ -1561,97 +1792,151 @@ export const INITIAL_ROADS: RoadSegment[] = [
     accessibilityPercent: 92,
     criticalRoute: true,
     coordinates: [
-      [480, 450],
-      [540, 430],
-      [600, 390],
-      [670, 360]
+      [70, 700],
+      [180, 640],
+      [270, 580],
+      [370, 520],
+      [450, 480]
+    ]
+  },
+  {
+    id: 'road-nh48-main',
+    name: 'NH-48 Primary Logistics Arterial (North-South)',
+    fromZoneId: 'zone-h',
+    toZoneId: 'zone-e',
+    lengthKm: 28.5,
+    status: 'CLEAR',
+    inundationDepthCm: 5,
+    accessibilityPercent: 96,
+    criticalRoute: true,
+    coordinates: [
+      [740, 80],
+      [720, 220],
+      [700, 340],
+      [670, 500],
+      [680, 640],
+      [690, 780]
     ]
   },
   {
     id: 'road-ring-east',
-    name: 'Ring Road East Link',
-    fromZoneId: 'zone-e',
+    name: 'Varunapur Ring Road Bypass (R-04)',
+    fromZoneId: 'zone-c',
     toZoneId: 'zone-c',
     lengthKm: 14.7,
     status: 'CAUTION',
-    inundationDepthCm: 26,
-    accessibilityPercent: 68,
+    inundationDepthCm: 22,
+    accessibilityPercent: 78,
     criticalRoute: false,
     coordinates: [
-      [480, 450],
-      [530, 520],
-      [610, 480],
-      [670, 360]
+      [340, 520],
+      [380, 610],
+      [460, 630],
+      [540, 610],
+      [570, 510],
+      [480, 470],
+      [340, 520]
     ]
   },
   {
     id: 'road-river-bund',
-    name: 'River Bund Embankment Road',
+    name: 'Upper River Embankment Road',
     fromZoneId: 'zone-a',
     toZoneId: 'zone-h',
     lengthKm: 8.2,
     status: 'FLOODED',
-    inundationDepthCm: 74,
-    accessibilityPercent: 32,
+    inundationDepthCm: 68,
+    accessibilityPercent: 35,
     criticalRoute: true,
     coordinates: [
       [320, 280],
-      [390, 230],
-      [480, 220]
+      [410, 290],
+      [535, 348],
+      [630, 345]
+    ]
+  },
+  {
+    id: 'road-bridge-b1',
+    name: 'Bridge B1 Upper River Crossing Link',
+    fromZoneId: 'zone-h',
+    toZoneId: 'zone-c',
+    lengthKm: 1.2,
+    status: 'CLEAR',
+    inundationDepthCm: 0,
+    accessibilityPercent: 100,
+    criticalRoute: true,
+    coordinates: [
+      [535, 330],
+      [535, 365]
+    ]
+  },
+  {
+    id: 'road-bridge-b2',
+    name: 'Bridge B2 Central River Crossing Link',
+    fromZoneId: 'zone-c',
+    toZoneId: 'zone-g',
+    lengthKm: 1.5,
+    status: 'CLEAR',
+    inundationDepthCm: 0,
+    accessibilityPercent: 100,
+    criticalRoute: true,
+    coordinates: [
+      [560, 610],
+      [560, 645]
     ]
   },
   {
     id: 'road-market-bridge',
     name: 'Old Market Iron Bridge',
     fromZoneId: 'zone-b',
-    toZoneId: 'zone-e',
+    toZoneId: 'zone-c',
     lengthKm: 4.1,
     status: 'CAUTION',
     inundationDepthCm: 18,
     accessibilityPercent: 82,
     criticalRoute: true,
     coordinates: [
-      [350, 430],
-      [420, 440],
-      [480, 450]
+      [320, 500],
+      [370, 500],
+      [420, 490]
     ]
   },
   {
     id: 'road-hosp-link',
-    name: 'Civil Hospital Corridor Link',
-    fromZoneId: 'zone-e',
-    toZoneId: 'zone-k',
-    lengthKm: 5.6,
+    name: 'Central Hospital Trauma Corridor Link',
+    fromZoneId: 'zone-c',
+    toZoneId: 'zone-c',
+    lengthKm: 3.2,
     status: 'CLEAR',
-    inundationDepthCm: 10,
-    accessibilityPercent: 90,
+    inundationDepthCm: 6,
+    accessibilityPercent: 94,
     criticalRoute: true,
     coordinates: [
-      [480, 450],
-      [500, 530],
-      [520, 600]
+      [395, 445],
+      [440, 460],
+      [480, 480]
     ]
   },
   {
     id: 'road-ind-bypass',
-    name: 'Industrial Heavy Transit Lane',
-    fromZoneId: 'zone-c',
-    toZoneId: 'zone-d',
+    name: 'Greenfield Industrial Heavy Transit Lane',
+    fromZoneId: 'zone-b',
+    toZoneId: 'zone-c',
     lengthKm: 6.8,
-    status: 'FLOODED',
-    inundationDepthCm: 55,
-    accessibilityPercent: 44,
+    status: 'CAUTION',
+    inundationDepthCm: 32,
+    accessibilityPercent: 65,
     criticalRoute: false,
     coordinates: [
-      [670, 360],
-      [720, 420],
-      [770, 500]
+      [265, 600],
+      [310, 630],
+      [360, 640]
     ]
   },
   {
     id: 'road-south-expressway',
-    name: 'South Colony Connector',
-    fromZoneId: 'zone-i',
+    name: 'Delta Warehouse Service Arterial',
+    fromZoneId: 'zone-c',
     toZoneId: 'zone-g',
     lengthKm: 7.3,
     status: 'CLEAR',
@@ -1659,426 +1944,26 @@ export const INITIAL_ROADS: RoadSegment[] = [
     accessibilityPercent: 95,
     criticalRoute: true,
     coordinates: [
-      [340, 580],
-      [350, 650],
-      [370, 710]
+      [460, 630],
+      [540, 725],
+      [600, 770]
     ]
   },
   {
-    id: 'road-north-feeder',
-    name: 'North Agricultural Feeder',
-    fromZoneId: 'zone-h',
-    toZoneId: 'zone-l',
-    lengthKm: 9.1,
-    status: 'CAUTION',
-    inundationDepthCm: 32,
-    accessibilityPercent: 64,
-    criticalRoute: false,
-    coordinates: [
-      [480, 220],
-      [560, 180],
-      [640, 180]
-    ]
-  },
-  {
-    id: 'road-hill-cut',
-    name: 'Hill Road Ridge Cut',
-    fromZoneId: 'zone-f',
-    toZoneId: 'zone-a',
-    lengthKm: 6.5,
-    status: 'CAUTION',
-    inundationDepthCm: 12,
-    accessibilityPercent: 72,
-    criticalRoute: false,
-    coordinates: [
-      [180, 350],
-      [240, 310],
-      [320, 280]
-    ]
-  },
-  {
-    id: 'road-west-artery',
-    name: 'Rural West Grain Highway',
-    fromZoneId: 'zone-j',
-    toZoneId: 'zone-i',
-    lengthKm: 8.9,
-    status: 'CLEAR',
-    inundationDepthCm: 4,
-    accessibilityPercent: 96,
-    criticalRoute: false,
-    coordinates: [
-      [180, 560],
-      [260, 570],
-      [340, 580]
-    ]
-  },
-  {
-    id: 'road-east-canal-levee',
-    name: 'East Canal Levee Service Road',
-    fromZoneId: 'zone-c',
-    toZoneId: 'zone-l',
-    lengthKm: 10.2,
-    status: 'BLOCKED',
-    inundationDepthCm: 110,
-    accessibilityPercent: 0,
-    criticalRoute: false,
-    coordinates: [
-      [670, 360],
-      [680, 260],
-      [640, 180]
-    ]
-  },
-  {
-    id: 'road-south-hosp-link',
-    name: 'South-to-Hospital Transit',
-    fromZoneId: 'zone-g',
-    toZoneId: 'zone-k',
-    lengthKm: 6.9,
-    status: 'CLEAR',
-    inundationDepthCm: 6,
-    accessibilityPercent: 94,
-    criticalRoute: true,
-    coordinates: [
-      [370, 710],
-      [440, 680],
-      [520, 600]
-    ]
-  },
-  {
-    id: 'road-r12-bypass',
-    name: 'Sector 6 Slum Bypass',
+    id: 'road-coastal',
+    name: 'East Coastal Highway (Madhavpur – Sundarpur)',
     fromZoneId: 'zone-e',
-    toZoneId: 'zone-c',
-    lengthKm: 12.8,
-    status: 'CAUTION',
-    inundationDepthCm: 22,
-    accessibilityPercent: 74,
-    criticalRoute: false,
-    coordinates: [
-      [480, 450],
-      [570, 420],
-      [630, 390],
-      [670, 360]
-    ]
-  },
-  {
-    id: 'road-ind-east',
-    name: 'East Industrial Freight Corridor',
-    fromZoneId: 'zone-c',
-    toZoneId: 'zone-d',
-    lengthKm: 7.4,
-    status: 'CLEAR',
-    inundationDepthCm: 14,
-    accessibilityPercent: 88,
-    criticalRoute: true,
-    coordinates: [
-      [670, 360],
-      [720, 430],
-      [770, 500]
-    ]
-  },
-  {
-    id: 'road-ind-hosp',
-    name: 'South Industrial Link Road',
-    fromZoneId: 'zone-d',
-    toZoneId: 'zone-k',
-    lengthKm: 8.1,
-    status: 'CLEAR',
-    inundationDepthCm: 8,
-    accessibilityPercent: 92,
-    criticalRoute: false,
-    coordinates: [
-      [770, 500],
-      [660, 550],
-      [520, 600]
-    ]
-  },
-  {
-    id: 'road-bus-south',
-    name: 'Bus Stand - South Colony Feeder',
-    fromZoneId: 'zone-i',
-    toZoneId: 'zone-g',
-    lengthKm: 5.3,
-    status: 'CLEAR',
-    inundationDepthCm: 5,
-    accessibilityPercent: 95,
-    criticalRoute: false,
-    coordinates: [
-      [340, 580],
-      [350, 650],
-      [370, 710]
-    ]
-  },
-  {
-    id: 'road-market-bus',
-    name: 'Old Market - Bus Stand Avenue',
-    fromZoneId: 'zone-b',
-    toZoneId: 'zone-i',
-    lengthKm: 4.8,
-    status: 'CAUTION',
-    inundationDepthCm: 19,
-    accessibilityPercent: 81,
-    criticalRoute: true,
-    coordinates: [
-      [350, 440],
-      [340, 510],
-      [340, 580]
-    ]
-  },
-  {
-    id: 'road-riverside-market',
-    name: 'Riverside Ferry Approach Road',
-    fromZoneId: 'zone-a',
-    toZoneId: 'zone-b',
-    lengthKm: 6.2,
-    status: 'FLOODED',
-    inundationDepthCm: 48,
-    accessibilityPercent: 44,
-    criticalRoute: true,
-    coordinates: [
-      [310, 270],
-      [330, 350],
-      [350, 440]
-    ]
-  },
-  {
-    id: 'road-hill-west',
-    name: 'Western Escarpment Bypass',
-    fromZoneId: 'zone-f',
-    toZoneId: 'zone-j',
-    lengthKm: 9.5,
-    status: 'CLEAR',
-    inundationDepthCm: 2,
-    accessibilityPercent: 98,
-    criticalRoute: false,
-    coordinates: [
-      [180, 350],
-      [170, 450],
-      [180, 560]
-    ]
-  },
-  {
-    id: 'road-north-central',
-    name: 'North Corridor Mainway',
-    fromZoneId: 'zone-l',
     toZoneId: 'zone-e',
-    lengthKm: 13.1,
-    status: 'CLEAR',
-    inundationDepthCm: 11,
-    accessibilityPercent: 89,
-    criticalRoute: true,
-    coordinates: [
-      [640, 180],
-      [560, 310],
-      [480, 450]
-    ]
-  },
-  {
-    id: 'road-junction-central',
-    name: 'River Junction - Central Artery',
-    fromZoneId: 'zone-h',
-    toZoneId: 'zone-e',
-    lengthKm: 7.9,
-    status: 'CAUTION',
-    inundationDepthCm: 21,
-    accessibilityPercent: 80,
-    criticalRoute: true,
-    coordinates: [
-      [480, 220],
-      [480, 330],
-      [480, 450]
-    ]
-  },
-  {
-    id: 'road-canal-cross',
-    name: 'East Canal Siphon Road',
-    fromZoneId: 'zone-d',
-    toZoneId: 'zone-c',
-    lengthKm: 6.7,
-    status: 'FLOODED',
-    inundationDepthCm: 58,
-    accessibilityPercent: 35,
-    criticalRoute: false,
-    coordinates: [
-      [770, 500],
-      [710, 430],
-      [670, 360]
-    ]
-  },
-  {
-    id: 'road-metro-corridor',
-    name: 'Sector 4 Metro Underpass Road',
-    fromZoneId: 'zone-e',
-    toZoneId: 'zone-g',
-    lengthKm: 9.8,
-    status: 'CLEAR',
-    inundationDepthCm: 9,
-    accessibilityPercent: 91,
-    criticalRoute: true,
-    coordinates: [
-      [480, 450],
-      [430, 580],
-      [370, 710]
-    ]
-  },
-  {
-    id: 'road-hill-crest',
-    name: 'Ridge Top Radio Station Road',
-    fromZoneId: 'zone-f',
-    toZoneId: 'zone-a',
-    lengthKm: 5.1,
-    status: 'CLEAR',
-    inundationDepthCm: 3,
-    accessibilityPercent: 97,
-    criticalRoute: false,
-    coordinates: [
-      [180, 350],
-      [240, 310],
-      [310, 270]
-    ]
-  },
-  {
-    id: 'road-south-ring',
-    name: 'Southern Bypass Expressway',
-    fromZoneId: 'zone-g',
-    toZoneId: 'zone-d',
-    lengthKm: 15.6,
-    status: 'CLEAR',
-    inundationDepthCm: 7,
-    accessibilityPercent: 93,
-    criticalRoute: false,
-    coordinates: [
-      [370, 710],
-      [570, 680],
-      [770, 500]
-    ]
-  },
-  {
-    id: 'road-barrage-road',
-    name: 'Bhairav Dam Barrage Service Crest',
-    fromZoneId: 'zone-h',
-    toZoneId: 'zone-a',
-    lengthKm: 8.8,
-    status: 'CAUTION',
-    inundationDepthCm: 31,
-    accessibilityPercent: 65,
-    criticalRoute: true,
-    coordinates: [
-      [480, 220],
-      [390, 240],
-      [310, 270]
-    ]
-  },
-  {
-    id: 'road-rural-bund',
-    name: 'Rural Drain Embankment Way',
-    fromZoneId: 'zone-j',
-    toZoneId: 'zone-g',
-    lengthKm: 11.2,
-    status: 'CLEAR',
-    inundationDepthCm: 10,
-    accessibilityPercent: 90,
-    criticalRoute: false,
-    coordinates: [
-      [180, 560],
-      [270, 640],
-      [370, 710]
-    ]
-  },
-  {
-    id: 'road-hosp-market',
-    name: 'West Hospital Access Road',
-    fromZoneId: 'zone-k',
-    toZoneId: 'zone-b',
-    lengthKm: 7.2,
-    status: 'CLEAR',
-    inundationDepthCm: 12,
-    accessibilityPercent: 88,
-    criticalRoute: false,
-    coordinates: [
-      [520, 600],
-      [430, 520],
-      [350, 440]
-    ]
-  },
-  {
-    id: 'road-north-market',
-    name: 'North Canal Flyover',
-    fromZoneId: 'zone-l',
-    toZoneId: 'zone-h',
-    lengthKm: 7.8,
-    status: 'CLEAR',
-    inundationDepthCm: 8,
-    accessibilityPercent: 92,
-    criticalRoute: false,
-    coordinates: [
-      [640, 180],
-      [560, 200],
-      [480, 220]
-    ]
-  },
-  {
-    id: 'road-bus-hosp',
-    name: 'Transit Hub - Hospital Rapid Way',
-    fromZoneId: 'zone-i',
-    toZoneId: 'zone-k',
-    lengthKm: 6.4,
-    status: 'CLEAR',
-    inundationDepthCm: 5,
-    accessibilityPercent: 95,
-    criticalRoute: true,
-    coordinates: [
-      [340, 580],
-      [430, 590],
-      [520, 600]
-    ]
-  },
-  {
-    id: 'road-east-ring-south',
-    name: 'Outer East Bypass Section 2',
-    fromZoneId: 'zone-c',
-    toZoneId: 'zone-g',
     lengthKm: 16.4,
-    status: 'CAUTION',
-    inundationDepthCm: 25,
-    accessibilityPercent: 75,
-    criticalRoute: false,
-    coordinates: [
-      [670, 360],
-      [620, 540],
-      [370, 710]
-    ]
-  },
-  {
-    id: 'road-industrial-rail',
-    name: 'Industrial Rail Siding Road',
-    fromZoneId: 'zone-d',
-    toZoneId: 'zone-e',
-    lengthKm: 10.3,
     status: 'CLEAR',
-    inundationDepthCm: 11,
-    accessibilityPercent: 89,
-    criticalRoute: false,
+    inundationDepthCm: 8,
+    accessibilityPercent: 92,
+    criticalRoute: true,
     coordinates: [
-      [770, 500],
-      [620, 480],
-      [480, 450]
-    ]
-  },
-  {
-    id: 'road-central-market-sec2',
-    name: 'Central Bazaar Heritage Link',
-    fromZoneId: 'zone-e',
-    toZoneId: 'zone-b',
-    lengthKm: 3.9,
-    status: 'CLEAR',
-    inundationDepthCm: 14,
-    accessibilityPercent: 86,
-    criticalRoute: false,
-    coordinates: [
-      [480, 450],
-      [410, 445],
-      [350, 440]
+      [680, 640],
+      [760, 680],
+      [820, 700],
+      [920, 740]
     ]
   }
 ];

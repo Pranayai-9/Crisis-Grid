@@ -13,6 +13,8 @@ import { PresentationView } from './components/common/PresentationView';
 
 // Tab Views
 import { OverviewView } from './components/views/OverviewView';
+import { MissionReplayView } from './components/views/MissionReplayView';
+import { TechnicalView } from './components/views/TechnicalView';
 import { LiveSituationView } from './components/views/LiveSituationView';
 import { PriorityZonesView } from './components/views/PriorityZonesView';
 import { ResourcesView } from './components/views/ResourcesView';
@@ -35,6 +37,8 @@ const MainContent: React.FC = () => {
       <Sidebar />
       <main className="flex-1 flex flex-col overflow-hidden bg-[#070b14]">
         {activeTab === 'overview' && <OverviewView />}
+        {activeTab === 'replay' && <MissionReplayView />}
+        {activeTab === 'technical' && <TechnicalView />}
         {activeTab === 'situation' && <LiveSituationView />}
         {activeTab === 'priority' && <PriorityZonesView />}
         {activeTab === 'resources' && <ResourcesView />}

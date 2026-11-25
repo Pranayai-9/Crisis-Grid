@@ -1,0 +1,31 @@
+{
+  "scenario_id": "E8",
+  "scenario_name": "E8 \u2014 High Population Exposure",
+  "scenario_description": "Elevated population exposure and evacuation demand straining shelter and relief capacities.",
+  "scenario_category": "compound_flooding",
+  "initial_conditions": {
+    "initial_reservoir_pct": 89.0,
+    "initial_soil_saturation_pct": 78.0
+  },
+  "environmental_parameters": {
+    "rainfall_peak_mm_hr": 150.0,
+    "rainfall_duration_steps": 16,
+    "dam_release_cusecs": 46000.0
+  },
+  "infrastructure_conditions": {
+    "drainage_blockage_pct": 45.0,
+    "hospital_disruption_factor": 0.35,
+    "road_closure_threshold_cm": 110.0
+  },
+  "population_conditions": {
+    "exposure_multiplier": 1.28
+  },
+  "resource_conditions": {
+    "inventory_scale_factor": 0.85,
+    "demand_multiplier": 1.2
+  },
+  "simulation_duration": 120,
+  "simulation_step_interval": 5,
+  "random_seed": 408,
+  "experiment_version": "1.0.0"
+}

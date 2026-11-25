@@ -1,0 +1,14 @@
+experiment_run_id,simulation_step,nh27_closed,closed_roads,unreachable_zones,solver_status,fulfillment_pct,avg_delivery_min
+canonical_E1,0,False,,,OPTIMAL,76.76,17.87
+canonical_E1,2,False,,,OPTIMAL,61.07,22.09
+canonical_E1,4,False,,,OPTIMAL,37.98,22.74
+canonical_E1,6,False,,,OPTIMAL,29.58,28.19
+canonical_E1,8,True,NH-27,,OPTIMAL,20.36,56.71
+canonical_E1,10,True,"NH-27,RD_W2_Z4,RD_W3_Z5,NH-48_SOUTH",,OPTIMAL,19.68,60.68
+canonical_E1,12,True,"NH-27,RD_W2_Z4,RD_W3_Z5,NH-48_SOUTH",,OPTIMAL,19.77,94.62
+canonical_E1,14,True,"NH-27,RD_W2_Z4,RD_W3_Z5,NH-48_SOUTH",,OPTIMAL,7.98,122.21
+canonical_E1,16,True,"NH-27,RD_W2_Z4,RD_W3_Z5,NH-48_SOUTH",,OPTIMAL,7.98,120.33
+canonical_E1,18,True,"NH-27,RD_W2_Z4,RD_W3_Z5,NH-48_SOUTH",,OPTIMAL,8.48,117.11
+canonical_E1,20,True,"NH-27,RD_W2_Z4,RD_W3_Z5,NH-48_SOUTH",,OPTIMAL,8.75,113.88
+canonical_E1,22,True,"NH-27,RD_W2_Z4,RD_W3_Z5,NH-48_SOUTH",,OPTIMAL,9.04,110.74
+canonical_E1,24,True,"NH-27,RD_W2_Z4,RD_W3_Z5,NH-48_SOUTH",,OPTIMAL,9.04,107.75

@@ -32,11 +32,25 @@ export const Header: React.FC = () => {
     startDemo,
     setShowIntroModal,
     setShowPresentationMode,
-    activeAlert
+    activeAlert,
+    currentMode,
+    setSimulationMode,
+    setActiveTab,
+    backendConnected,
+    backendState,
+    stepBackendSimulation
   } = useSimulation();
 
   const [showScenarioDropdown, setShowScenarioDropdown] = useState(false);
   const [showOperatorMenu, setShowOperatorMenu] = useState(false);
+
+  const handleModeChange = (mode: 'LIVE_COMMAND' | 'MISSION_REPLAY' | 'ANALYSIS' | 'TECHNICAL') => {
+    setSimulationMode(mode);
+    if (mode === 'LIVE_COMMAND') setActiveTab('overview');
+    else if (mode === 'MISSION_REPLAY') setActiveTab('replay');
+    else if (mode === 'ANALYSIS') setActiveTab('analytics');
+    else if (mode === 'TECHNICAL') setActiveTab('technical');
+  };
 
   return (
     <header className="bg-[#0b0f17] border-b border-slate-800/80 sticky top-0 z-40 text-slate-200">
@@ -52,6 +66,25 @@ export const Header: React.FC = () => {
           <span className="text-slate-400 hidden md:inline">Synthetic Scenario: Varuna District Flood (12 Zones, ~180k Population Exposed)</span>
         </div>
         <div className="flex items-center gap-3">
+          <span
+            className={`text-[11px] px-2 py-0.5 rounded border ${
+              backendConnected
+                ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+                : 'bg-slate-800 border-slate-700 text-slate-400'
+            }`}
+          >
+            {backendConnected
+              ? `ML+MILP Backend: Step ${backendState?.simulation_step ?? 0} (T+${backendState?.simulation_time_min ?? 0}m)`
+              : 'Backend Offline (Fallback Mode)'}
+          </span>
+          {backendConnected && (
+            <button
+              onClick={() => stepBackendSimulation(1)}
+              className="text-[11px] px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 hover:bg-cyan-500/25 cursor-pointer"
+            >
+              Step +5m
+            </button>
+          )}
           <span className="text-slate-400 text-[11px] hidden lg:inline">Last cycle: {lastUpdated}</span>
           <button
             onClick={() => setShowIntroModal(true)}
@@ -134,6 +167,58 @@ export const Header: React.FC = () => {
               </div>
             )}
           </div>
+        </div>
+
+        {/* Center: Four Operational Modes Switcher */}
+        <div className="hidden lg:flex items-center bg-slate-900/90 p-1 rounded-lg border border-slate-800 shadow-inner">
+          <button
+            onClick={() => handleModeChange('LIVE_COMMAND')}
+            className={`px-3 py-1 rounded-md text-xs font-mono font-bold flex items-center gap-1.5 transition cursor-pointer ${
+              currentMode === 'LIVE_COMMAND'
+                ? 'bg-rose-600 text-white shadow-md shadow-rose-900/50'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+            }`}
+            title="Live Operational Command Center"
+          >
+            <span className={`w-2 h-2 rounded-full ${currentMode === 'LIVE_COMMAND' ? 'bg-white animate-pulse' : 'bg-rose-400'}`} />
+            <span>LIVE COMMAND</span>
+          </button>
+
+          <button
+            onClick={() => handleModeChange('MISSION_REPLAY')}
+            className={`px-3 py-1 rounded-md text-xs font-mono font-bold flex items-center gap-1.5 transition cursor-pointer ${
+              currentMode === 'MISSION_REPLAY'
+                ? 'bg-cyan-600 text-white shadow-md shadow-cyan-900/50'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+            }`}
+            title="Mission Replay & Milestone Time Travel (T+00 to T+25)"
+          >
+            <span>⏪ MISSION REPLAY</span>
+          </button>
+
+          <button
+            onClick={() => handleModeChange('ANALYSIS')}
+            className={`px-3 py-1 rounded-md text-xs font-mono font-bold flex items-center gap-1.5 transition cursor-pointer ${
+              currentMode === 'ANALYSIS'
+                ? 'bg-blue-600 text-white shadow-md shadow-blue-900/50'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+            }`}
+            title="Operational Analytics & Counterfactual Benchmarks"
+          >
+            <span>📊 ANALYSIS</span>
+          </button>
+
+          <button
+            onClick={() => handleModeChange('TECHNICAL')}
+            className={`px-3 py-1 rounded-md text-xs font-mono font-bold flex items-center gap-1.5 transition cursor-pointer ${
+              currentMode === 'TECHNICAL'
+                ? 'bg-purple-600 text-white shadow-md shadow-purple-900/50'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+            }`}
+            title="Multi-Criteria Math Sandbox & Institutional Architecture"
+          >
+            <span>⚙️ TECHNICAL</span>
+          </button>
         </div>
 
         {/* Right: Operational Controls */}

@@ -1,0 +1,240 @@
+{
+  "feature_order": [
+    "rainfall_intensity_mm_hr",
+    "accumulated_rainfall_mm",
+    "flood_depth_cm",
+    "flood_depth_change_cm",
+    "river_water_level_m",
+    "reservoir_level_pct",
+    "reservoir_release_cusecs",
+    "soil_saturation_pct",
+    "drainage_blockage_pct",
+    "elevation_m",
+    "impervious_surface_pct",
+    "drainage_capacity_mm_hr",
+    "surface_runoff_rate_mm_hr",
+    "total_population",
+    "population_density_km2",
+    "population_exposure_pct",
+    "vulnerable_population_pct",
+    "estimated_evacuation_demand",
+    "hospital_capacity_remaining_pct",
+    "shelter_capacity_remaining_pct",
+    "road_accessibility_pct",
+    "blocked_road_count",
+    "affected_critical_facilities",
+    "simulation_step",
+    "rainfall_growth_rate_pct",
+    "incident_growth_rate_pct",
+    "emergency_response_capacity_stress_pct"
+  ],
+  "imputer_strategy": "median",
+  "scaler": "StandardScaler",
+  "partition_strategy": "grouped_by_simulation_run_id_and_scenario",
+  "partition_seed": 100,
+  "total_rows_validated": 2250,
+  "duplicate_rows_removed": 0,
+  "invalid_rows_removed": 0,
+  "constant_features": [],
+  "extreme_value_counts": {},
+  "feature_stats": {
+    "rainfall_intensity_mm_hr": {
+      "mean": 58.0101,
+      "std": 53.8191,
+      "min": 0.534,
+      "max": 242.337,
+      "median": 40.5055
+    },
+    "accumulated_rainfall_mm": {
+      "mean": 76.8048,
+      "std": 59.038,
+      "min": 0.0,
+      "max": 284.21,
+      "median": 66.851
+    },
+    "flood_depth_cm": {
+      "mean": 82.1113,
+      "std": 79.3747,
+      "min": 0.0,
+      "max": 420.0,
+      "median": 56.844
+    },
+    "flood_depth_change_cm": {
+      "mean": 4.5434,
+      "std": 5.7127,
+      "min": -3.994,
+      "max": 27.153,
+      "median": 3.2755
+    },
+    "river_water_level_m": {
+      "mean": 4.7631,
+      "std": 1.7794,
+      "min": 2.363,
+      "max": 11.417,
+      "median": 4.456
+    },
+    "reservoir_level_pct": {
+      "mean": 86.4842,
+      "std": 7.8286,
+      "min": 59.944,
+      "max": 101.24,
+      "median": 88.7455
+    },
+    "reservoir_release_cusecs": {
+      "mean": 43816.4381,
+      "std": 23088.1061,
+      "min": 15077.04,
+      "max": 81811.93,
+      "median": 37043.18
+    },
+    "soil_saturation_pct": {
+      "mean": 85.828,
+      "std": 13.1754,
+      "min": 47.123,
+      "max": 99.5,
+      "median": 88.0225
+    },
+    "drainage_blockage_pct": {
+      "mean": 44.0656,
+      "std": 24.3904,
+      "min": 16.654,
+      "max": 82.953,
+      "median": 34.3585
+    },
+    "elevation_m": {
+      "mean": 274.4,
+      "std": 265.5294,
+      "min": 12.0,
+      "max": 780.0,
+      "median": 214.0
+    },
+    "impervious_surface_pct": {
+      "mean": 51.0,
+      "std": 25.044,
+      "min": 18.0,
+      "max": 82.0,
+      "median": 62.0
+    },
+    "drainage_capacity_mm_hr": {
+      "mean": 35.6,
+      "std": 7.1722,
+      "min": 25.0,
+      "max": 45.0,
+      "median": 38.0
+    },
+    "surface_runoff_rate_mm_hr": {
+      "mean": 55.6744,
+      "std": 54.2678,
+      "min": 0.0,
+      "max": 242.194,
+      "median": 36.3105
+    },
+    "total_population": {
+      "mean": 682640.0,
+      "std": 495047.7011,
+      "min": 48200.0,
+      "max": 1452300.0,
+      "median": 618800.0
+    },
+    "population_density_km2": {
+      "mean": 1631.62,
+      "std": 1223.2465,
+      "min": 90.9,
+      "max": 3397.2,
+      "median": 1929.4
+    },
+    "population_exposure_pct": {
+      "mean": 44.1308,
+      "std": 24.6229,
+      "min": 8.332,
+      "max": 96.0,
+      "median": 38.166
+    },
+    "vulnerable_population_pct": {
+      "mean": 67.6,
+      "std": 13.7492,
+      "min": 52.0,
+      "max": 91.0,
+      "median": 63.0
+    },
+    "estimated_evacuation_demand": {
+      "mean": 116750.73,
+      "std": 121882.8437,
+      "min": 1196.7,
+      "max": 461482.8,
+      "median": 63473.85
+    },
+    "hospital_capacity_remaining_pct": {
+      "mean": 31.9246,
+      "std": 20.1674,
+      "min": 1.0,
+      "max": 67.668,
+      "median": 33.857
+    },
+    "shelter_capacity_remaining_pct": {
+      "mean": 1.0878,
+      "std": 1.0878,
+      "min": 1.0,
+      "max": 20.151,
+      "median": 1.0
+    },
+    "road_accessibility_pct": {
+      "mean": 57.9846,
+      "std": 30.2622,
+      "min": 5.0,
+      "max": 100.0,
+      "median": 66.4105
+    },
+    "blocked_road_count": {
+      "mean": 2.7667,
+      "std": 2.9599,
+      "min": 0.0,
+      "max": 12.0,
+      "median": 2.0
+    },
+    "affected_critical_facilities": {
+      "mean": 1.78,
+      "std": 0.8284,
+      "min": 1.0,
+      "max": 3.0,
+      "median": 2.0
+    },
+    "simulation_step": {
+      "mean": 12.0,
+      "std": 7.2111,
+      "min": 0.0,
+      "max": 24.0,
+      "median": 12.0
+    },
+    "rainfall_growth_rate_pct": {
+      "mean": -1.7033,
+      "std": 30.5474,
+      "min": -60.14,
+      "max": 227.767,
+      "median": -6.9305
+    },
+    "incident_growth_rate_pct": {
+      "mean": 22.6481,
+      "std": 19.842,
+      "min": -4.266,
+      "max": 92.174,
+      "median": 16.3815
+    },
+    "emergency_response_capacity_stress_pct": {
+      "mean": 73.6563,
+      "std": 14.7635,
+      "min": 42.497,
+      "max": 98.2,
+      "median": 71.697
+    }
+  },
+  "target_stats": {
+    "mean": 54.4022,
+    "std": 25.7949,
+    "min": 11.5103,
+    "max": 97.8874,
+    "median": 50.7647,
+    "q25": 32.978,
+    "q75": 74.2274
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "experiment_run_id": "canonical_E8",
+  "scenario_id": "E8",
+  "scenario_name": "E8 \u2014 High Population Exposure",
+  "scenario_category": "compound_flooding",
+  "random_seed": 408,
+  "total_steps": 24,
+  "peak_flood_depth_cm": 296.23,
+  "mean_risk_score": 72.23,
+  "max_risk_score": 96.61,
+  "final_fulfillment_pct": 11.68,
+  "final_unmet_index": 22.6684,
+  "final_avg_delivery_min": 89.95,
+  "nh27_closed_steps": 8,
+  "performance_ms": {
+    "mean_sim_step_ms": 0.108,
+    "mean_risk_pred_ms": 99.257,
+    "mean_opt_solve_ms": 9.157
+  }
+}

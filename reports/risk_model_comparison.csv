@@ -1,0 +1,4 @@
+model,mae,rmse,r2,spearman_rho,top_2_critical_recall
+CrisisGrid_ML,1.8352,2.6758,0.9895,0.9942,1.0
+Persistence_Baseline,8.998,13.1232,0.7464,0.8993,1.0
+Heuristic_Eq1_Baseline,8.8223,11.2636,0.8132,0.9426,0.9833

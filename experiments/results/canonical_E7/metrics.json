@@ -1,0 +1,20 @@
+{
+  "experiment_run_id": "canonical_E7",
+  "scenario_id": "E7",
+  "scenario_name": "E7 \u2014 Urban Drainage Failure",
+  "scenario_category": "urban_drainage_failure",
+  "random_seed": 407,
+  "total_steps": 24,
+  "peak_flood_depth_cm": 357.92,
+  "mean_risk_score": 67.78,
+  "max_risk_score": 96.61,
+  "final_fulfillment_pct": 17.05,
+  "final_unmet_index": 21.8708,
+  "final_avg_delivery_min": 85.42,
+  "nh27_closed_steps": 8,
+  "performance_ms": {
+    "mean_sim_step_ms": 0.102,
+    "mean_risk_pred_ms": 97.983,
+    "mean_opt_solve_ms": 7.22
+  }
+}

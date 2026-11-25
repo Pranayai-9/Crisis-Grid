@@ -1,0 +1,31 @@
+{
+  "scenario_id": "E7",
+  "scenario_name": "E7 \u2014 Urban Drainage Failure",
+  "scenario_description": "Severe 88% urban drainage blockage causing rapid surface ponding under moderate-heavy rain.",
+  "scenario_category": "urban_drainage_failure",
+  "initial_conditions": {
+    "initial_reservoir_pct": 84.0,
+    "initial_soil_saturation_pct": 82.0
+  },
+  "environmental_parameters": {
+    "rainfall_peak_mm_hr": 130.0,
+    "rainfall_duration_steps": 18,
+    "dam_release_cusecs": 32000.0
+  },
+  "infrastructure_conditions": {
+    "drainage_blockage_pct": 88.0,
+    "hospital_disruption_factor": 0.2,
+    "road_closure_threshold_cm": 110.0
+  },
+  "population_conditions": {
+    "exposure_multiplier": 1.0
+  },
+  "resource_conditions": {
+    "inventory_scale_factor": 1.0,
+    "demand_multiplier": 1.0
+  },
+  "simulation_duration": 120,
+  "simulation_step_interval": 5,
+  "random_seed": 407,
+  "experiment_version": "1.0.0"
+}

@@ -1,0 +1,144 @@
+{
+  "model_version": "1.0.0",
+  "training_date_utc": "2026-11-25T13:06:22.139936+00:00",
+  "model_algorithm": "RandomForestRegressor",
+  "selected_candidate": "RandomForest_cfg_1",
+  "hyperparameters": {
+    "n_estimators": 100,
+    "max_depth": 10,
+    "min_samples_split": 4,
+    "min_samples_leaf": 2,
+    "max_features": 0.7
+  },
+  "forecast_horizon_minutes": 30,
+  "feature_count": 27,
+  "feature_list": [
+    "rainfall_intensity_mm_hr",
+    "accumulated_rainfall_mm",
+    "flood_depth_cm",
+    "flood_depth_change_cm",
+    "river_water_level_m",
+    "reservoir_level_pct",
+    "reservoir_release_cusecs",
+    "soil_saturation_pct",
+    "drainage_blockage_pct",
+    "elevation_m",
+    "impervious_surface_pct",
+    "drainage_capacity_mm_hr",
+    "surface_runoff_rate_mm_hr",
+    "total_population",
+    "population_density_km2",
+    "population_exposure_pct",
+    "vulnerable_population_pct",
+    "estimated_evacuation_demand",
+    "hospital_capacity_remaining_pct",
+    "shelter_capacity_remaining_pct",
+    "road_accessibility_pct",
+    "blocked_road_count",
+    "affected_critical_facilities",
+    "simulation_step",
+    "rainfall_growth_rate_pct",
+    "incident_growth_rate_pct",
+    "emergency_response_capacity_stress_pct"
+  ],
+  "target_definition": "Composite 0-100 FutureImpactIndex at t+30min (flood depth 30%, exposure 25%, infra disruption 20%, evac demand 15%, capacity stress 10%)",
+  "dataset_version": "varuna_sim_v1",
+  "training_scenario_count": 18,
+  "validation_scenario_count": 6,
+  "training_observation_count": 2250,
+  "validation_observation_count": 750,
+  "random_seed": 42,
+  "validation_experiments": [
+    {
+      "candidate": "RandomForest_cfg_1",
+      "algorithm": "RandomForestRegressor",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 10,
+        "min_samples_split": 4,
+        "min_samples_leaf": 2,
+        "max_features": 0.7
+      },
+      "val_metrics": {
+        "mae": 1.796,
+        "rmse": 2.7643,
+        "r2": 0.9886,
+        "spearman_rho": 0.9946
+      }
+    },
+    {
+      "candidate": "RandomForest_cfg_2",
+      "algorithm": "RandomForestRegressor",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 14,
+        "min_samples_split": 4,
+        "min_samples_leaf": 2,
+        "max_features": 0.7
+      },
+      "val_metrics": {
+        "mae": 1.8203,
+        "rmse": 2.8049,
+        "r2": 0.9883,
+        "spearman_rho": 0.9946
+      }
+    },
+    {
+      "candidate": "RandomForest_cfg_3",
+      "algorithm": "RandomForestRegressor",
+      "params": {
+        "n_estimators": 250,
+        "max_depth": null,
+        "min_samples_split": 2,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt"
+      },
+      "val_metrics": {
+        "mae": 1.9592,
+        "rmse": 2.7932,
+        "r2": 0.9884,
+        "spearman_rho": 0.9939
+      }
+    },
+    {
+      "candidate": "GradientBoosting_cfg_1",
+      "algorithm": "GradientBoostingRegressor",
+      "params": {
+        "n_estimators": 180,
+        "max_depth": 4,
+        "learning_rate": 0.06,
+        "subsample": 0.85,
+        "random_state": 42
+      },
+      "val_metrics": {
+        "mae": 1.8944,
+        "rmse": 2.6008,
+        "r2": 0.9899,
+        "spearman_rho": 0.9938
+      }
+    }
+  ],
+  "validation_baselines": {
+    "persistence": {
+      "mae": 8.689,
+      "rmse": 12.7145,
+      "r2": 0.7598,
+      "spearman_rho": 0.8977
+    },
+    "heuristic_eq1": {
+      "mae": 8.817,
+      "rmse": 11.294,
+      "r2": 0.8105,
+      "spearman_rho": 0.94
+    }
+  },
+  "modeling_disclaimer": "Trained on synthetic Varuna simulator trajectories to predict simulator t+30min impact. Not a real-world hydrological forecast model.",
+  "test_evaluation_metrics": {
+    "mae": 1.8352,
+    "rmse": 2.6758,
+    "r2": 0.9895,
+    "spearman_rho": 0.9942,
+    "top_2_critical_recall": 1.0
+  },
+  "test_scenario_count": 6
+}

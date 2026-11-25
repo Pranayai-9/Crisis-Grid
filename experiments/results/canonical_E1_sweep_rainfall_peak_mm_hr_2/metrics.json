@@ -1,0 +1,20 @@
+{
+  "experiment_run_id": "canonical_E1_sweep_rainfall_peak_mm_hr_2",
+  "scenario_id": "E1_sweep_rainfall_peak_mm_hr_2",
+  "scenario_name": "E1 \u2014 Flash Flood (rainfall_peak_mm_hr=150.0)",
+  "scenario_category": "flash_flood",
+  "random_seed": 1403,
+  "total_steps": 24,
+  "peak_flood_depth_cm": 156.73,
+  "mean_risk_score": 52.72,
+  "max_risk_score": 84.64,
+  "final_fulfillment_pct": 22.54,
+  "final_unmet_index": 11.0861,
+  "final_avg_delivery_min": 71.85,
+  "nh27_closed_steps": 5,
+  "performance_ms": {
+    "mean_sim_step_ms": 0.101,
+    "mean_risk_pred_ms": 95.32,
+    "mean_opt_solve_ms": 7.478
+  }
+}

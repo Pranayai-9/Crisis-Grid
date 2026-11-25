@@ -15,7 +15,10 @@ import {
   Database,
   Info,
   ChevronRight,
-  Activity
+  Activity,
+  History,
+  Calculator,
+  Film
 } from 'lucide-react';
 
 interface NavItem {
@@ -28,21 +31,45 @@ interface NavItem {
 }
 
 export const Sidebar: React.FC = () => {
-  const { activeTab, setActiveTab, kpis } = useSimulation();
+  const { activeTab, setActiveTab, kpis, simTimeCode, setSimulationMode } = useSimulation();
 
   const navItems: NavItem[] = [
     {
       id: 'overview',
-      label: 'Overview',
+      label: 'Live Command',
       icon: LayoutDashboard,
-      category: 'OPERATIONAL COMMAND'
+      category: 'FOUR OPERATIONAL MODES',
+      badge: 'MODE 1',
+      badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30'
+    },
+    {
+      id: 'replay',
+      label: 'Mission Replay',
+      icon: Film,
+      badge: simTimeCode,
+      badgeColor: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30'
+    },
+    {
+      id: 'analytics',
+      label: 'Analysis & Counterfactual',
+      icon: Activity,
+      badge: 'MODE 3',
+      badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30'
+    },
+    {
+      id: 'technical',
+      label: 'Technical Formulation',
+      icon: Calculator,
+      badge: 'MODE 4',
+      badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30'
     },
     {
       id: 'situation',
       label: 'Live Situation',
       icon: Radio,
       badge: 'LIVE',
-      badgeColor: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30'
+      badgeColor: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
+      category: 'DECISION INTELLIGENCE'
     },
     {
       id: 'priority',
@@ -60,8 +87,7 @@ export const Sidebar: React.FC = () => {
     {
       id: 'allocation',
       label: 'Allocation Engine',
-      icon: Boxes,
-      category: 'DECISION INTELLIGENCE'
+      icon: Boxes
     },
     {
       id: 'routes',
@@ -69,11 +95,6 @@ export const Sidebar: React.FC = () => {
       icon: Navigation,
       badge: kpis.roadsBlockedCount > 0 ? `${kpis.roadsBlockedCount} BLOCKED` : undefined,
       badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30'
-    },
-    {
-      id: 'analytics',
-      label: 'Operational Analytics',
-      icon: Activity
     },
     {
       id: 'forecast',
@@ -116,6 +137,14 @@ export const Sidebar: React.FC = () => {
     }
   ];
 
+  const handleNavClick = (id: string) => {
+    setActiveTab(id);
+    if (id === 'overview') setSimulationMode('LIVE_COMMAND');
+    else if (id === 'replay') setSimulationMode('MISSION_REPLAY');
+    else if (id === 'analytics') setSimulationMode('ANALYSIS');
+    else if (id === 'technical') setSimulationMode('TECHNICAL');
+  };
+
   return (
     <aside className="w-64 bg-[#080c14] border-r border-slate-800/80 flex flex-col justify-between shrink-0 select-none text-slate-300">
       {/* Top Section / Nav list */}
@@ -136,7 +165,7 @@ export const Sidebar: React.FC = () => {
                 </div>
               )}
               <button
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => handleNavClick(item.id)}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded text-xs font-medium transition cursor-pointer group ${
                   isActive
                     ? 'bg-cyan-950/70 text-cyan-200 border border-cyan-800/60 shadow-sm shadow-cyan-950'

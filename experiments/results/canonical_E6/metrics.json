@@ -1,0 +1,20 @@
+{
+  "experiment_run_id": "canonical_E6",
+  "scenario_id": "E6",
+  "scenario_name": "E6 \u2014 Resource Shortage",
+  "scenario_category": "compound_flooding",
+  "random_seed": 406,
+  "total_steps": 24,
+  "peak_flood_depth_cm": 294.26,
+  "mean_risk_score": 69.85,
+  "max_risk_score": 96.61,
+  "final_fulfillment_pct": 8.86,
+  "final_unmet_index": 22.9731,
+  "final_avg_delivery_min": 90.57,
+  "nh27_closed_steps": 8,
+  "performance_ms": {
+    "mean_sim_step_ms": 0.102,
+    "mean_risk_pred_ms": 94.331,
+    "mean_opt_solve_ms": 8.482
+  }
+}

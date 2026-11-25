@@ -1,0 +1,7 @@
+{
+  "checked_scenario": "E4",
+  "simulation_invariants_passed": true,
+  "prediction_invariants_passed": true,
+  "optimization_invariants_passed": true,
+  "violations": []
+}

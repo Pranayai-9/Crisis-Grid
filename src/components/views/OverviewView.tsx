@@ -17,7 +17,12 @@ import {
   Sliders,
   ExternalLink,
   ChevronRight,
-  HelpCircle
+  HelpCircle,
+  CloudRain,
+  Waves,
+  PhoneCall,
+  RotateCcw,
+  Navigation
 } from 'lucide-react';
 
 export const OverviewView: React.FC = () => {
@@ -33,8 +38,16 @@ export const OverviewView: React.FC = () => {
     runOptimization,
     isOptimizing,
     nh27Blocked,
-    activeRoutes
+    activeRoutes,
+    triggerSimulationEvent,
+    runReplanning,
+    incidents,
+    simTimeCode
   } = useSimulation();
+
+  const isRerouted = activeRoutes.some(
+    (r) => (r.id === 'route-ring-east' || r.id === 'route-varuna-02-reroute') && r.isRecommended
+  );
 
   const [showExplainModal, setShowExplainModal] = useState(false);
   const [rejectReason, setRejectReason] = useState('');
@@ -103,11 +116,137 @@ export const OverviewView: React.FC = () => {
         </div>
       </div>
 
-      {/* 2. Main Area: Map (Left/Center) + Operational Intelligence (Right) */}
+      {/* 2. Interactive Disaster Event Injection Deck */}
+      <div className="bg-slate-900/90 border border-slate-800 p-3 rounded-lg shadow-md flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs font-mono">
+        <div className="flex items-center gap-2">
+          <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider px-2 py-0.5 rounded bg-amber-950/60 border border-amber-800/60">
+            EVENT INJECTOR
+          </span>
+          <span className="text-slate-300 font-bold hidden sm:inline">Simulate Compounding Cascades:</span>
+        </div>
+
+        <div className="flex items-center flex-wrap gap-2">
+          <button
+            onClick={() => triggerSimulationEvent('CLOUDBURST')}
+            className="px-2.5 py-1.5 rounded bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs flex items-center gap-1.5 transition cursor-pointer"
+            title="Inject Sudden High-Intensity Rainfall (+35% across Varuna)"
+          >
+            <CloudRain className="w-3.5 h-3.5 text-cyan-400" />
+            <span>+ Cloudburst</span>
+          </button>
+
+          <button
+            onClick={() => triggerSimulationEvent('RIVER_BREACH')}
+            className="px-2.5 py-1.5 rounded bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs flex items-center gap-1.5 transition cursor-pointer"
+            title="Trigger Embankment Ingress (+0.6m River Overflow in Zone C & B)"
+          >
+            <Waves className="w-3.5 h-3.5 text-blue-400" />
+            <span>+ Embankment Breach</span>
+          </button>
+
+          <button
+            onClick={() => triggerSimulationEvent('ROAD_BLOCK_NH27')}
+            disabled={nh27Blocked}
+            className={`px-2.5 py-1.5 rounded text-xs flex items-center gap-1.5 border transition cursor-pointer ${
+              nh27Blocked
+                ? 'bg-rose-950/60 border-rose-800 text-rose-300 opacity-70 cursor-not-allowed'
+                : 'bg-rose-950/40 hover:bg-rose-900/50 border-rose-700/60 text-rose-200'
+            }`}
+            title="Submerge and sever the NH-27 arterial bypass corridor"
+          >
+            <AlertTriangle className="w-3.5 h-3.5 text-rose-400" />
+            <span>{nh27Blocked ? 'NH-27 Inundated' : '+ Block NH-27'}</span>
+          </button>
+
+          <button
+            onClick={() => triggerSimulationEvent('DEMAND_SURGE')}
+            className="px-2.5 py-1.5 rounded bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs flex items-center gap-1.5 transition cursor-pointer"
+            title="Simulate surge in incoming 112 emergency distress calls"
+          >
+            <PhoneCall className="w-3.5 h-3.5 text-amber-400" />
+            <span>+ Demand Surge</span>
+          </button>
+
+          <button
+            onClick={() => triggerSimulationEvent('RESOURCE_SHORTAGE')}
+            className="px-2.5 py-1.5 rounded bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs flex items-center gap-1.5 transition cursor-pointer"
+            title="Deplete field resource batteries / maintenance reserves"
+          >
+            <Truck className="w-3.5 h-3.5 text-purple-400" />
+            <span>+ Fleet Shortage</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Dynamic Acute Disruption / Replanning Banner */}
+      {nh27Blocked && (
+        <div className="bg-rose-950/40 border border-rose-600/80 rounded-lg p-3.5 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs font-mono shadow-lg animate-fadeIn">
+          <div className="flex items-start gap-3">
+            <div className="p-2 rounded bg-rose-900/50 border border-rose-500 text-rose-200 shrink-0">
+              <AlertTriangle className="w-5 h-5 text-rose-300 animate-pulse" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="font-black text-white uppercase text-sm">
+                  CRITICAL DISRUPTION: NH-27 ARTERIAL SEVERED (110cm INUNDATION)
+                </span>
+                <span className="px-1.5 py-0.5 rounded text-[10px] bg-rose-500 text-slate-950 font-bold">
+                  HAZARD ACTIVE
+                </span>
+              </div>
+              <p className="text-slate-300 text-[11px] mt-0.5 font-sans">
+                Deployed unit <strong>ALPHA-03 (Medical Team)</strong> en route to Zone C clinic is trapped by rising floodwaters.
+                CrisisGrid recalculation identifies bypass corridor: <strong>Ring Road East via R-04</strong> (+7 min detour vs. +58 min complete stoppage).
+              </p>
+            </div>
+          </div>
+
+          <button
+            onClick={() => runReplanning()}
+            className="px-4 py-2 rounded bg-gradient-to-r from-amber-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-slate-950 font-bold text-xs uppercase flex items-center gap-2 shadow-lg shadow-rose-950/60 transition cursor-pointer shrink-0"
+          >
+            <Navigation className="w-4 h-4 text-slate-950" />
+            <span>{isRerouted ? 'RE-ROUTING COMMITTED' : 'AUTHORIZE DYNAMIC REROUTE'}</span>
+          </button>
+        </div>
+      )}
+
+      {/* 3. Main Area: Map (Left/Center) + Operational Intelligence (Right) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         {/* Left/Center: Interactive Map (8 cols) */}
-        <div className="lg:col-span-8 h-[540px] lg:h-[620px] flex flex-col">
-          <DisasterMap />
+        <div className="lg:col-span-8 space-y-3">
+          <div className="h-[520px] lg:h-[580px] flex flex-col">
+            <DisasterMap />
+          </div>
+
+          {/* Real-time 112 Emergency CAD Calls Stream */}
+          <div className="bg-slate-900/80 border border-slate-800 p-3 rounded-lg font-mono text-xs">
+            <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center gap-2">
+                <PhoneCall className="w-3.5 h-3.5 text-amber-400" />
+                <span className="font-bold text-white uppercase text-[11px]">112 EMERGENCY INTAKE FEED (CAD LIVE)</span>
+              </div>
+              <span className="text-[10px] text-slate-400">Total Active: {incidents.length} Calls</span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+              {incidents.slice(0, 3).map((inc) => (
+                <div key={inc.id} className="bg-slate-950/80 border border-slate-800/90 p-2 rounded text-[11px] space-y-1">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-amber-300">{inc.zoneId.toUpperCase()}</span>
+                    <span className="text-[10px] text-slate-500">{inc.reportedTime}</span>
+                  </div>
+                  <div className="text-slate-200 line-clamp-1">{inc.description}</div>
+                  <div className="flex items-center justify-between text-[10px] text-slate-400 pt-0.5">
+                    <span>Pop: {inc.peopleAffected}</span>
+                    <span className={`font-bold ${inc.status === 'ASSIGNED' ? 'text-cyan-400' : 'text-rose-400'}`}>
+                      {inc.status}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* Right: Operational Intelligence Panel (4 cols) */}

@@ -1,0 +1,20 @@
+{
+  "experiment_run_id": "canonical_E1",
+  "scenario_id": "E1",
+  "scenario_name": "E1 \u2014 Flash Flood",
+  "scenario_category": "flash_flood",
+  "random_seed": 401,
+  "total_steps": 24,
+  "peak_flood_depth_cm": 191.84,
+  "mean_risk_score": 58.08,
+  "max_risk_score": 94.09,
+  "final_fulfillment_pct": 9.04,
+  "final_unmet_index": 15.9615,
+  "final_avg_delivery_min": 107.75,
+  "nh27_closed_steps": 9,
+  "performance_ms": {
+    "mean_sim_step_ms": 0.099,
+    "mean_risk_pred_ms": 137.285,
+    "mean_opt_solve_ms": 6.003
+  }
+}

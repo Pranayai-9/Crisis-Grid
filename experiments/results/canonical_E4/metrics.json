@@ -1,0 +1,20 @@
+{
+  "experiment_run_id": "canonical_E4",
+  "scenario_id": "E4",
+  "scenario_name": "E4 \u2014 Road Network Failure (NH-27 Closure)",
+  "scenario_category": "infrastructure_disruption",
+  "random_seed": 404,
+  "total_steps": 24,
+  "peak_flood_depth_cm": 342.7,
+  "mean_risk_score": 69.94,
+  "max_risk_score": 96.61,
+  "final_fulfillment_pct": 17.77,
+  "final_unmet_index": 20.8883,
+  "final_avg_delivery_min": 75.19,
+  "nh27_closed_steps": 9,
+  "performance_ms": {
+    "mean_sim_step_ms": 0.102,
+    "mean_risk_pred_ms": 94.079,
+    "mean_opt_solve_ms": 6.735
+  }
+}

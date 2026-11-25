@@ -1,0 +1,12 @@
+experiment_run_id,scenario_id,scenario_category,random_seed,peak_flood_depth_cm,mean_risk_score,max_risk_score,final_fulfillment_pct,final_unmet_index,final_avg_delivery_min,nh27_closed_steps,mean_sim_step_ms,mean_risk_pred_ms,mean_opt_solve_ms
+canonical_E1,E1,flash_flood,401,191.84,58.08,94.09,9.04,15.9615,107.75,9,0.099,137.285,6.003
+canonical_E2,E2,reservoir_release,402,188.36,52.97,93.81,10.05,15.3025,104.16,6,0.098,94.126,6.551
+canonical_E3,E3,compound_flooding,403,420.0,75.03,96.61,12.36,24.0884,119.34,9,0.103,94.667,5.984
+canonical_E4,E4,infrastructure_disruption,404,342.7,69.94,96.61,17.77,20.8883,75.19,9,0.102,94.079,6.735
+canonical_E5,E5,infrastructure_disruption,405,273.15,67.34,96.61,7.98,21.8742,134.07,8,0.102,94.277,5.306
+canonical_E6,E6,compound_flooding,406,294.26,69.85,96.61,8.86,22.9731,90.57,8,0.102,94.331,8.482
+canonical_E7,E7,urban_drainage_failure,407,357.92,67.78,96.61,17.05,21.8708,85.42,8,0.102,97.983,7.22
+canonical_E8,E8,compound_flooding,408,296.23,72.23,96.61,11.68,22.6684,89.95,8,0.108,99.257,9.157
+canonical_E1_sweep_rainfall_peak_mm_hr_1,E1_sweep_rainfall_peak_mm_hr_1,flash_flood,1402,99.89,43.72,69.07,67.82,3.3169,30.61,0,0.106,94.536,8.087
+canonical_E1_sweep_rainfall_peak_mm_hr_2,E1_sweep_rainfall_peak_mm_hr_2,flash_flood,1403,156.73,52.72,84.64,22.54,11.0861,71.85,5,0.101,95.32,7.478
+canonical_E1_sweep_rainfall_peak_mm_hr_3,E1_sweep_rainfall_peak_mm_hr_3,flash_flood,1404,212.61,61.63,95.76,8.75,17.2828,115.68,9,0.104,94.433,5.544

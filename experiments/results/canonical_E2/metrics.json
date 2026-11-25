@@ -1,0 +1,20 @@
+{
+  "experiment_run_id": "canonical_E2",
+  "scenario_id": "E2",
+  "scenario_name": "E2 \u2014 Reservoir-Induced Flood",
+  "scenario_category": "reservoir_release",
+  "random_seed": 402,
+  "total_steps": 24,
+  "peak_flood_depth_cm": 188.36,
+  "mean_risk_score": 52.97,
+  "max_risk_score": 93.81,
+  "final_fulfillment_pct": 10.05,
+  "final_unmet_index": 15.3025,
+  "final_avg_delivery_min": 104.16,
+  "nh27_closed_steps": 6,
+  "performance_ms": {
+    "mean_sim_step_ms": 0.098,
+    "mean_risk_pred_ms": 94.126,
+    "mean_opt_solve_ms": 6.551
+  }
+}

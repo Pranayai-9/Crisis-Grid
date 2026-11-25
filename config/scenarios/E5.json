@@ -1,0 +1,31 @@
+{
+  "scenario_id": "E5",
+  "scenario_name": "E5 \u2014 Hospital Disruption",
+  "scenario_description": "Flood-affected hospitals with degraded capacity and surging medical dispatch demand.",
+  "scenario_category": "infrastructure_disruption",
+  "initial_conditions": {
+    "initial_reservoir_pct": 88.0,
+    "initial_soil_saturation_pct": 74.0
+  },
+  "environmental_parameters": {
+    "rainfall_peak_mm_hr": 135.0,
+    "rainfall_duration_steps": 16,
+    "dam_release_cusecs": 45000.0
+  },
+  "infrastructure_conditions": {
+    "drainage_blockage_pct": 45.0,
+    "hospital_disruption_factor": 0.78,
+    "road_closure_threshold_cm": 110.0
+  },
+  "population_conditions": {
+    "exposure_multiplier": 1.05
+  },
+  "resource_conditions": {
+    "inventory_scale_factor": 1.0,
+    "demand_multiplier": 1.15
+  },
+  "simulation_duration": 120,
+  "simulation_step_interval": 5,
+  "random_seed": 405,
+  "experiment_version": "1.0.0"
+}

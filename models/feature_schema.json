@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0.0",
+  "feature_count": 27,
+  "features": [
+    {
+      "name": "rainfall_intensity_mm_hr",
+      "group": "hydrological",
+      "unit": "mm/hr",
+      "min_val": 0.0,
+      "max_val": 400.0,
+      "description": "Current rainfall intensity"
+    },
+    {
+      "name": "accumulated_rainfall_mm",
+      "group": "hydrological",
+      "unit": "mm",
+      "min_val": 0.0,
+      "max_val": 2000.0,
+      "description": "Cumulative rainfall since scenario start"
+    },
+    {
+      "name": "flood_depth_cm",
+      "group": "hydrological",
+      "unit": "cm",
+      "min_val": 0.0,
+      "max_val": 500.0,
+      "description": "Current zone inundation depth"
+    },
+    {
+      "name": "flood_depth_change_cm",
+      "group": "hydrological",
+      "unit": "cm/step",
+      "min_val": -100.0,
+      "max_val": 150.0,
+      "description": "Change in flood depth over last step"
+    },
+    {
+      "name": "river_water_level_m",
+      "group": "hydrological",
+      "unit": "m",
+      "min_val": 0.0,
+      "max_val": 15.0,
+      "description": "Local river gauge stage"
+    },
+    {
+      "name": "reservoir_level_pct",
+      "group": "hydrological",
+      "unit": "%",
+      "min_val": 0.0,
+      "max_val": 130.0,
+      "description": "Upstream Varuna reservoir fill percentage"
+    },
+    {
+      "name": "reservoir_release_cusecs",
+      "group": "hydrological",
+      "unit": "cusecs",
+      "min_val": 0.0,
+      "max_val": 150000.0,
+      "description": "Active spillway discharge"
+    },
+    {
+      "name": "soil_saturation_pct",
+      "group": "hydrological",
+      "unit": "%",
+      "min_val": 0.0,
+      "max_val": 100.0,
+      "description": "Current soil moisture saturation"
+    },
+    {
+      "name": "drainage_blockage_pct",
+      "group": "hydrological",
+      "unit": "%",
+      "min_val": 0.0,
+      "max_val": 100.0,
+      "description": "Urban storm drain blockage / backflow"
+    },
+    {
+      "name": "elevation_m",
+      "group": "environmental",
+      "unit": "m",
+      "min_val": 0.0,
+      "max_val": 2000.0,
+      "description": "Zone mean elevation above MSL"
+    },
+    {
+      "name": "impervious_surface_pct",
+      "group": "environmental",
+      "unit": "%",
+      "min_val": 0.0,
+      "max_val": 100.0,
+      "description": "Impervious urban surface coverage"
+    },
+    {
+      "name": "drainage_capacity_mm_hr",
+      "group": "environmental",
+      "unit": "mm/hr",
+      "min_val": 1.0,
+      "max_val": 200.0,
+      "description": "Design drainage throughput"
+    },
+    {
+      "name": "surface_runoff_rate_mm_hr",
+      "group": "environmental",
+      "unit": "mm/hr",
+      "min_val": 0.0,
+      "max_val": 400.0,
+      "description": "Effective surface runoff rate"
+    },
+    {
+      "name": "total_population",
+      "group": "population",
+      "unit": "people",
+      "min_val": 1.0,
+      "max_val": 5000000.0,
+      "description": "Total zone population"
+    },
+    {
+      "name": "population_density_km2",
+      "group": "population",
+      "unit": "people/km2",
+      "min_val": 0.0,
+      "max_val": 50000.0,
+      "description": "Zone population density"
+    },
+    {
+      "name": "population_exposure_pct",
+      "group": "population",
+      "unit": "%",
+      "min_val": 0.0,
+      "max_val": 100.0,
+      "description": "Percentage of zone population exposed"
+    },
+    {
+      "name": "vulnerable_population_pct",
+      "group": "population",
+      "unit": "%",
+      "min_val": 0.0,
+      "max_val": 100.0,
+      "description": "Static demographic vulnerability index * 100"
+    },
+    {
+      "name": "estimated_evacuation_demand",
+      "group": "population",
+      "unit": "people",
+      "min_val": 0.0,
+      "max_val": 5000000.0,
+      "description": "People requiring evacuation"
+    },
+    {
+      "name": "hospital_capacity_remaining_pct",
+      "group": "infrastructure",
+      "unit": "%",
+      "min_val": 0.0,
+      "max_val": 100.0,
+      "description": "Remaining hospital bed/trauma capacity"
+    },
+    {
+      "name": "shelter_capacity_remaining_pct",
+      "group": "infrastructure",
+      "unit": "%",
+      "min_val": 0.0,
+      "max_val": 100.0,
+      "description": "Remaining shelter capacity"
+    },
+    {
+      "name": "road_accessibility_pct",
+      "group": "infrastructure",
+      "unit": "%",
+      "min_val": 0.0,
+      "max_val": 100.0,
+      "description": "Percentage of zone roads passable"
+    },
+    {
+      "name": "blocked_road_count",
+      "group": "infrastructure",
+      "unit": "count",
+      "min_val": 0.0,
+      "max_val": 50.0,
+      "description": "Number of blocked road segments in zone"
+    },
+    {
+      "name": "affected_critical_facilities",
+      "group": "infrastructure",
+      "unit": "count",
+      "min_val": 0.0,
+      "max_val": 50.0,
+      "description": "Disrupted hospitals/shelters/depots"
+    },
+    {
+      "name": "simulation_step",
+      "group": "temporal",
+      "unit": "step",
+      "min_val": 0.0,
+      "max_val": 500.0,
+      "description": "Discrete simulation step index"
+    },
+    {
+      "name": "rainfall_growth_rate_pct",
+      "group": "temporal",
+      "unit": "%/step",
+      "min_val": -100.0,
+      "max_val": 300.0,
+      "description": "Recent rainfall rate of change"
+    },
+    {
+      "name": "incident_growth_rate_pct",
+      "group": "temporal",
+      "unit": "%",
+      "min_val": -100.0,
+      "max_val": 300.0,
+      "description": "Emergency incident growth rate"
+    },
+    {
+      "name": "emergency_response_capacity_stress_pct",
+      "group": "operational",
+      "unit": "%",
+      "min_val": 0.0,
+      "max_val": 100.0,
+      "description": "Operational stress on rescue/medical capacity"
+    }
+  ]
+}

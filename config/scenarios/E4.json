@@ -1,0 +1,32 @@
+{
+  "scenario_id": "E4",
+  "scenario_name": "E4 \u2014 Road Network Failure (NH-27 Closure)",
+  "scenario_description": "Escalating flood triggers NH-27 closure at 110 cm, forcing Ring Road East rerouting.",
+  "scenario_category": "infrastructure_disruption",
+  "initial_conditions": {
+    "initial_reservoir_pct": 91.0,
+    "initial_soil_saturation_pct": 80.0
+  },
+  "environmental_parameters": {
+    "rainfall_peak_mm_hr": 160.0,
+    "rainfall_duration_steps": 16,
+    "dam_release_cusecs": 55000.0
+  },
+  "infrastructure_conditions": {
+    "drainage_blockage_pct": 55.0,
+    "hospital_disruption_factor": 0.2,
+    "road_closure_threshold_cm": 110.0,
+    "nh27_force_depth_cm": 115.0
+  },
+  "population_conditions": {
+    "exposure_multiplier": 1.0
+  },
+  "resource_conditions": {
+    "inventory_scale_factor": 1.0,
+    "demand_multiplier": 1.0
+  },
+  "simulation_duration": 120,
+  "simulation_step_interval": 5,
+  "random_seed": 404,
+  "experiment_version": "1.0.0"
+}

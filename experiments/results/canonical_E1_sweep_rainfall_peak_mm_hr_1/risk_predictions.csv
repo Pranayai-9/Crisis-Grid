@@ -1,0 +1,126 @@
+experiment_run_id,simulation_step,zone_id,current_risk_score,predicted_future_impact,risk_classification,priority_rank
+canonical_E1_sweep_rainfall_peak_mm_hr_1,0,Z5,47.95,42.32,High,1
+canonical_E1_sweep_rainfall_peak_mm_hr_1,0,Z4,42.5,37.88,High,2
+canonical_E1_sweep_rainfall_peak_mm_hr_1,0,Z2,36.38,30.25,Moderate,3
+canonical_E1_sweep_rainfall_peak_mm_hr_1,0,Z3,34.65,27.96,Moderate,4
+canonical_E1_sweep_rainfall_peak_mm_hr_1,0,Z1,30.0,22.53,Moderate,5
+canonical_E1_sweep_rainfall_peak_mm_hr_1,1,Z5,51.06,46.87,High,1
+canonical_E1_sweep_rainfall_peak_mm_hr_1,1,Z4,46.29,43.73,High,2
+canonical_E1_sweep_rainfall_peak_mm_hr_1,1,Z2,40.55,37.19,High,3
+canonical_E1_sweep_rainfall_peak_mm_hr_1,1,Z3,36.77,31.18,Moderate,4
+canonical_E1_sweep_rainfall_peak_mm_hr_1,1,Z1,32.48,26.49,Moderate,5
+canonical_E1_sweep_rainfall_peak_mm_hr_1,2,Z5,55.25,53.3,High,1
+canonical_E1_sweep_rainfall_peak_mm_hr_1,2,Z4,49.28,47.98,High,2
+canonical_E1_sweep_rainfall_peak_mm_hr_1,2,Z2,42.23,39.22,High,3
+canonical_E1_sweep_rainfall_peak_mm_hr_1,2,Z3,38.52,33.66,Moderate,4
+canonical_E1_sweep_rainfall_peak_mm_hr_1,2,Z1,35.65,31.5,Moderate,5
+canonical_E1_sweep_rainfall_peak_mm_hr_1,3,Z5,56.52,54.04,High,1
+canonical_E1_sweep_rainfall_peak_mm_hr_1,3,Z4,51.56,50.75,High,2
+canonical_E1_sweep_rainfall_peak_mm_hr_1,3,Z2,44.53,42.42,High,3
+canonical_E1_sweep_rainfall_peak_mm_hr_1,3,Z3,40.6,36.74,High,4
+canonical_E1_sweep_rainfall_peak_mm_hr_1,3,Z1,37.26,33.6,Moderate,5
+canonical_E1_sweep_rainfall_peak_mm_hr_1,4,Z5,59.16,57.48,High,1
+canonical_E1_sweep_rainfall_peak_mm_hr_1,4,Z4,53.08,52.04,High,2
+canonical_E1_sweep_rainfall_peak_mm_hr_1,4,Z2,45.82,43.79,High,3
+canonical_E1_sweep_rainfall_peak_mm_hr_1,4,Z3,40.89,36.65,High,4
+canonical_E1_sweep_rainfall_peak_mm_hr_1,4,Z1,38.1,34.46,Moderate,5
+canonical_E1_sweep_rainfall_peak_mm_hr_1,5,Z5,61.14,59.55,Very High,1
+canonical_E1_sweep_rainfall_peak_mm_hr_1,5,Z4,55.53,55.13,High,2
+canonical_E1_sweep_rainfall_peak_mm_hr_1,5,Z2,45.86,43.01,High,3
+canonical_E1_sweep_rainfall_peak_mm_hr_1,5,Z3,41.36,36.82,High,4
+canonical_E1_sweep_rainfall_peak_mm_hr_1,5,Z1,39.33,35.93,Moderate,5
+canonical_E1_sweep_rainfall_peak_mm_hr_1,6,Z5,62.01,59.66,Very High,1
+canonical_E1_sweep_rainfall_peak_mm_hr_1,6,Z4,55.13,53.05,High,2
+canonical_E1_sweep_rainfall_peak_mm_hr_1,6,Z2,47.59,45.2,High,3
+canonical_E1_sweep_rainfall_peak_mm_hr_1,6,Z3,39.46,32.8,Moderate,4
+canonical_E1_sweep_rainfall_peak_mm_hr_1,6,Z1,38.83,34.34,Moderate,5
+canonical_E1_sweep_rainfall_peak_mm_hr_1,7,Z5,63.0,60.23,Very High,1
+canonical_E1_sweep_rainfall_peak_mm_hr_1,7,Z4,54.82,51.25,High,2
+canonical_E1_sweep_rainfall_peak_mm_hr_1,7,Z2,45.41,40.47,High,3
+canonical_E1_sweep_rainfall_peak_mm_hr_1,7,Z3,38.53,30.76,Moderate,4
+canonical_E1_sweep_rainfall_peak_mm_hr_1,7,Z1,37.15,30.83,Moderate,5
+canonical_E1_sweep_rainfall_peak_mm_hr_1,8,Z5,61.41,55.88,Very High,1
+canonical_E1_sweep_rainfall_peak_mm_hr_1,8,Z4,54.82,50.59,High,2
+canonical_E1_sweep_rainfall_peak_mm_hr_1,8,Z2,44.81,38.86,High,3
+canonical_E1_sweep_rainfall_peak_mm_hr_1,8,Z3,37.8,29.26,Moderate,4
+canonical_E1_sweep_rainfall_peak_mm_hr_1,8,Z1,34.67,26.17,Moderate,5
+canonical_E1_sweep_rainfall_peak_mm_hr_1,9,Z5,61.0,54.08,Very High,1
+canonical_E1_sweep_rainfall_peak_mm_hr_1,9,Z4,53.87,48.01,High,2
+canonical_E1_sweep_rainfall_peak_mm_hr_1,9,Z2,43.04,35.27,High,3
+canonical_E1_sweep_rainfall_peak_mm_hr_1,9,Z3,36.59,27.16,Moderate,4
+canonical_E1_sweep_rainfall_peak_mm_hr_1,9,Z1,33.54,24.43,Moderate,5
+canonical_E1_sweep_rainfall_peak_mm_hr_1,10,Z5,60.01,51.9,Very High,1
+canonical_E1_sweep_rainfall_peak_mm_hr_1,10,Z4,51.83,44.3,High,2
+canonical_E1_sweep_rainfall_peak_mm_hr_1,10,Z2,41.89,33.45,High,3
+canonical_E1_sweep_rainfall_peak_mm_hr_1,10,Z3,34.77,24.33,Moderate,4
+canonical_E1_sweep_rainfall_peak_mm_hr_1,10,Z1,31.9,22.11,Moderate,5
+canonical_E1_sweep_rainfall_peak_mm_hr_1,11,Z5,60.39,52.17,Very High,1
+canonical_E1_sweep_rainfall_peak_mm_hr_1,11,Z4,51.97,44.54,High,2
+canonical_E1_sweep_rainfall_peak_mm_hr_1,11,Z2,41.73,33.22,High,3
+canonical_E1_sweep_rainfall_peak_mm_hr_1,11,Z3,34.46,24.22,Moderate,4
+canonical_E1_sweep_rainfall_peak_mm_hr_1,11,Z1,31.13,21.14,Moderate,5
+canonical_E1_sweep_rainfall_peak_mm_hr_1,12,Z5,62.52,55.99,Very High,1
+canonical_E1_sweep_rainfall_peak_mm_hr_1,12,Z4,52.06,44.66,High,2
+canonical_E1_sweep_rainfall_peak_mm_hr_1,12,Z2,41.57,33.08,High,3
+canonical_E1_sweep_rainfall_peak_mm_hr_1,12,Z3,33.82,23.39,Moderate,4
+canonical_E1_sweep_rainfall_peak_mm_hr_1,12,Z1,30.32,20.02,Moderate,5
+canonical_E1_sweep_rainfall_peak_mm_hr_1,13,Z5,63.12,56.76,Very High,1
+canonical_E1_sweep_rainfall_peak_mm_hr_1,13,Z4,52.37,45.28,High,2
+canonical_E1_sweep_rainfall_peak_mm_hr_1,13,Z2,41.03,32.19,High,3
+canonical_E1_sweep_rainfall_peak_mm_hr_1,13,Z3,33.19,22.59,Moderate,4
+canonical_E1_sweep_rainfall_peak_mm_hr_1,13,Z1,29.3,18.54,Moderate,5
+canonical_E1_sweep_rainfall_peak_mm_hr_1,14,Z5,63.42,56.96,Very High,1
+canonical_E1_sweep_rainfall_peak_mm_hr_1,14,Z4,52.26,45.12,High,2
+canonical_E1_sweep_rainfall_peak_mm_hr_1,14,Z2,40.46,31.25,High,3
+canonical_E1_sweep_rainfall_peak_mm_hr_1,14,Z3,32.66,22.0,Moderate,4
+canonical_E1_sweep_rainfall_peak_mm_hr_1,14,Z1,28.67,17.81,Moderate,5
+canonical_E1_sweep_rainfall_peak_mm_hr_1,15,Z5,64.18,58.12,Very High,1
+canonical_E1_sweep_rainfall_peak_mm_hr_1,15,Z4,51.97,44.61,High,2
+canonical_E1_sweep_rainfall_peak_mm_hr_1,15,Z2,40.14,30.82,High,3
+canonical_E1_sweep_rainfall_peak_mm_hr_1,15,Z3,31.74,20.64,Moderate,4
+canonical_E1_sweep_rainfall_peak_mm_hr_1,15,Z1,27.73,16.44,Moderate,5
+canonical_E1_sweep_rainfall_peak_mm_hr_1,16,Z5,64.54,58.48,Very High,1
+canonical_E1_sweep_rainfall_peak_mm_hr_1,16,Z4,51.69,44.15,High,2
+canonical_E1_sweep_rainfall_peak_mm_hr_1,16,Z2,39.63,30.0,Moderate,3
+canonical_E1_sweep_rainfall_peak_mm_hr_1,16,Z3,31.17,19.96,Moderate,4
+canonical_E1_sweep_rainfall_peak_mm_hr_1,16,Z1,26.87,15.22,Moderate,5
+canonical_E1_sweep_rainfall_peak_mm_hr_1,17,Z5,64.77,58.61,Very High,1
+canonical_E1_sweep_rainfall_peak_mm_hr_1,17,Z4,51.22,43.34,High,2
+canonical_E1_sweep_rainfall_peak_mm_hr_1,17,Z2,39.35,29.65,Moderate,3
+canonical_E1_sweep_rainfall_peak_mm_hr_1,17,Z3,30.37,18.81,Moderate,4
+canonical_E1_sweep_rainfall_peak_mm_hr_1,17,Z1,26.01,14.0,Moderate,5
+canonical_E1_sweep_rainfall_peak_mm_hr_1,18,Z5,65.21,59.19,Very High,1
+canonical_E1_sweep_rainfall_peak_mm_hr_1,18,Z4,51.03,43.11,High,2
+canonical_E1_sweep_rainfall_peak_mm_hr_1,18,Z2,39.14,29.45,Moderate,3
+canonical_E1_sweep_rainfall_peak_mm_hr_1,18,Z3,29.7,17.92,Moderate,4
+canonical_E1_sweep_rainfall_peak_mm_hr_1,18,Z1,25.52,13.46,Moderate,5
+canonical_E1_sweep_rainfall_peak_mm_hr_1,19,Z5,65.56,59.58,Very High,1
+canonical_E1_sweep_rainfall_peak_mm_hr_1,19,Z4,50.39,42.0,High,2
+canonical_E1_sweep_rainfall_peak_mm_hr_1,19,Z2,38.81,28.99,Moderate,3
+canonical_E1_sweep_rainfall_peak_mm_hr_1,19,Z3,29.34,17.65,Moderate,4
+canonical_E1_sweep_rainfall_peak_mm_hr_1,19,Z1,25.19,13.26,Moderate,5
+canonical_E1_sweep_rainfall_peak_mm_hr_1,20,Z5,65.89,59.97,Very High,1
+canonical_E1_sweep_rainfall_peak_mm_hr_1,20,Z4,49.84,41.1,High,2
+canonical_E1_sweep_rainfall_peak_mm_hr_1,20,Z2,38.53,28.65,Moderate,3
+canonical_E1_sweep_rainfall_peak_mm_hr_1,20,Z3,28.76,16.94,Moderate,4
+canonical_E1_sweep_rainfall_peak_mm_hr_1,20,Z1,24.81,13.1,Moderate,5
+canonical_E1_sweep_rainfall_peak_mm_hr_1,21,Z5,67.33,62.58,Very High,1
+canonical_E1_sweep_rainfall_peak_mm_hr_1,21,Z4,49.46,40.56,High,2
+canonical_E1_sweep_rainfall_peak_mm_hr_1,21,Z2,38.09,27.98,Moderate,3
+canonical_E1_sweep_rainfall_peak_mm_hr_1,21,Z3,28.06,15.96,Moderate,4
+canonical_E1_sweep_rainfall_peak_mm_hr_1,21,Z1,24.36,13.11,Moderate,5
+canonical_E1_sweep_rainfall_peak_mm_hr_1,22,Z5,68.28,64.23,Very High,1
+canonical_E1_sweep_rainfall_peak_mm_hr_1,22,Z4,48.85,39.57,High,2
+canonical_E1_sweep_rainfall_peak_mm_hr_1,22,Z2,37.91,27.85,Moderate,3
+canonical_E1_sweep_rainfall_peak_mm_hr_1,22,Z3,27.59,15.43,Moderate,4
+canonical_E1_sweep_rainfall_peak_mm_hr_1,22,Z1,23.89,13.05,Moderate,5
+canonical_E1_sweep_rainfall_peak_mm_hr_1,23,Z5,68.9,65.24,Very High,1
+canonical_E1_sweep_rainfall_peak_mm_hr_1,23,Z4,48.64,39.4,High,2
+canonical_E1_sweep_rainfall_peak_mm_hr_1,23,Z2,37.67,27.6,Moderate,3
+canonical_E1_sweep_rainfall_peak_mm_hr_1,23,Z3,27.25,15.16,Moderate,4
+canonical_E1_sweep_rainfall_peak_mm_hr_1,23,Z1,23.5,13.11,Moderate,5
+canonical_E1_sweep_rainfall_peak_mm_hr_1,24,Z5,69.07,65.37,Very High,1
+canonical_E1_sweep_rainfall_peak_mm_hr_1,24,Z4,48.4,39.16,High,2
+canonical_E1_sweep_rainfall_peak_mm_hr_1,24,Z2,37.57,27.63,Moderate,3
+canonical_E1_sweep_rainfall_peak_mm_hr_1,24,Z3,26.99,15.05,Moderate,4
+canonical_E1_sweep_rainfall_peak_mm_hr_1,24,Z1,23.02,12.97,Moderate,5

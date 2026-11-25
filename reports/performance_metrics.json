@@ -1,0 +1,81 @@
+{
+  "independent_scenario_runs": 11,
+  "peak_flood_depth_cm": {
+    "n_independent_runs": 11,
+    "mean": 257.6082,
+    "median": 273.15,
+    "std": 96.4094,
+    "min": 99.89,
+    "max": 420.0,
+    "p95": 388.96,
+    "bootstrap_95_ci": [
+      198.9986,
+      308.0091
+    ]
+  },
+  "mean_risk_score": {
+    "n_independent_runs": 11,
+    "mean": 62.8445,
+    "median": 67.34,
+    "std": 9.8514,
+    "min": 43.72,
+    "max": 75.03,
+    "p95": 73.63,
+    "bootstrap_95_ci": [
+      56.789,
+      68.1215
+    ]
+  },
+  "final_fulfillment_pct": {
+    "n_independent_runs": 11,
+    "mean": 17.6273,
+    "median": 11.68,
+    "std": 17.2824,
+    "min": 7.98,
+    "max": 67.82,
+    "p95": 45.18,
+    "bootstrap_95_ci": [
+      10.5985,
+      29.2605
+    ]
+  },
+  "mean_sim_step_ms": {
+    "n_independent_runs": 11,
+    "mean": 0.1025,
+    "median": 0.102,
+    "std": 0.0028,
+    "min": 0.098,
+    "max": 0.108,
+    "p95": 0.107,
+    "bootstrap_95_ci": [
+      0.1009,
+      0.104
+    ]
+  },
+  "mean_risk_pred_ms": {
+    "n_independent_runs": 11,
+    "mean": 99.1176,
+    "median": 94.536,
+    "std": 12.7745,
+    "min": 94.079,
+    "max": 137.285,
+    "p95": 118.271,
+    "bootstrap_95_ci": [
+      94.5418,
+      106.9326
+    ]
+  },
+  "mean_opt_solve_ms": {
+    "n_independent_runs": 11,
+    "mean": 6.9588,
+    "median": 6.735,
+    "std": 1.2481,
+    "min": 5.306,
+    "max": 9.157,
+    "p95": 8.8195,
+    "bootstrap_95_ci": [
+      6.2024,
+      7.6983
+    ]
+  }
+}

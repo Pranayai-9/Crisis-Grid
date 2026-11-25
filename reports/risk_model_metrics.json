@@ -1,0 +1,170 @@
+{
+  "test_scenario_count": 6,
+  "test_observation_count": 750,
+  "models": {
+    "crisisgrid_ml": {
+      "mae": 1.8352,
+      "rmse": 2.6758,
+      "r2": 0.9895,
+      "spearman_rho": 0.9942,
+      "top_2_critical_recall": 1.0
+    },
+    "persistence_baseline": {
+      "mae": 8.998,
+      "rmse": 13.1232,
+      "r2": 0.7464,
+      "spearman_rho": 0.8993,
+      "top_2_critical_recall": 1.0
+    },
+    "heuristic_eq1_baseline": {
+      "mae": 8.8223,
+      "rmse": 11.2636,
+      "r2": 0.8132,
+      "spearman_rho": 0.9426,
+      "top_2_critical_recall": 0.9833
+    }
+  },
+  "zone_error_analysis": [
+    {
+      "zone_id": "Z1",
+      "observations": 150,
+      "mae": 1.7003,
+      "rmse": 2.3114,
+      "mean_target": 39.057,
+      "mean_pred": 38.9279
+    },
+    {
+      "zone_id": "Z2",
+      "observations": 150,
+      "mae": 1.9043,
+      "rmse": 2.5802,
+      "mean_target": 56.1189,
+      "mean_pred": 56.5821
+    },
+    {
+      "zone_id": "Z3",
+      "observations": 150,
+      "mae": 1.8375,
+      "rmse": 2.4536,
+      "mean_target": 42.005,
+      "mean_pred": 41.9423
+    },
+    {
+      "zone_id": "Z4",
+      "observations": 150,
+      "mae": 1.9153,
+      "rmse": 3.0181,
+      "mean_target": 71.9352,
+      "mean_pred": 71.708
+    },
+    {
+      "zone_id": "Z5",
+      "observations": 150,
+      "mae": 1.8184,
+      "rmse": 2.9447,
+      "mean_target": 80.3194,
+      "mean_pred": 78.8795
+    }
+  ],
+  "scenario_error_analysis": [
+    {
+      "scenario_category": "compound_flooding",
+      "observations": 125,
+      "mae": 1.8189,
+      "rmse": 2.8272
+    },
+    {
+      "scenario_category": "flash_flood",
+      "observations": 125,
+      "mae": 2.4763,
+      "rmse": 3.5892
+    },
+    {
+      "scenario_category": "infrastructure_disruption",
+      "observations": 125,
+      "mae": 1.6282,
+      "rmse": 2.1104
+    },
+    {
+      "scenario_category": "moderate_monsoon",
+      "observations": 125,
+      "mae": 0.6578,
+      "rmse": 0.8379
+    },
+    {
+      "scenario_category": "reservoir_release",
+      "observations": 125,
+      "mae": 2.6848,
+      "rmse": 3.4215
+    },
+    {
+      "scenario_category": "urban_drainage_failure",
+      "observations": 125,
+      "mae": 1.745,
+      "rmse": 2.2852
+    }
+  ],
+  "conditional_error_analysis": {
+    "rapid_flood_escalation": {
+      "count": 356,
+      "mae": 2.2681
+    },
+    "infrastructure_disruption": {
+      "count": 437,
+      "mae": 1.9225
+    }
+  },
+  "top_10_permutation_importance": [
+    {
+      "feature": "population_exposure_pct",
+      "importance_mean": 0.54213,
+      "importance_std": 0.02101
+    },
+    {
+      "feature": "flood_depth_change_cm",
+      "importance_mean": 0.13698,
+      "importance_std": 0.00759
+    },
+    {
+      "feature": "emergency_response_capacity_stress_pct",
+      "importance_mean": 0.01849,
+      "importance_std": 0.00086
+    },
+    {
+      "feature": "flood_depth_cm",
+      "importance_mean": 0.01012,
+      "importance_std": 0.00048
+    },
+    {
+      "feature": "vulnerable_population_pct",
+      "importance_mean": 0.01002,
+      "importance_std": 0.00094
+    },
+    {
+      "feature": "simulation_step",
+      "importance_mean": 0.00673,
+      "importance_std": 0.00041
+    },
+    {
+      "feature": "estimated_evacuation_demand",
+      "importance_mean": 0.00569,
+      "importance_std": 0.00045
+    },
+    {
+      "feature": "accumulated_rainfall_mm",
+      "importance_mean": 0.00491,
+      "importance_std": 0.00029
+    },
+    {
+      "feature": "drainage_blockage_pct",
+      "importance_mean": 0.00406,
+      "importance_std": 0.00046
+    },
+    {
+      "feature": "hospital_capacity_remaining_pct",
+      "importance_mean": 0.00257,
+      "importance_std": 0.00029
+    }
+  ],
+  "note": "Permutation importance reflects predictive association within the Varuna simulator, not real-world causation."
+}

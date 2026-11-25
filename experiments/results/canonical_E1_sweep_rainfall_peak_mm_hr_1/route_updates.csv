@@ -1,0 +1,14 @@
+experiment_run_id,simulation_step,nh27_closed,closed_roads,unreachable_zones,solver_status,fulfillment_pct,avg_delivery_min
+canonical_E1_sweep_rainfall_peak_mm_hr_1,0,False,,,OPTIMAL,76.24,18.25
+canonical_E1_sweep_rainfall_peak_mm_hr_1,2,False,,,OPTIMAL,71.85,17.67
+canonical_E1_sweep_rainfall_peak_mm_hr_1,4,False,,,OPTIMAL,66.44,20.23
+canonical_E1_sweep_rainfall_peak_mm_hr_1,6,False,,,OPTIMAL,67.94,24.31
+canonical_E1_sweep_rainfall_peak_mm_hr_1,8,False,,,OPTIMAL,67.64,26.62
+canonical_E1_sweep_rainfall_peak_mm_hr_1,10,False,,,OPTIMAL,67.82,27.53
+canonical_E1_sweep_rainfall_peak_mm_hr_1,12,False,,,OPTIMAL,67.73,28.9
+canonical_E1_sweep_rainfall_peak_mm_hr_1,14,False,,,OPTIMAL,67.71,30.61
+canonical_E1_sweep_rainfall_peak_mm_hr_1,16,False,,,OPTIMAL,66.54,29.01
+canonical_E1_sweep_rainfall_peak_mm_hr_1,18,False,,,OPTIMAL,67.82,30.38
+canonical_E1_sweep_rainfall_peak_mm_hr_1,20,False,,,OPTIMAL,67.81,30.91
+canonical_E1_sweep_rainfall_peak_mm_hr_1,22,False,,,OPTIMAL,67.81,30.77
+canonical_E1_sweep_rainfall_peak_mm_hr_1,24,False,,,OPTIMAL,67.82,30.61

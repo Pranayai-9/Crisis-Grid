@@ -1,0 +1,31 @@
+{
+  "scenario_id": "E1_sweep_rainfall_peak_mm_hr_2",
+  "scenario_name": "E1 — Flash Flood (rainfall_peak_mm_hr=150.0)",
+  "scenario_description": "High rainfall intensity, short-duration intense precipitation, rapid flood-depth escalation.",
+  "scenario_category": "flash_flood",
+  "initial_conditions": {
+    "initial_reservoir_pct": 80.0,
+    "initial_soil_saturation_pct": 68.0
+  },
+  "environmental_parameters": {
+    "rainfall_peak_mm_hr": 150.0,
+    "rainfall_duration_steps": 10.0,
+    "dam_release_cusecs": 24000.0
+  },
+  "infrastructure_conditions": {
+    "drainage_blockage_pct": 25.0,
+    "hospital_disruption_factor": 0.1,
+    "road_closure_threshold_cm": 110.0
+  },
+  "population_conditions": {
+    "exposure_multiplier": 1.0
+  },
+  "resource_conditions": {
+    "inventory_scale_factor": 1.0,
+    "demand_multiplier": 1.0
+  },
+  "simulation_duration": 120,
+  "simulation_step_interval": 5,
+  "random_seed": 1403,
+  "experiment_version": "1.0.0"
+}

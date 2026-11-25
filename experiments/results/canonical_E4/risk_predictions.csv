@@ -1,0 +1,126 @@
+experiment_run_id,simulation_step,zone_id,current_risk_score,predicted_future_impact,risk_classification,priority_rank
+canonical_E4,0,Z5,53.97,53.31,High,1
+canonical_E4,0,Z4,48.94,49.72,High,2
+canonical_E4,0,Z2,43.29,43.03,High,3
+canonical_E4,0,Z3,39.82,37.21,Moderate,4
+canonical_E4,0,Z1,36.61,34.63,Moderate,5
+canonical_E4,1,Z5,58.67,60.17,High,1
+canonical_E4,1,Z4,54.57,58.28,High,2
+canonical_E4,1,Z2,46.54,47.14,High,3
+canonical_E4,1,Z3,42.27,40.6,High,4
+canonical_E4,1,Z1,39.83,39.23,Moderate,5
+canonical_E4,2,Z5,65.77,71.44,Very High,1
+canonical_E4,2,Z4,62.19,70.5,Very High,2
+canonical_E4,2,Z2,51.43,54.38,High,3
+canonical_E4,2,Z3,43.81,41.97,High,4
+canonical_E4,2,Z1,42.14,41.78,High,5
+canonical_E4,3,Z5,68.77,74.22,Very High,1
+canonical_E4,3,Z4,65.66,73.96,Very High,2
+canonical_E4,3,Z2,56.72,62.31,High,3
+canonical_E4,3,Z3,45.72,44.02,High,4
+canonical_E4,3,Z1,43.75,43.13,High,5
+canonical_E4,4,Z5,72.75,79.19,Very High,1
+canonical_E4,4,Z4,69.79,78.88,Very High,2
+canonical_E4,4,Z2,59.93,66.06,High,3
+canonical_E4,4,Z3,46.96,44.71,High,4
+canonical_E4,4,Z1,46.25,46.25,High,5
+canonical_E4,5,Z5,79.37,88.67,Very High,1
+canonical_E4,5,Z4,77.03,89.43,Very High,2
+canonical_E4,5,Z2,63.12,69.46,Very High,3
+canonical_E4,5,Z1,51.93,54.93,High,4
+canonical_E4,5,Z3,49.8,48.39,High,5
+canonical_E4,6,Z5,84.18,94.21,Critical,1
+canonical_E4,6,Z4,80.57,92.4,Critical,2
+canonical_E4,6,Z2,65.9,72.33,Very High,3
+canonical_E4,6,Z1,53.16,55.38,High,4
+canonical_E4,6,Z3,50.26,48.09,High,5
+canonical_E4,7,Z5,86.42,95.04,Critical,1
+canonical_E4,7,Z4,83.47,94.53,Critical,2
+canonical_E4,7,Z2,68.43,74.67,Very High,3
+canonical_E4,7,Z3,57.71,60.35,High,4
+canonical_E4,7,Z1,54.68,56.48,High,5
+canonical_E4,8,Z5,89.44,96.77,Critical,1
+canonical_E4,8,Z4,86.41,96.18,Critical,2
+canonical_E4,8,Z2,70.01,75.15,Very High,3
+canonical_E4,8,Z3,58.0,59.52,High,4
+canonical_E4,8,Z1,56.11,57.48,High,5
+canonical_E4,9,Z5,91.69,97.5,Critical,1
+canonical_E4,9,Z4,88.42,96.15,Critical,2
+canonical_E4,9,Z2,71.47,75.68,Very High,3
+canonical_E4,9,Z3,59.34,60.5,High,4
+canonical_E4,9,Z1,57.04,57.73,High,5
+canonical_E4,10,Z5,93.66,97.4,Critical,1
+canonical_E4,10,Z4,90.31,96.29,Critical,2
+canonical_E4,10,Z2,73.84,77.92,Very High,3
+canonical_E4,10,Z3,58.93,58.47,High,4
+canonical_E4,10,Z1,57.91,57.93,High,5
+canonical_E4,11,Z5,95.5,97.85,Critical,1
+canonical_E4,11,Z4,92.18,96.57,Critical,2
+canonical_E4,11,Z2,75.35,78.65,Very High,3
+canonical_E4,11,Z3,58.59,57.05,High,4
+canonical_E4,11,Z1,57.07,55.34,High,5
+canonical_E4,12,Z5,96.03,97.89,Critical,1
+canonical_E4,12,Z4,92.72,96.65,Critical,2
+canonical_E4,12,Z2,75.73,77.67,Very High,3
+canonical_E4,12,Z3,59.31,57.48,High,4
+canonical_E4,12,Z1,58.61,57.34,High,5
+canonical_E4,13,Z5,96.61,97.89,Critical,1
+canonical_E4,13,Z4,93.29,96.82,Critical,2
+canonical_E4,13,Z2,76.39,77.45,Very High,3
+canonical_E4,13,Z3,59.36,56.79,High,4
+canonical_E4,13,Z1,57.39,54.53,High,5
+canonical_E4,14,Z5,96.61,97.89,Critical,1
+canonical_E4,14,Z4,93.66,96.84,Critical,2
+canonical_E4,14,Z2,77.39,77.88,Very High,3
+canonical_E4,14,Z3,59.5,56.8,High,4
+canonical_E4,14,Z1,57.1,53.87,High,5
+canonical_E4,15,Z5,96.61,97.89,Critical,1
+canonical_E4,15,Z4,93.74,96.84,Critical,2
+canonical_E4,15,Z2,78.23,78.33,Very High,3
+canonical_E4,15,Z3,59.58,56.81,High,4
+canonical_E4,15,Z1,56.52,52.98,High,5
+canonical_E4,16,Z5,96.61,97.89,Critical,1
+canonical_E4,16,Z4,93.74,96.84,Critical,2
+canonical_E4,16,Z2,78.74,78.42,Very High,3
+canonical_E4,16,Z3,59.3,56.26,High,4
+canonical_E4,16,Z1,55.28,50.85,High,5
+canonical_E4,17,Z5,96.61,97.89,Critical,1
+canonical_E4,17,Z4,93.74,96.84,Critical,2
+canonical_E4,17,Z2,79.85,79.42,Very High,3
+canonical_E4,17,Z3,59.29,56.05,High,4
+canonical_E4,17,Z1,54.94,50.32,High,5
+canonical_E4,18,Z5,96.61,97.89,Critical,1
+canonical_E4,18,Z4,93.74,96.84,Critical,2
+canonical_E4,18,Z2,82.28,83.69,Critical,3
+canonical_E4,18,Z3,59.05,55.43,High,4
+canonical_E4,18,Z1,54.36,49.33,High,5
+canonical_E4,19,Z5,96.61,97.89,Critical,1
+canonical_E4,19,Z4,93.74,96.83,Critical,2
+canonical_E4,19,Z2,83.22,84.94,Critical,3
+canonical_E4,19,Z3,56.35,50.58,High,4
+canonical_E4,19,Z1,53.02,47.51,High,5
+canonical_E4,20,Z5,96.61,97.89,Critical,1
+canonical_E4,20,Z4,93.74,96.82,Critical,2
+canonical_E4,20,Z2,81.84,82.28,Critical,3
+canonical_E4,20,Z3,55.55,49.56,High,4
+canonical_E4,20,Z1,51.47,45.21,High,5
+canonical_E4,21,Z5,96.61,97.89,Critical,1
+canonical_E4,21,Z4,93.74,96.82,Critical,2
+canonical_E4,21,Z2,81.78,82.26,Critical,3
+canonical_E4,21,Z3,54.77,48.57,High,4
+canonical_E4,21,Z1,50.09,43.27,High,5
+canonical_E4,22,Z5,96.61,97.89,Critical,1
+canonical_E4,22,Z4,93.73,96.82,Critical,2
+canonical_E4,22,Z2,81.59,81.99,Critical,3
+canonical_E4,22,Z3,54.21,48.01,High,4
+canonical_E4,22,Z1,49.36,42.62,High,5
+canonical_E4,23,Z5,96.6,97.88,Critical,1
+canonical_E4,23,Z4,93.67,96.69,Critical,2
+canonical_E4,23,Z2,81.44,81.79,Critical,3
+canonical_E4,23,Z3,53.49,47.16,High,4
+canonical_E4,23,Z1,48.9,42.53,High,5
+canonical_E4,24,Z5,96.61,97.89,Critical,1
+canonical_E4,24,Z4,93.65,96.66,Critical,2
+canonical_E4,24,Z2,80.59,80.21,Critical,3
+canonical_E4,24,Z3,52.24,45.23,High,4
+canonical_E4,24,Z1,48.22,41.93,High,5

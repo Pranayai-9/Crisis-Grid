@@ -1,0 +1,720 @@
+{
+  "simulation_step": 14,
+  "solver_name": "scipy.optimize.milp (HiGHS)",
+  "solver_status": "OPTIMAL",
+  "objective_value": 20.62283,
+  "binding_constraints_explanation": [
+    "Warehouse W1 dispatch capacity near limit (260.0/260.0 slots)",
+    "10 warehouse-to-zone corridors excluded due to road closures"
+  ],
+  "nh27_closed": true,
+  "unreachable_zones": [],
+  "recommendations": [
+    {
+      "dispatch_id": "DSP-S14-001",
+      "warehouse_id": "W1",
+      "destination_zone": "Z5",
+      "resource_id": "ambulances",
+      "resource_name": "Advanced Life Support Ambulances",
+      "resource_category": "MEDICAL",
+      "measurement_unit": "vehicles",
+      "allocated_quantity": 2.0,
+      "route_node_sequence": [
+        "N_W1",
+        "Z3",
+        "Z1",
+        "Z2",
+        "Z5"
+      ],
+      "road_segments_used": [
+        "RD_W1_Z3",
+        "RD_Z3_Z1",
+        "RD_Z2_Z1",
+        "NH-48_NORTH"
+      ],
+      "estimated_travel_time_min": 133.49,
+      "distance_km": 57.5,
+      "estimated_arrival_time": "2026-11-25T15:25:53.041284+00:00",
+      "allocation_priority": 94.39,
+      "solver_status": "OPTIMAL",
+      "dispatch_explanation": "Zone Z5 priority=0.94; dispatched from W1 (ETA 133.5 min via RD_W1_Z3 -> RD_Z3_Z1 -> RD_Z2_Z1 -> NH-48_NORTH)"
+    },
+    {
+      "dispatch_id": "DSP-S14-002",
+      "warehouse_id": "W1",
+      "destination_zone": "Z5",
+      "resource_id": "food_supplies",
+      "resource_name": "Emergency Food Ration Packs",
+      "resource_category": "RELIEF",
+      "measurement_unit": "ration_packs",
+      "allocated_quantity": 3397.5,
+      "route_node_sequence": [
+        "N_W1",
+        "Z3",
+        "Z1",
+        "Z2",
+        "Z5"
+      ],
+      "road_segments_used": [
+        "RD_W1_Z3",
+        "RD_Z3_Z1",
+        "RD_Z2_Z1",
+        "NH-48_NORTH"
+      ],
+      "estimated_travel_time_min": 133.49,
+      "distance_km": 57.5,
+      "estimated_arrival_time": "2026-11-25T15:25:53.041284+00:00",
+      "allocation_priority": 94.39,
+      "solver_status": "OPTIMAL",
+      "dispatch_explanation": "Zone Z5 priority=0.94; dispatched from W1 (ETA 133.5 min via RD_W1_Z3 -> RD_Z3_Z1 -> RD_Z2_Z1 -> NH-48_NORTH)"
+    },
+    {
+      "dispatch_id": "DSP-S14-003",
+      "warehouse_id": "W1",
+      "destination_zone": "Z5",
+      "resource_id": "medical_kits",
+      "resource_name": "Emergency Trauma Medical Kits",
+      "resource_category": "MEDICAL",
+      "measurement_unit": "kits",
+      "allocated_quantity": 99.0,
+      "route_node_sequence": [
+        "N_W1",
+        "Z3",
+        "Z1",
+        "Z2",
+        "Z5"
+      ],
+      "road_segments_used": [
+        "RD_W1_Z3",
+        "RD_Z3_Z1",
+        "RD_Z2_Z1",
+        "NH-48_NORTH"
+      ],
+      "estimated_travel_time_min": 133.49,
+      "distance_km": 57.5,
+      "estimated_arrival_time": "2026-11-25T15:25:53.041284+00:00",
+      "allocation_priority": 94.39,
+      "solver_status": "OPTIMAL",
+      "dispatch_explanation": "Zone Z5 priority=0.94; dispatched from W1 (ETA 133.5 min via RD_W1_Z3 -> RD_Z3_Z1 -> RD_Z2_Z1 -> NH-48_NORTH)"
+    },
+    {
+      "dispatch_id": "DSP-S14-004",
+      "warehouse_id": "W1",
+      "destination_zone": "Z5",
+      "resource_id": "rescue_boats",
+      "resource_name": "Inflatable Rescue Boats",
+      "resource_category": "RESCUE",
+      "measurement_unit": "boats",
+      "allocated_quantity": 3.0,
+      "route_node_sequence": [
+        "N_W1",
+        "Z3",
+        "Z1",
+        "Z2",
+        "Z5"
+      ],
+      "road_segments_used": [
+        "RD_W1_Z3",
+        "RD_Z3_Z1",
+        "RD_Z2_Z1",
+        "NH-48_NORTH"
+      ],
+      "estimated_travel_time_min": 133.49,
+      "distance_km": 57.5,
+      "estimated_arrival_time": "2026-11-25T15:25:53.041284+00:00",
+      "allocation_priority": 94.39,
+      "solver_status": "OPTIMAL",
+      "dispatch_explanation": "Zone Z5 priority=0.94; dispatched from W1 (ETA 133.5 min via RD_W1_Z3 -> RD_Z3_Z1 -> RD_Z2_Z1 -> NH-48_NORTH)"
+    },
+    {
+      "dispatch_id": "DSP-S14-005",
+      "warehouse_id": "W1",
+      "destination_zone": "Z5",
+      "resource_id": "rescue_teams",
+      "resource_name": "Swiftwater Rescue Teams",
+      "resource_category": "RESCUE",
+      "measurement_unit": "teams",
+      "allocated_quantity": 3.0,
+      "route_node_sequence": [
+        "N_W1",
+        "Z3",
+        "Z1",
+        "Z2",
+        "Z5"
+      ],
+      "road_segments_used": [
+        "RD_W1_Z3",
+        "RD_Z3_Z1",
+        "RD_Z2_Z1",
+        "NH-48_NORTH"
+      ],
+      "estimated_travel_time_min": 133.49,
+      "distance_km": 57.5,
+      "estimated_arrival_time": "2026-11-25T15:25:53.041284+00:00",
+      "allocation_priority": 94.39,
+      "solver_status": "OPTIMAL",
+      "dispatch_explanation": "Zone Z5 priority=0.94; dispatched from W1 (ETA 133.5 min via RD_W1_Z3 -> RD_Z3_Z1 -> RD_Z2_Z1 -> NH-48_NORTH)"
+    },
+    {
+      "dispatch_id": "DSP-S14-006",
+      "warehouse_id": "W1",
+      "destination_zone": "Z5",
+      "resource_id": "shelter_kits",
+      "resource_name": "Emergency Shelter & Tarpaulin Kits",
+      "resource_category": "RELIEF",
+      "measurement_unit": "kits",
+      "allocated_quantity": 121.0,
+      "route_node_sequence": [
+        "N_W1",
+        "Z3",
+        "Z1",
+        "Z2",
+        "Z5"
+      ],
+      "road_segments_used": [
+        "RD_W1_Z3",
+        "RD_Z3_Z1",
+        "RD_Z2_Z1",
+        "NH-48_NORTH"
+      ],
+      "estimated_travel_time_min": 133.49,
+      "distance_km": 57.5,
+      "estimated_arrival_time": "2026-11-25T15:25:53.041284+00:00",
+      "allocation_priority": 94.39,
+      "solver_status": "OPTIMAL",
+      "dispatch_explanation": "Zone Z5 priority=0.94; dispatched from W1 (ETA 133.5 min via RD_W1_Z3 -> RD_Z3_Z1 -> RD_Z2_Z1 -> NH-48_NORTH)"
+    },
+    {
+      "dispatch_id": "DSP-S14-007",
+      "warehouse_id": "W1",
+      "destination_zone": "Z5",
+      "resource_id": "water_supplies",
+      "resource_name": "Potable Drinking Water (Liters)",
+      "resource_category": "RELIEF",
+      "measurement_unit": "liters",
+      "allocated_quantity": 23100.0,
+      "route_node_sequence": [
+        "N_W1",
+        "Z3",
+        "Z1",
+        "Z2",
+        "Z5"
+      ],
+      "road_segments_used": [
+        "RD_W1_Z3",
+        "RD_Z3_Z1",
+        "RD_Z2_Z1",
+        "NH-48_NORTH"
+      ],
+      "estimated_travel_time_min": 133.49,
+      "distance_km": 57.5,
+      "estimated_arrival_time": "2026-11-25T15:25:53.041284+00:00",
+      "allocation_priority": 94.39,
+      "solver_status": "OPTIMAL",
+      "dispatch_explanation": "Zone Z5 priority=0.94; dispatched from W1 (ETA 133.5 min via RD_W1_Z3 -> RD_Z3_Z1 -> RD_Z2_Z1 -> NH-48_NORTH)"
+    }
+  ],
+  "zone_summaries": [
+    {
+      "zone_id": "Z1",
+      "current_risk_priority": 48.08,
+      "accessibility_status": "ACCESSIBLE",
+      "initial_demand": {
+        "rescue_teams": 1.0,
+        "rescue_boats": 1.0,
+        "ambulances": 1.0,
+        "medical_kits": 0.0,
+        "food_supplies": 221.6,
+        "water_supplies": 604.7,
+        "shelter_kits": 21.0
+      },
+      "allocated_resources": {
+        "rescue_teams": 0.0,
+        "rescue_boats": 0.0,
+        "ambulances": 0.0,
+        "medical_kits": 0.0,
+        "food_supplies": 0.0,
+        "water_supplies": 0.0,
+        "shelter_kits": 0.0
+      },
+      "remaining_unmet_demand": {
+        "rescue_teams": 1.0,
+        "rescue_boats": 1.0,
+        "ambulances": 1.0,
+        "medical_kits": 0.0,
+        "food_supplies": 221.6,
+        "water_supplies": 604.7,
+        "shelter_kits": 21.0
+      },
+      "demand_fulfillment_percent": 0.0
+    },
+    {
+      "zone_id": "Z2",
+      "current_risk_priority": 71.65,
+      "accessibility_status": "ACCESSIBLE",
+      "initial_demand": {
+        "rescue_teams": 3.0,
+        "rescue_boats": 4.0,
+        "ambulances": 3.0,
+        "medical_kits": 94.0,
+        "food_supplies": 7758.2,
+        "water_supplies": 22586.4,
+        "shelter_kits": 334.0
+      },
+      "allocated_resources": {
+        "rescue_teams": 0.0,
+        "rescue_boats": 0.0,
+        "ambulances": 0.0,
+        "medical_kits": 0.0,
+        "food_supplies": 0.0,
+        "water_supplies": 0.0,
+        "shelter_kits": 0.0
+      },
+      "remaining_unmet_demand": {
+        "rescue_teams": 3.0,
+        "rescue_boats": 4.0,
+        "ambulances": 3.0,
+        "medical_kits": 94.0,
+        "food_supplies": 7758.2,
+        "water_supplies": 22586.4,
+        "shelter_kits": 334.0
+      },
+      "demand_fulfillment_percent": 0.0
+    },
+    {
+      "zone_id": "Z3",
+      "current_risk_priority": 50.11,
+      "accessibility_status": "ACCESSIBLE",
+      "initial_demand": {
+        "rescue_teams": 2.0,
+        "rescue_boats": 3.0,
+        "ambulances": 2.0,
+        "medical_kits": 109.0,
+        "food_supplies": 9399.2,
+        "water_supplies": 27372.6,
+        "shelter_kits": 390.0
+      },
+      "allocated_resources": {
+        "rescue_teams": 0.0,
+        "rescue_boats": 0.0,
+        "ambulances": 0.0,
+        "medical_kits": 0.0,
+        "food_supplies": 0.0,
+        "water_supplies": 0.0,
+        "shelter_kits": 0.0
+      },
+      "remaining_unmet_demand": {
+        "rescue_teams": 2.0,
+        "rescue_boats": 3.0,
+        "ambulances": 2.0,
+        "medical_kits": 109.0,
+        "food_supplies": 9399.2,
+        "water_supplies": 27372.6,
+        "shelter_kits": 390.0
+      },
+      "demand_fulfillment_percent": 0.0
+    },
+    {
+      "zone_id": "Z4",
+      "current_risk_priority": 90.18,
+      "accessibility_status": "ACCESSIBLE",
+      "initial_demand": {
+        "rescue_teams": 11.0,
+        "rescue_boats": 14.0,
+        "ambulances": 9.0,
+        "medical_kits": 330.0,
+        "food_supplies": 27500.0,
+        "water_supplies": 83500.0,
+        "shelter_kits": 390.0
+      },
+      "allocated_resources": {
+        "rescue_teams": 0.0,
+        "rescue_boats": 0.0,
+        "ambulances": 0.0,
+        "medical_kits": 0.0,
+        "food_supplies": 0.0,
+        "water_supplies": 0.0,
+        "shelter_kits": 0.0
+      },
+      "remaining_unmet_demand": {
+        "rescue_teams": 11.0,
+        "rescue_boats": 14.0,
+        "ambulances": 9.0,
+        "medical_kits": 330.0,
+        "food_supplies": 27500.0,
+        "water_supplies": 83500.0,
+        "shelter_kits": 390.0
+      },
+      "demand_fulfillment_percent": 0.0
+    },
+    {
+      "zone_id": "Z5",
+      "current_risk_priority": 94.39,
+      "accessibility_status": "ACCESSIBLE",
+      "initial_demand": {
+        "rescue_teams": 11.0,
+        "rescue_boats": 13.0,
+        "ambulances": 10.0,
+        "medical_kits": 330.0,
+        "food_supplies": 27500.0,
+        "water_supplies": 83500.0,
+        "shelter_kits": 390.0
+      },
+      "allocated_resources": {
+        "rescue_teams": 3.0,
+        "rescue_boats": 3.0,
+        "ambulances": 2.0,
+        "medical_kits": 99.0,
+        "food_supplies": 3397.5,
+        "water_supplies": 23100.0,
+        "shelter_kits": 121.0
+      },
+      "remaining_unmet_demand": {
+        "rescue_teams": 8.0,
+        "rescue_boats": 10.0,
+        "ambulances": 8.0,
+        "medical_kits": 231.0,
+        "food_supplies": 24102.5,
+        "water_supplies": 60400.0,
+        "shelter_kits": 269.0
+      },
+      "demand_fulfillment_percent": 24.48
+    }
+  ],
+  "roads": [
+    {
+      "road_id": "RD_W1_Z3",
+      "road_name": "Greenfield Industrial Spur",
+      "start_node": "N_W1",
+      "end_node": "Z3",
+      "zone_id": "Z3",
+      "road_length_km": 3.5,
+      "baseline_travel_time_min": 6.0,
+      "road_capacity_vehicles_hr": 600,
+      "maximum_operational_water_depth_cm": 130.0,
+      "current_water_depth_cm": 62.72,
+      "accessibility_status": "OPEN",
+      "disruption_status": "NORMAL",
+      "current_travel_time_min": 9.26
+    },
+    {
+      "road_id": "NH-27",
+      "road_name": "NH-27 Arterial Bypass (W1/Z3 -> Z4 Core)",
+      "start_node": "Z3",
+      "end_node": "Z4",
+      "zone_id": "Z4",
+      "road_length_km": 11.4,
+      "baseline_travel_time_min": 14.0,
+      "road_capacity_vehicles_hr": 1200,
+      "maximum_operational_water_depth_cm": 110.0,
+      "current_water_depth_cm": 170.5,
+      "accessibility_status": "INACCESSIBLE",
+      "disruption_status": "CLOSED",
+      "current_travel_time_min": null
+    },
+    {
+      "road_id": "RING_ROAD_EAST",
+      "road_name": "Ring Road East Alternative Corridor",
+      "start_node": "Z3",
+      "end_node": "J_SOUTH",
+      "zone_id": "Z3",
+      "road_length_km": 9.2,
+      "baseline_travel_time_min": 15.0,
+      "road_capacity_vehicles_hr": 800,
+      "maximum_operational_water_depth_cm": 165.0,
+      "current_water_depth_cm": 62.72,
+      "accessibility_status": "OPEN",
+      "disruption_status": "NORMAL",
+      "current_travel_time_min": 20.97
+    },
+    {
+      "road_id": "RING_ROAD_EAST_Z4",
+      "road_name": "Ring Road East -> Varunapur Core Link",
+      "start_node": "J_SOUTH",
+      "end_node": "Z4",
+      "zone_id": "Z4",
+      "road_length_km": 5.5,
+      "baseline_travel_time_min": 9.0,
+      "road_capacity_vehicles_hr": 800,
+      "maximum_operational_water_depth_cm": 165.0,
+      "current_water_depth_cm": 170.5,
+      "accessibility_status": "INACCESSIBLE",
+      "disruption_status": "CLOSED",
+      "current_travel_time_min": null
+    },
+    {
+      "road_id": "RD_W2_Z4",
+      "road_name": "South Depot -> Varunapur Core",
+      "start_node": "N_W2",
+      "end_node": "Z4",
+      "zone_id": "Z4",
+      "road_length_km": 4.8,
+      "baseline_travel_time_min": 8.0,
+      "road_capacity_vehicles_hr": 900,
+      "maximum_operational_water_depth_cm": 125.0,
+      "current_water_depth_cm": 170.5,
+      "accessibility_status": "INACCESSIBLE",
+      "disruption_status": "CLOSED",
+      "current_travel_time_min": null
+    },
+    {
+      "road_id": "RD_W2_JSOUTH",
+      "road_name": "South Depot -> Ring Road South",
+      "start_node": "N_W2",
+      "end_node": "J_SOUTH",
+      "zone_id": "Z4",
+      "road_length_km": 4.2,
+      "baseline_travel_time_min": 7.0,
+      "road_capacity_vehicles_hr": 850,
+      "maximum_operational_water_depth_cm": 155.0,
+      "current_water_depth_cm": 170.5,
+      "accessibility_status": "INACCESSIBLE",
+      "disruption_status": "CLOSED",
+      "current_travel_time_min": null
+    },
+    {
+      "road_id": "RD_W3_Z5",
+      "road_name": "East Port -> Z5 Coastal Hub",
+      "start_node": "N_W3",
+      "end_node": "Z5",
+      "zone_id": "Z5",
+      "road_length_km": 4.0,
+      "baseline_travel_time_min": 7.0,
+      "road_capacity_vehicles_hr": 750,
+      "maximum_operational_water_depth_cm": 125.0,
+      "current_water_depth_cm": 180.68,
+      "accessibility_status": "INACCESSIBLE",
+      "disruption_status": "CLOSED",
+      "current_travel_time_min": null
+    },
+    {
+      "road_id": "NH-48_SOUTH",
+      "road_name": "NH-48 East Corridor (Z5 -> Z4)",
+      "start_node": "Z5",
+      "end_node": "Z4",
+      "zone_id": "Z5",
+      "road_length_km": 12.6,
+      "baseline_travel_time_min": 18.0,
+      "road_capacity_vehicles_hr": 1000,
+      "maximum_operational_water_depth_cm": 135.0,
+      "current_water_depth_cm": 180.68,
+      "accessibility_status": "INACCESSIBLE",
+      "disruption_status": "CLOSED",
+      "current_travel_time_min": null
+    },
+    {
+      "road_id": "NH-48_NORTH",
+      "road_name": "NH-48 North Arterial (Z5 -> Z2)",
+      "start_node": "Z5",
+      "end_node": "Z2",
+      "zone_id": "Z2",
+      "road_length_km": 18.5,
+      "baseline_travel_time_min": 22.0,
+      "road_capacity_vehicles_hr": 950,
+      "maximum_operational_water_depth_cm": 140.0,
+      "current_water_depth_cm": 119.37,
+      "accessibility_status": "CAUTION",
+      "disruption_status": "WATERLOGGED",
+      "current_travel_time_min": 47.04
+    },
+    {
+      "road_id": "RD_Z4_Z2",
+      "road_name": "Bridge B1 Upper River Highway (Z4 -> Z2)",
+      "start_node": "Z4",
+      "end_node": "Z2",
+      "zone_id": "Z2",
+      "road_length_km": 14.0,
+      "baseline_travel_time_min": 19.0,
+      "road_capacity_vehicles_hr": 700,
+      "maximum_operational_water_depth_cm": 130.0,
+      "current_water_depth_cm": 119.37,
+      "accessibility_status": "CAUTION",
+      "disruption_status": "WATERLOGGED",
+      "current_travel_time_min": 42.81
+    },
+    {
+      "road_id": "RD_Z2_Z1",
+      "road_name": "Mountain Reservoir Ghat Road (Z2 -> Z1)",
+      "start_node": "Z2",
+      "end_node": "Z1",
+      "zone_id": "Z1",
+      "road_length_km": 16.5,
+      "baseline_travel_time_min": 25.0,
+      "road_capacity_vehicles_hr": 450,
+      "maximum_operational_water_depth_cm": 135.0,
+      "current_water_depth_cm": 59.14,
+      "accessibility_status": "OPEN",
+      "disruption_status": "NORMAL",
+      "current_travel_time_min": 36.97
+    },
+    {
+      "road_id": "RD_Z3_Z1",
+      "road_name": "West Foothill Bypass (Z3 -> Z1)",
+      "start_node": "Z3",
+      "end_node": "Z1",
+      "zone_id": "Z1",
+      "road_length_km": 19.0,
+      "baseline_travel_time_min": 28.0,
+      "road_capacity_vehicles_hr": 400,
+      "maximum_operational_water_depth_cm": 145.0,
+      "current_water_depth_cm": 59.14,
+      "accessibility_status": "OPEN",
+      "disruption_status": "NORMAL",
+      "current_travel_time_min": 40.22
+    }
+  ],
+  "inventory_snapshot": {
+    "W1": {
+      "warehouse_id": "W1",
+      "frontend_id": "wh-1",
+      "name": "W1 Greenfield Logistics Hub",
+      "zone_id": "Z3",
+      "graph_node": "N_W1",
+      "operational_status": "OPERATIONAL",
+      "road_accessible": true,
+      "current_water_depth_cm": 62.72,
+      "flood_tolerance_cm": 120.0,
+      "dispatch_capacity_slots": 260.0,
+      "undispatched_inventory": {
+        "rescue_teams": 3.0,
+        "rescue_boats": 3.0,
+        "ambulances": 2.0,
+        "medical_kits": 99.0,
+        "food_supplies": 7975.0,
+        "water_supplies": 23100.0,
+        "shelter_kits": 121.0
+      },
+      "reserved_inventory": {
+        "rescue_teams": 0.0,
+        "rescue_boats": 0.0,
+        "ambulances": 0.0,
+        "medical_kits": 0.0,
+        "food_supplies": 0.0,
+        "water_supplies": 0.0,
+        "shelter_kits": 0.0
+      },
+      "in_transit_inventory": {
+        "rescue_teams": 0.0,
+        "rescue_boats": 0.0,
+        "ambulances": 0.0,
+        "medical_kits": 0.0,
+        "food_supplies": 0.0,
+        "water_supplies": 0.0,
+        "shelter_kits": 0.0
+      },
+      "delivered_inventory": {
+        "rescue_teams": 0.0,
+        "rescue_boats": 0.0,
+        "ambulances": 0.0,
+        "medical_kits": 0.0,
+        "food_supplies": 0.0,
+        "water_supplies": 0.0,
+        "shelter_kits": 0.0
+      }
+    },
+    "W2": {
+      "warehouse_id": "W2",
+      "frontend_id": "wh-2",
+      "name": "W2 Warehouse & Resource Depot (South)",
+      "zone_id": "Z4",
+      "graph_node": "N_W2",
+      "operational_status": "INACCESSIBLE",
+      "road_accessible": false,
+      "current_water_depth_cm": 170.5,
+      "flood_tolerance_cm": 135.0,
+      "dispatch_capacity_slots": 380.0,
+      "undispatched_inventory": {
+        "rescue_teams": 4.0,
+        "rescue_boats": 4.0,
+        "ambulances": 3.0,
+        "medical_kits": 143.0,
+        "food_supplies": 12100.0,
+        "water_supplies": 37400.0,
+        "shelter_kits": 187.0
+      },
+      "reserved_inventory": {
+        "rescue_teams": 0.0,
+        "rescue_boats": 0.0,
+        "ambulances": 0.0,
+        "medical_kits": 0.0,
+        "food_supplies": 0.0,
+        "water_supplies": 0.0,
+        "shelter_kits": 0.0
+      },
+      "in_transit_inventory": {
+        "rescue_teams": 0.0,
+        "rescue_boats": 0.0,
+        "ambulances": 0.0,
+        "medical_kits": 0.0,
+        "food_supplies": 0.0,
+        "water_supplies": 0.0,
+        "shelter_kits": 0.0
+      },
+      "delivered_inventory": {
+        "rescue_teams": 0.0,
+        "rescue_boats": 0.0,
+        "ambulances": 0.0,
+        "medical_kits": 0.0,
+        "food_supplies": 0.0,
+        "water_supplies": 0.0,
+        "shelter_kits": 0.0
+      }
+    },
+    "W3": {
+      "warehouse_id": "W3",
+      "frontend_id": "wh-3",
+      "name": "W3 East Industrial Port Warehouse",
+      "zone_id": "Z5",
+      "graph_node": "N_W3",
+      "operational_status": "INACCESSIBLE",
+      "road_accessible": false,
+      "current_water_depth_cm": 180.68,
+      "flood_tolerance_cm": 115.0,
+      "dispatch_capacity_slots": 300.0,
+      "undispatched_inventory": {
+        "rescue_teams": 2.0,
+        "rescue_boats": 4.0,
+        "ambulances": 2.0,
+        "medical_kits": 110.0,
+        "food_supplies": 8910.0,
+        "water_supplies": 28050.0,
+        "shelter_kits": 138.0
+      },
+      "reserved_inventory": {
+        "rescue_teams": 0.0,
+        "rescue_boats": 0.0,
+        "ambulances": 0.0,
+        "medical_kits": 0.0,
+        "food_supplies": 0.0,
+        "water_supplies": 0.0,
+        "shelter_kits": 0.0
+      },
+      "in_transit_inventory": {
+        "rescue_teams": 0.0,
+        "rescue_boats": 0.0,
+        "ambulances": 0.0,
+        "medical_kits": 0.0,
+        "food_supplies": 0.0,
+        "water_supplies": 0.0,
+        "shelter_kits": 0.0
+      },
+      "delivered_inventory": {
+        "rescue_teams": 0.0,
+        "rescue_boats": 0.0,
+        "ambulances": 0.0,
+        "medical_kits": 0.0,
+        "food_supplies": 0.0,
+        "water_supplies": 0.0,
+        "shelter_kits": 0.0
+      }
+    }
+  },
+  "metrics": {
+    "total_dispatch_count": 7,
+    "normalized_fulfillment_percent": 5.04,
+    "priority_weighted_unmet_index": 22.7101,
+    "average_delivery_time_min": 133.49,
+    "total_estimated_travel_time_min": 934.43,
+    "unreachable_zones_count": 0
+  }
+}

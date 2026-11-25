@@ -271,3 +271,112 @@ export interface SimulationState {
   activeTab: string;
 }
 
+export type SimulationMode = 'LIVE_COMMAND' | 'MISSION_REPLAY' | 'ANALYSIS' | 'TECHNICAL';
+
+export interface SimulationSnapshot {
+  id: string;
+  stageIndex: number;
+  simTimeCode: string; // e.g. "T+00", "T+05", "T+10", "T+14", "T+18", "T+22", "T+23", "T+25"
+  clockTime: string;    // e.g. "15:40", "15:45", etc.
+  title: string;
+  category: 'DETECTION' | 'PRIORITY' | 'RESOURCE' | 'ROUTE' | 'DISRUPTION' | 'COMMAND';
+  description: string;
+  keyNarrative: string;
+  algorithmicInsight: string;
+  humanDecisionInsight: string;
+  zones: Zone[];
+  resources: Resource[];
+  incidents: Incident[];
+  roads: RoadSegment[];
+  activeRoutes: RouteOption[];
+  recommendation: Recommendation | null;
+  decisionLog: DecisionLogEntry[];
+  nh27Blocked: boolean;
+  rainfallMultiplier: number;
+  waterLevelOffset: number;
+  incidentMultiplier: number;
+  selectedZoneId: string;
+  kpis: {
+    activeIncidents: number;
+    criticalZonesCount: number;
+    resourcesDeployedCount: number;
+    totalResourcesCount: number;
+    unmetDemandPercent: number;
+    roadsBlockedCount: number;
+    forecastStress: 'MODERATE' | 'HIGH' | 'CRITICAL';
+    avgResponseTimeMin: number;
+  };
+}
+
+export interface Warehouse {
+  id: string;
+  name: string;
+  code: string;
+  zoneId: string;
+  zoneName: string;
+  capacityTons: number;
+  currentStockTons: number;
+  rationPacksAvailable: number;
+  waterTanksAvailable: number;
+  status: 'OPERATIONAL' | 'STANDBY' | 'FLOOD_THREATENED';
+  coordinates: { x: number; y: number };
+}
+
+export interface BridgeInfrastructure {
+  id: string;
+  code: string; // B1, B2, B3
+  name: string;
+  crossingFeature: string;
+  fromZoneId: string;
+  toZoneId: string;
+  clearanceAboveWaterM: number;
+  status: 'OPEN' | 'CAUTION' | 'SUBMERGED' | 'CLOSED';
+  deckInundationCm: number;
+  coordinates: { x: number; y: number };
+}
+
+export interface DrainageInfrastructure {
+  id: string;
+  name: string;
+  code: string;
+  type: 'DAM' | 'RESERVOIR' | 'LAKE' | 'PUMP_STATION' | 'SLUICE_GATE' | 'TRUNK_DRAIN' | 'ESTUARY';
+  zoneId: string;
+  zoneName: string;
+  designCapacity: string;
+  currentDischarge: string;
+  status: 'NORMAL' | 'ELEVATED' | 'CRITICAL' | 'BACKFLOW_LEAK' | 'OVERFLOWING';
+  coordinates: { x: number; y: number };
+  backflowRiskPercent?: number;
+}
+
+export interface FloodSimulationInputs {
+  heavyRainfallMmHr: number; // 0 to 250 mm/hr
+  damReleaseCusecs: number; // 0 to 85,000 cusecs
+  reservoirStoragePercent: number; // 50% to 110%
+  drainageLeakPercent: number; // 0% to 100%
+}
+
+export interface HydrologicalTelemetry {
+  reservoirLevelM: number;
+  reservoirInflowCusecs: number;
+  reservoirOutflowCusecs: number;
+  damGatesOpen: number;
+  riverStageMeters: number;
+  riverVelocityMs: number;
+  drainagePumpDischargeM3s: number;
+  drainageBackflowM3s: number;
+  totalInundatedSqKm: number;
+  populationAtSevereRisk: number;
+  inundatedRoadsCount: number;
+  criticalFacilitiesAtRisk: number;
+  statusLabel: 'NORMAL' | 'WARNING' | 'HIGH_FLOOD' | 'EXTREME_DISASTER';
+}
+
+export interface FloodSimulationPreset {
+  id: string;
+  name: string;
+  tagline: string;
+  description: string;
+  inputs: FloodSimulationInputs;
+}
+
