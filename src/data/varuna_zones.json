@@ -1,0 +1,101 @@
+[
+  {
+    "id": "Z1",
+    "legacyPrimaryZoneId": "zone-a",
+    "subZoneIds": ["zone-a", "zone-f"],
+    "name": "Mountain–Reservoir",
+    "region": "North-West & Far North",
+    "characteristics": "Hills, Stonepeak (1,250m), Varuna Reservoir, Varuna Dam, highland villages",
+    "color": "#38BDF8",
+    "elevationBounds": { "min": 8.0, "max": 25.0 },
+    "floodVulnerabilityWeight": 0.45,
+    "labelPosition": [-34, -32],
+    "polygon": [
+      [-60, -50],
+      [9, -50],
+      [9, -26],
+      [-22, -26],
+      [-34, -8],
+      [-60, -8]
+    ]
+  },
+  {
+    "id": "Z2",
+    "legacyPrimaryZoneId": "zone-h",
+    "subZoneIds": ["zone-h", "zone-l"],
+    "name": "Upper River–Agricultural",
+    "region": "North-Central & North-East",
+    "characteristics": "Upper river valley, agricultural farmlands, rural villages, Bridge B1, NH-48 north corridor",
+    "color": "#34D399",
+    "elevationBounds": { "min": 3.5, "max": 14.0 },
+    "floodVulnerabilityWeight": 0.72,
+    "labelPosition": [22, -22],
+    "polygon": [
+      [9, -50],
+      [60, -50],
+      [60, 0],
+      [16, 0],
+      [-18, -4],
+      [-34, -8],
+      [-22, -26],
+      [9, -26]
+    ]
+  },
+  {
+    "id": "Z3",
+    "legacyPrimaryZoneId": "zone-b",
+    "subZoneIds": ["zone-b", "zone-d", "zone-j"],
+    "name": "West Urban",
+    "region": "Mid-West & South-West",
+    "characteristics": "Greenfield Industrial Area, dense residential/industrial corridors, SH-27 west entry, Pattipalli floodplain",
+    "color": "#FBBF24",
+    "elevationBounds": { "min": 0.8, "max": 8.5 },
+    "floodVulnerabilityWeight": 0.78,
+    "labelPosition": [-34, 10],
+    "polygon": [
+      [-60, -8],
+      [-34, -8],
+      [-18, -4],
+      [-18, 50],
+      [-60, 50]
+    ]
+  },
+  {
+    "id": "Z4",
+    "legacyPrimaryZoneId": "zone-c",
+    "subZoneIds": ["zone-c", "zone-k", "zone-i", "zone-g"],
+    "name": "Central Urban",
+    "region": "Center",
+    "characteristics": "Varunapur City administrative core, District EOC, Central Hospital, Fire Station, Lakes 1 & 2, Bridge B2",
+    "color": "#FB7185",
+    "elevationBounds": { "min": 0.5, "max": 5.0 },
+    "floodVulnerabilityWeight": 0.94,
+    "labelPosition": [-1, 8],
+    "polygon": [
+      [-18, -4],
+      [16, 0],
+      [14, 34],
+      [6, 50],
+      [-18, 50]
+    ]
+  },
+  {
+    "id": "Z5",
+    "legacyPrimaryZoneId": "zone-e",
+    "subZoneIds": ["zone-e"],
+    "name": "East–Coastal Urban",
+    "region": "Mid-East & South-East",
+    "characteristics": "East urban settlements, Lake 3, wetlands, delta fields, Varuna Estuary, coastal flood exposure",
+    "color": "#A78BFA",
+    "elevationBounds": { "min": 0.0, "max": 4.2 },
+    "floodVulnerabilityWeight": 0.96,
+    "labelPosition": [34, 18],
+    "polygon": [
+      [16, 0],
+      [60, 0],
+      [60, 50],
+      [6, 50],
+      [14, 34]
+    ]
+  }
+]

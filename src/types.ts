@@ -2,7 +2,7 @@ export type SeverityLevel = 'LOW' | 'MODERATE' | 'HIGH' | 'CRITICAL';
 
 export type ResourceType = 'RESCUE_TEAM' | 'MEDICAL_TEAM' | 'AMBULANCE' | 'RELIEF_UNIT';
 
-export type ResourceStatus = 'AVAILABLE' | 'DEPLOYED' | 'EN_ROUTE' | 'BUSY' | 'OFFLINE';
+export type ResourceStatus = 'AVAILABLE' | 'DEPLOYED' | 'EN_ROUTE' | 'BUSY' | 'OFFLINE' | 'MAINTENANCE';
 
 export type IncidentType = 'Medical' | 'Rescue' | 'Evacuation' | 'Food' | 'Water' | 'Infrastructure';
 

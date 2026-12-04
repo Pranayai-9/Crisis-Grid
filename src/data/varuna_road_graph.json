@@ -1,0 +1,584 @@
+{
+  "nodes": [
+    {
+      "id": "N_NH48_NORTH",
+      "name": "NH-48 North Gate",
+      "x": 36,
+      "z": -46,
+      "corridor": "NH-48",
+      "y": 16.319,
+      "zoneId": "Z2",
+      "subZoneId": "zone-h"
+    },
+    {
+      "id": "N_NH48_YASAVALE",
+      "name": "NH-48 Yasavale Junction",
+      "x": 20,
+      "z": -30,
+      "corridor": "NH-48",
+      "y": 10.887,
+      "zoneId": "Z2",
+      "subZoneId": "zone-h"
+    },
+    {
+      "id": "N_NH48_SRIRAMPUR",
+      "name": "NH-48 Srirampur",
+      "x": 18,
+      "z": -14,
+      "corridor": "NH-48",
+      "y": 6.634,
+      "zoneId": "Z2",
+      "subZoneId": "zone-h"
+    },
+    {
+      "id": "N_NH48_EAST_JCT",
+      "name": "NH-48 East Logistics Junction",
+      "x": 20,
+      "z": 2,
+      "corridor": "NH-48",
+      "y": 3.351,
+      "zoneId": "Z5",
+      "subZoneId": "zone-e"
+    },
+    {
+      "id": "N_NH48_EAST_URBAN",
+      "name": "NH-48 East Urban Hub",
+      "x": 22,
+      "z": 12,
+      "corridor": "NH-48",
+      "y": 2.284,
+      "zoneId": "Z5",
+      "subZoneId": "zone-e"
+    },
+    {
+      "id": "N_NH48_MADHAVPUR",
+      "name": "NH-48 Madhavpur",
+      "x": 30,
+      "z": 22,
+      "corridor": "NH-48",
+      "y": 1.455,
+      "zoneId": "Z5",
+      "subZoneId": "zone-e"
+    },
+    {
+      "id": "N_NH48_SOUTH_DELTA",
+      "name": "NH-48 South Delta Junction",
+      "x": 16,
+      "z": 36,
+      "corridor": "NH-48",
+      "y": 0.369,
+      "zoneId": "Z5",
+      "subZoneId": "zone-e"
+    },
+    {
+      "id": "N_SH27_WEST",
+      "name": "SH-27 West Entry",
+      "x": -56,
+      "z": 18,
+      "corridor": "SH-27",
+      "y": 1.69,
+      "zoneId": "Z3",
+      "subZoneId": "zone-b"
+    },
+    {
+      "id": "N_SH27_GREENFIELD",
+      "name": "SH-27 Greenfield Industrial",
+      "x": -30,
+      "z": 10,
+      "corridor": "SH-27",
+      "y": 2.867,
+      "zoneId": "Z3",
+      "subZoneId": "zone-b"
+    },
+    {
+      "id": "N_SH27_VARUNAPUR_W",
+      "name": "SH-27 Varunapur West",
+      "x": -10,
+      "z": 6,
+      "corridor": "SH-27",
+      "y": 2.495,
+      "zoneId": "Z4",
+      "subZoneId": "zone-c"
+    },
+    {
+      "id": "N_SH27_VARUNAPUR_C",
+      "name": "SH-27 Varunapur Core",
+      "x": 0,
+      "z": 4,
+      "corridor": "SH-27",
+      "y": 2.977,
+      "zoneId": "Z4",
+      "subZoneId": "zone-c"
+    },
+    {
+      "id": "N_SH27_VARUNAPUR_E",
+      "name": "SH-27 Bridge B2 West Approach",
+      "x": 4,
+      "z": 9,
+      "corridor": "SH-27",
+      "y": 2.583,
+      "zoneId": "Z4",
+      "subZoneId": "zone-c"
+    },
+    {
+      "id": "N_SH27_EAST_B2",
+      "name": "SH-27 Bridge B2 East Approach",
+      "x": 14,
+      "z": 14,
+      "corridor": "SH-27",
+      "y": 2.057,
+      "zoneId": "Z4",
+      "subZoneId": "zone-c"
+    },
+    {
+      "id": "N_SH27_COAST",
+      "name": "SH-27 East Coast",
+      "x": 44,
+      "z": 24,
+      "corridor": "SH-27",
+      "y": 1.357,
+      "zoneId": "Z5",
+      "subZoneId": "zone-e"
+    },
+    {
+      "id": "N_Z1_PINE",
+      "name": "Pine Valley Road",
+      "x": -48,
+      "z": -34,
+      "corridor": "FEEDER",
+      "y": 14.283,
+      "zoneId": "Z1",
+      "subZoneId": "zone-a"
+    },
+    {
+      "id": "N_Z1_RIDGE",
+      "name": "Ridgeview Road",
+      "x": -38,
+      "z": -21,
+      "corridor": "FEEDER",
+      "y": 9.409,
+      "zoneId": "Z1",
+      "subZoneId": "zone-a"
+    },
+    {
+      "id": "N_Z1_MALLEI",
+      "name": "Mallei Valley Road",
+      "x": -46,
+      "z": -14,
+      "corridor": "FEEDER",
+      "y": 8.044,
+      "zoneId": "Z1",
+      "subZoneId": "zone-a"
+    },
+    {
+      "id": "N_Z1_DAM",
+      "name": "Varuna Dam Access",
+      "x": 2,
+      "z": -26,
+      "corridor": "FEEDER",
+      "y": 7.797,
+      "zoneId": "Z2",
+      "subZoneId": "zone-h"
+    },
+    {
+      "id": "N_Z2_YASAVALE",
+      "name": "Yasavale Link",
+      "x": 12,
+      "z": -31,
+      "corridor": "FEEDER",
+      "y": 10.747,
+      "zoneId": "Z2",
+      "subZoneId": "zone-h"
+    },
+    {
+      "id": "N_Z2_RAMANAHALLI",
+      "name": "Ramanahalli Link",
+      "x": -10,
+      "z": -17,
+      "corridor": "FEEDER",
+      "y": 6.771,
+      "zoneId": "Z2",
+      "subZoneId": "zone-h"
+    },
+    {
+      "id": "N_Z3_PATTIPALLI",
+      "name": "Pattipalli Floodplain Road",
+      "x": -24,
+      "z": 22,
+      "corridor": "FEEDER",
+      "y": 1.571,
+      "zoneId": "Z3",
+      "subZoneId": "zone-b"
+    },
+    {
+      "id": "N_Z4_ANANTHAPUR",
+      "name": "Ananthapur Floodplain Road",
+      "x": -12,
+      "z": 28,
+      "corridor": "FEEDER",
+      "y": 1.062,
+      "zoneId": "Z4",
+      "subZoneId": "zone-c"
+    },
+    {
+      "id": "N_Z4_SOUTH_DEPOT",
+      "name": "South Floodplain Depot Road",
+      "x": -2,
+      "z": 31,
+      "corridor": "FEEDER",
+      "y": 0.817,
+      "zoneId": "Z4",
+      "subZoneId": "zone-c"
+    },
+    {
+      "id": "N_Z5_SUNDARPUR",
+      "name": "Sundarpur Coastal Spur",
+      "x": 15,
+      "z": 41,
+      "corridor": "FEEDER",
+      "y": 0.215,
+      "zoneId": "Z5",
+      "subZoneId": "zone-e"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E_NH48_1",
+      "name": "NH-48 North Approach",
+      "from": "N_NH48_NORTH",
+      "to": "N_NH48_YASAVALE",
+      "corridor": "NH-48",
+      "lanes": 4,
+      "weightKm": 10.18,
+      "hasBridge": false,
+      "bridgeIntersection": null
+    },
+    {
+      "id": "E_NH48_2",
+      "name": "NH-48 Upper Valley",
+      "from": "N_NH48_YASAVALE",
+      "to": "N_NH48_SRIRAMPUR",
+      "corridor": "NH-48",
+      "lanes": 4,
+      "weightKm": 7.26,
+      "hasBridge": false,
+      "bridgeIntersection": null
+    },
+    {
+      "id": "E_NH48_3",
+      "name": "NH-48 East Corridor",
+      "from": "N_NH48_SRIRAMPUR",
+      "to": "N_NH48_EAST_JCT",
+      "corridor": "NH-48",
+      "lanes": 4,
+      "weightKm": 7.26,
+      "hasBridge": false,
+      "bridgeIntersection": null
+    },
+    {
+      "id": "E_NH48_4",
+      "name": "NH-48 East Urban",
+      "from": "N_NH48_EAST_JCT",
+      "to": "N_NH48_EAST_URBAN",
+      "corridor": "NH-48",
+      "lanes": 4,
+      "weightKm": 4.59,
+      "hasBridge": false,
+      "bridgeIntersection": null
+    },
+    {
+      "id": "E_NH48_5",
+      "name": "NH-48 Madhavpur Link",
+      "from": "N_NH48_EAST_URBAN",
+      "to": "N_NH48_MADHAVPUR",
+      "corridor": "NH-48",
+      "lanes": 4,
+      "weightKm": 5.76,
+      "hasBridge": false,
+      "bridgeIntersection": null
+    },
+    {
+      "id": "E_NH48_6",
+      "name": "NH-48 South Delta",
+      "from": "N_NH48_MADHAVPUR",
+      "to": "N_NH48_SOUTH_DELTA",
+      "corridor": "NH-48",
+      "lanes": 4,
+      "weightKm": 8.91,
+      "hasBridge": false,
+      "bridgeIntersection": null
+    },
+    {
+      "id": "E_SH27_1",
+      "name": "SH-27 West Entry",
+      "from": "N_SH27_WEST",
+      "to": "N_SH27_GREENFIELD",
+      "corridor": "SH-27",
+      "lanes": 4,
+      "weightKm": 12.24,
+      "hasBridge": false,
+      "bridgeIntersection": null
+    },
+    {
+      "id": "E_SH27_2",
+      "name": "SH-27 Greenfield-Varunapur",
+      "from": "N_SH27_GREENFIELD",
+      "to": "N_SH27_VARUNAPUR_W",
+      "corridor": "SH-27",
+      "lanes": 4,
+      "weightKm": 9.18,
+      "hasBridge": false,
+      "bridgeIntersection": null
+    },
+    {
+      "id": "E_SH27_3",
+      "name": "SH-27 Varunapur Arterial",
+      "from": "N_SH27_VARUNAPUR_W",
+      "to": "N_SH27_VARUNAPUR_C",
+      "corridor": "SH-27",
+      "lanes": 4,
+      "weightKm": 4.59,
+      "hasBridge": false,
+      "bridgeIntersection": null
+    },
+    {
+      "id": "E_SH27_4",
+      "name": "SH-27 Bridge B2 Approach",
+      "from": "N_SH27_VARUNAPUR_C",
+      "to": "N_SH27_VARUNAPUR_E",
+      "corridor": "SH-27",
+      "lanes": 4,
+      "weightKm": 2.88,
+      "hasBridge": false,
+      "bridgeIntersection": null
+    },
+    {
+      "id": "E_SH27_B2",
+      "name": "SH-27 Bridge B2 Crossing",
+      "from": "N_SH27_VARUNAPUR_E",
+      "to": "N_SH27_EAST_B2",
+      "corridor": "SH-27",
+      "lanes": 4,
+      "weightKm": 5.03,
+      "hasBridge": true,
+      "bridgeIntersection": {
+        "x": 6.869,
+        "z": 10.434,
+        "t": 0.4752,
+        "width": 3.51,
+        "bedY": 3.019
+      }
+    },
+    {
+      "id": "E_SH27_5",
+      "name": "SH-27 East Urban Link",
+      "from": "N_SH27_EAST_B2",
+      "to": "N_NH48_EAST_URBAN",
+      "corridor": "SH-27",
+      "lanes": 4,
+      "weightKm": 3.71,
+      "hasBridge": false,
+      "bridgeIntersection": null
+    },
+    {
+      "id": "E_SH27_6",
+      "name": "SH-27 Coastal Extension",
+      "from": "N_NH48_MADHAVPUR",
+      "to": "N_SH27_COAST",
+      "corridor": "SH-27",
+      "lanes": 2,
+      "weightKm": 6.36,
+      "hasBridge": false,
+      "bridgeIntersection": null
+    },
+    {
+      "id": "E_Z1_1",
+      "name": "Pine Valley Mountain Road",
+      "from": "N_Z1_PINE",
+      "to": "N_Z1_RIDGE",
+      "corridor": "FEEDER",
+      "lanes": 2,
+      "weightKm": 7.38,
+      "hasBridge": false,
+      "bridgeIntersection": null
+    },
+    {
+      "id": "E_Z1_2",
+      "name": "Ridgeview-Mallei Road",
+      "from": "N_Z1_RIDGE",
+      "to": "N_Z1_MALLEI",
+      "corridor": "FEEDER",
+      "lanes": 2,
+      "weightKm": 4.78,
+      "hasBridge": false,
+      "bridgeIntersection": null
+    },
+    {
+      "id": "E_Z1_3",
+      "name": "Mallei-Greenfield Descent",
+      "from": "N_Z1_MALLEI",
+      "to": "N_SH27_GREENFIELD",
+      "corridor": "FEEDER",
+      "lanes": 2,
+      "weightKm": 12.98,
+      "hasBridge": false,
+      "bridgeIntersection": null
+    },
+    {
+      "id": "E_Z1_4",
+      "name": "Ridgeview-Ramanahalli Ridge",
+      "from": "N_Z1_RIDGE",
+      "to": "N_Z2_RAMANAHALLI",
+      "corridor": "FEEDER",
+      "lanes": 2,
+      "weightKm": 12.73,
+      "hasBridge": false,
+      "bridgeIntersection": null
+    },
+    {
+      "id": "E_Z1_5",
+      "name": "Dam Access Road",
+      "from": "N_Z2_RAMANAHALLI",
+      "to": "N_Z1_DAM",
+      "corridor": "FEEDER",
+      "lanes": 2,
+      "weightKm": 6.75,
+      "hasBridge": false,
+      "bridgeIntersection": null
+    },
+    {
+      "id": "E_Z1_6",
+      "name": "Dam-Yasavale Crest Road",
+      "from": "N_Z1_DAM",
+      "to": "N_Z2_YASAVALE",
+      "corridor": "FEEDER",
+      "lanes": 2,
+      "weightKm": 5.03,
+      "hasBridge": true,
+      "bridgeIntersection": {
+        "x": 2.272,
+        "z": -26.136,
+        "t": 0.0325,
+        "width": 2.43,
+        "bedY": 7.7901
+      }
+    },
+    {
+      "id": "E_Z2_1",
+      "name": "Yasavale-NH48 Link",
+      "from": "N_Z2_YASAVALE",
+      "to": "N_NH48_YASAVALE",
+      "corridor": "FEEDER",
+      "lanes": 2,
+      "weightKm": 3.63,
+      "hasBridge": false,
+      "bridgeIntersection": null
+    },
+    {
+      "id": "E_UPPER_B1",
+      "name": "Upper River Bridge B1 Road",
+      "from": "N_Z2_RAMANAHALLI",
+      "to": "N_NH48_SRIRAMPUR",
+      "corridor": "FEEDER",
+      "lanes": 2,
+      "weightKm": 12.67,
+      "hasBridge": true,
+      "bridgeIntersection": {
+        "x": 4.96,
+        "z": -15.397,
+        "t": 0.1621,
+        "width": 2.69,
+        "bedY": 6.2339
+      }
+    },
+    {
+      "id": "E_Z2_2",
+      "name": "Ramanahalli-Varunapur Road",
+      "from": "N_Z2_RAMANAHALLI",
+      "to": "N_SH27_VARUNAPUR_W",
+      "corridor": "FEEDER",
+      "lanes": 2,
+      "weightKm": 10.35,
+      "hasBridge": false,
+      "bridgeIntersection": null
+    },
+    {
+      "id": "E_Z3_1",
+      "name": "Greenfield-Pattipalli Road",
+      "from": "N_SH27_GREENFIELD",
+      "to": "N_Z3_PATTIPALLI",
+      "corridor": "FEEDER",
+      "lanes": 2,
+      "weightKm": 6.04,
+      "hasBridge": false,
+      "bridgeIntersection": null
+    },
+    {
+      "id": "E_Z3_2",
+      "name": "Pattipalli-Ananthapur Bund",
+      "from": "N_Z3_PATTIPALLI",
+      "to": "N_Z4_ANANTHAPUR",
+      "corridor": "FEEDER",
+      "lanes": 2,
+      "weightKm": 6.04,
+      "hasBridge": false,
+      "bridgeIntersection": null
+    },
+    {
+      "id": "E_Z4_1",
+      "name": "Varunapur-Ananthapur Road",
+      "from": "N_SH27_VARUNAPUR_W",
+      "to": "N_Z4_ANANTHAPUR",
+      "corridor": "FEEDER",
+      "lanes": 2,
+      "weightKm": 9.94,
+      "hasBridge": false,
+      "bridgeIntersection": null
+    },
+    {
+      "id": "E_Z4_2",
+      "name": "Ananthapur-South Depot Link",
+      "from": "N_Z4_ANANTHAPUR",
+      "to": "N_Z4_SOUTH_DEPOT",
+      "corridor": "FEEDER",
+      "lanes": 2,
+      "weightKm": 4.7,
+      "hasBridge": false,
+      "bridgeIntersection": null
+    },
+    {
+      "id": "E_SOUTH_B3",
+      "name": "Southern Floodplain Bridge B3 Road",
+      "from": "N_Z4_SOUTH_DEPOT",
+      "to": "N_NH48_SOUTH_DELTA",
+      "corridor": "FEEDER",
+      "lanes": 2,
+      "weightKm": 8.41,
+      "hasBridge": true,
+      "bridgeIntersection": {
+        "x": 0.515,
+        "z": 31.699,
+        "t": 0.7879,
+        "width": 4.44,
+        "bedY": 0.741
+      }
+    },
+    {
+      "id": "E_Z5_1",
+      "name": "Sundarpur Coastal Road",
+      "from": "N_NH48_SOUTH_DELTA",
+      "to": "N_Z5_SUNDARPUR",
+      "corridor": "FEEDER",
+      "lanes": 2,
+      "weightKm": 2.29,
+      "hasBridge": true,
+      "bridgeIntersection": {
+        "x": 15.227,
+        "z": 39.867,
+        "t": 0.9025,
+        "width": 5.42,
+        "bedY": 0.2221
+      }
+    }
+  ]
+}

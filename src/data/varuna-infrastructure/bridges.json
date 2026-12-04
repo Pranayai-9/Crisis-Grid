@@ -1,0 +1,59 @@
+[
+  {
+    "id": "B1",
+    "name": "Bridge B1 (Upper River Crossing)",
+    "zoneId": "Z2",
+    "edgeId": "E_UPPER_B1",
+    "entryNodeId": "N_Z2_RAMANAHALLI",
+    "exitNodeId": "N_NH48_SRIRAMPUR",
+    "position": [
+      4.96,
+      6.884,
+      -15.397
+    ],
+    "widthMeters": 4.09,
+    "lengthMeters": 1267,
+    "angleRad": 0.1067,
+    "floodThresholdY": 7.4,
+    "piersCount": 3,
+    "status": "OPEN"
+  },
+  {
+    "id": "B2",
+    "name": "Bridge B2 (Central-East SH-27 Crossing)",
+    "zoneId": "Z4",
+    "edgeId": "E_SH27_B2",
+    "entryNodeId": "N_SH27_VARUNAPUR_E",
+    "exitNodeId": "N_SH27_EAST_B2",
+    "position": [
+      6.869,
+      3.669,
+      10.434
+    ],
+    "widthMeters": 4.91,
+    "lengthMeters": 503,
+    "angleRad": 0.4636,
+    "floodThresholdY": 3.65,
+    "piersCount": 4,
+    "status": "OPEN"
+  },
+  {
+    "id": "B3",
+    "name": "Bridge B3 (Southern Floodplain Crossing)",
+    "zoneId": "Z4",
+    "edgeId": "E_SOUTH_B3",
+    "entryNodeId": "N_Z4_SOUTH_DEPOT",
+    "exitNodeId": "N_NH48_SOUTH_DELTA",
+    "position": [
+      0.515,
+      1.391,
+      31.699
+    ],
+    "widthMeters": 5.84,
+    "lengthMeters": 841,
+    "angleRad": 0.2709,
+    "floodThresholdY": 1.75,
+    "piersCount": 3,
+    "status": "OPEN"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "timestamp": "2026-12-04T15:18:59.595Z",
+  "counts": {
+    "roadNodes": 73,
+    "roadEdges": 97,
+    "connectedNodes": 73,
+    "bridges": 3,
+    "buildings": 358,
+    "drainageNodes": 12,
+    "drainageEdges": 10
+  },
+  "routingVerification": {
+    "normalW3ToH1Minutes": 20.7,
+    "normalUsesB2": true,
+    "b2FailedW3ToH1Minutes": 46.3,
+    "b2BypassedViaB1": true
+  }
+}

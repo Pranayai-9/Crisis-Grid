@@ -1,0 +1,247 @@
+{
+  "settlements": [
+    {
+      "id": "SET_01",
+      "name": "Pine Valley",
+      "x": -50,
+      "z": -35,
+      "population": 2400,
+      "densityTier": "RURAL_HIGHLAND",
+      "baselineFloodRisk": "LOW",
+      "zoneId": "Z1",
+      "subZoneId": "zone-a",
+      "position": [
+        -50,
+        15.144,
+        -35
+      ],
+      "elevationY": 15.144,
+      "elevationMeters": 757,
+      "nearestRoadNodeId": "N_Z1_PINE"
+    },
+    {
+      "id": "SET_02",
+      "name": "Ridgeview",
+      "x": -40,
+      "z": -22,
+      "population": 1850,
+      "densityTier": "RURAL_HAMLET",
+      "baselineFloodRisk": "LOW",
+      "zoneId": "Z1",
+      "subZoneId": "zone-a",
+      "position": [
+        -40,
+        9.904,
+        -22
+      ],
+      "elevationY": 9.904,
+      "elevationMeters": 495,
+      "nearestRoadNodeId": "N_Z1_RIDGE"
+    },
+    {
+      "id": "SET_03",
+      "name": "Mallei",
+      "x": -48,
+      "z": -15,
+      "population": 3100,
+      "densityTier": "RURAL_VALLEY",
+      "baselineFloodRisk": "MODERATE",
+      "zoneId": "Z1",
+      "subZoneId": "zone-a",
+      "position": [
+        -48,
+        8.412,
+        -15
+      ],
+      "elevationY": 8.412,
+      "elevationMeters": 421,
+      "nearestRoadNodeId": "N_Z1_MALLEI"
+    },
+    {
+      "id": "SET_04",
+      "name": "Ramanahalli",
+      "x": -12,
+      "z": -18,
+      "population": 5400,
+      "densityTier": "RURAL_AGRI",
+      "baselineFloodRisk": "MODERATE",
+      "zoneId": "Z2",
+      "subZoneId": "zone-h",
+      "position": [
+        -12,
+        7.096,
+        -18
+      ],
+      "elevationY": 7.096,
+      "elevationMeters": 355,
+      "nearestRoadNodeId": "N_Z2_RAMANAHALLI"
+    },
+    {
+      "id": "SET_05",
+      "name": "Srirampur",
+      "x": 14,
+      "z": -15,
+      "population": 6800,
+      "densityTier": "RURAL_AGRI",
+      "baselineFloodRisk": "HIGH",
+      "zoneId": "Z2",
+      "subZoneId": "zone-h",
+      "position": [
+        14,
+        6.596,
+        -15
+      ],
+      "elevationY": 6.596,
+      "elevationMeters": 330,
+      "nearestRoadNodeId": "N_NH48_SRIRAMPUR"
+    },
+    {
+      "id": "SET_06",
+      "name": "Yasavale",
+      "x": 12,
+      "z": -32,
+      "population": 3900,
+      "densityTier": "RURAL_FOOTHILL",
+      "baselineFloodRisk": "MODERATE",
+      "zoneId": "Z2",
+      "subZoneId": "zone-h",
+      "position": [
+        12,
+        10.731,
+        -32
+      ],
+      "elevationY": 10.731,
+      "elevationMeters": 537,
+      "nearestRoadNodeId": "N_Z2_YASAVALE"
+    },
+    {
+      "id": "SET_07",
+      "name": "Pattipalli",
+      "x": -25,
+      "z": 22,
+      "population": 4600,
+      "densityTier": "RURAL_FLOODPLAIN",
+      "baselineFloodRisk": "HIGH",
+      "zoneId": "Z3",
+      "subZoneId": "zone-b",
+      "position": [
+        -25,
+        1.574,
+        22
+      ],
+      "elevationY": 1.574,
+      "elevationMeters": 79,
+      "nearestRoadNodeId": "N_Z3_PATTIPALLI"
+    },
+    {
+      "id": "SET_08",
+      "name": "Ananthapur",
+      "x": -12,
+      "z": 28,
+      "population": 5200,
+      "densityTier": "RURAL_FLOODPLAIN",
+      "baselineFloodRisk": "VERY_HIGH",
+      "zoneId": "Z4",
+      "subZoneId": "zone-c",
+      "position": [
+        -12,
+        1.062,
+        28
+      ],
+      "elevationY": 1.062,
+      "elevationMeters": 53,
+      "nearestRoadNodeId": "N_Z4_ANANTHAPUR"
+    },
+    {
+      "id": "SET_09",
+      "name": "Madhavpur",
+      "x": 32,
+      "z": 22,
+      "population": 14200,
+      "densityTier": "URBAN_COASTAL",
+      "baselineFloodRisk": "HIGH",
+      "zoneId": "Z5",
+      "subZoneId": "zone-e",
+      "position": [
+        32,
+        1.408,
+        22
+      ],
+      "elevationY": 1.408,
+      "elevationMeters": 70,
+      "nearestRoadNodeId": "N_NH48_MADHAVPUR"
+    },
+    {
+      "id": "SET_10",
+      "name": "Sundarpur",
+      "x": 15,
+      "z": 42,
+      "population": 3600,
+      "densityTier": "RURAL_COASTAL",
+      "baselineFloodRisk": "EXTREME",
+      "zoneId": "Z5",
+      "subZoneId": "zone-e",
+      "position": [
+        15,
+        0.198,
+        42
+      ],
+      "elevationY": 0.198,
+      "elevationMeters": 10,
+      "nearestRoadNodeId": "N_Z5_SUNDARPUR"
+    }
+  ],
+  "urbanCores": [
+    {
+      "id": "URB_VARUNAPUR",
+      "name": "Varunapur City Core",
+      "zoneId": "Z4",
+      "subZoneId": "zone-c",
+      "center": [
+        -2,
+        2.944,
+        4
+      ],
+      "radiusX": 11,
+      "radiusZ": 8,
+      "buildingCount": 110,
+      "minHeight": 1.8,
+      "maxHeight": 4.5,
+      "population": 38500
+    },
+    {
+      "id": "URB_GREENFIELD",
+      "name": "Greenfield Industrial Area",
+      "zoneId": "Z3",
+      "subZoneId": "zone-b",
+      "center": [
+        -29,
+        2.836,
+        10
+      ],
+      "radiusX": 8.5,
+      "radiusZ": 7,
+      "buildingCount": 65,
+      "minHeight": 1.5,
+      "maxHeight": 3.2,
+      "population": 21500
+    },
+    {
+      "id": "URB_EAST",
+      "name": "East Urban",
+      "zoneId": "Z5",
+      "subZoneId": "zone-e",
+      "center": [
+        24,
+        2.596,
+        9
+      ],
+      "radiusX": 8.5,
+      "radiusZ": 7,
+      "buildingCount": 60,
+      "minHeight": 1.5,
+      "maxHeight": 3.1,
+      "population": 22900
+    }
+  ]
+}

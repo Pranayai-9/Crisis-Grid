@@ -1,0 +1,823 @@
+[
+  {
+    "id": "N_NH48_NORTH",
+    "name": "NH-48 North Gate",
+    "position": {
+      "x": 36,
+      "y": 16.319,
+      "z": -46
+    },
+    "nodeType": "ROAD_ENDPOINT",
+    "zoneId": "Z2"
+  },
+  {
+    "id": "N_NH48_YASAVALE",
+    "name": "NH-48 Yasavale Jct",
+    "position": {
+      "x": 20,
+      "y": 10.887,
+      "z": -30
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z2"
+  },
+  {
+    "id": "N_NH48_SRIRAMPUR",
+    "name": "NH-48 Srirampur Jct",
+    "position": {
+      "x": 18,
+      "y": 6.634,
+      "z": -14
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z2"
+  },
+  {
+    "id": "N_NH48_EAST_JCT",
+    "name": "NH-48 East Logistics Jct",
+    "position": {
+      "x": 20,
+      "y": 3.351,
+      "z": 2
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z5"
+  },
+  {
+    "id": "N_NH48_EAST_URBAN",
+    "name": "NH-48 East Urban Hub",
+    "position": {
+      "x": 22,
+      "y": 2.284,
+      "z": 12
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z5"
+  },
+  {
+    "id": "N_NH48_MADHAVPUR",
+    "name": "NH-48 Madhavpur Jct",
+    "position": {
+      "x": 30,
+      "y": 1.455,
+      "z": 22
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z5"
+  },
+  {
+    "id": "N_NH48_SOUTH_DELTA",
+    "name": "NH-48 South Delta Jct",
+    "position": {
+      "x": 16,
+      "y": 0.369,
+      "z": 36
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z5"
+  },
+  {
+    "id": "N_SH27_WEST",
+    "name": "SH-27 West Entry",
+    "position": {
+      "x": -56,
+      "y": 1.69,
+      "z": 18
+    },
+    "nodeType": "ROAD_ENDPOINT",
+    "zoneId": "Z3"
+  },
+  {
+    "id": "N_SH27_GREENFIELD",
+    "name": "SH-27 Greenfield Jct",
+    "position": {
+      "x": -30,
+      "y": 2.867,
+      "z": 10
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z3"
+  },
+  {
+    "id": "N_SH27_VARUNAPUR_W",
+    "name": "SH-27 Varunapur West",
+    "position": {
+      "x": -10,
+      "y": 2.495,
+      "z": 6
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z4"
+  },
+  {
+    "id": "N_SH27_VARUNAPUR_C",
+    "name": "SH-27 Varunapur Core",
+    "position": {
+      "x": 0,
+      "y": 2.977,
+      "z": 4
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z4"
+  },
+  {
+    "id": "N_SH27_VARUNAPUR_E",
+    "name": "SH-27 B2 West Entry",
+    "position": {
+      "x": 4,
+      "y": 2.583,
+      "z": 9
+    },
+    "nodeType": "BRIDGE_ENTRY",
+    "zoneId": "Z4"
+  },
+  {
+    "id": "N_SH27_EAST_B2",
+    "name": "SH-27 B2 East Exit",
+    "position": {
+      "x": 14,
+      "y": 2.057,
+      "z": 14
+    },
+    "nodeType": "BRIDGE_EXIT",
+    "zoneId": "Z4"
+  },
+  {
+    "id": "N_SH27_COAST",
+    "name": "SH-27 East Coast",
+    "position": {
+      "x": 44,
+      "y": 1.357,
+      "z": 24
+    },
+    "nodeType": "ROAD_ENDPOINT",
+    "zoneId": "Z5"
+  },
+  {
+    "id": "N_Z4_G_0_0",
+    "name": "Varunapur St 0-0",
+    "position": {
+      "x": -10,
+      "y": 3.453,
+      "z": 0
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z4"
+  },
+  {
+    "id": "N_Z4_G_0_1",
+    "name": "Varunapur NW St",
+    "position": {
+      "x": -10,
+      "y": 3.224,
+      "z": 4
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z4"
+  },
+  {
+    "id": "N_Z4_G_0_2",
+    "name": "Varunapur St 0-2",
+    "position": {
+      "x": -10,
+      "y": 1.9,
+      "z": 8
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z4"
+  },
+  {
+    "id": "N_Z4_G_0_3",
+    "name": "Varunapur St 0-3",
+    "position": {
+      "x": -10,
+      "y": 2.165,
+      "z": 12
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z4"
+  },
+  {
+    "id": "N_Z4_G_1_0",
+    "name": "Varunapur St 1-0",
+    "position": {
+      "x": -5,
+      "y": 3.569,
+      "z": 0
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z4"
+  },
+  {
+    "id": "N_Z4_G_1_1",
+    "name": "Varunapur St 1-1",
+    "position": {
+      "x": -5,
+      "y": 3.095,
+      "z": 4
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z4"
+  },
+  {
+    "id": "N_Z4_G_1_2",
+    "name": "Varunapur St 1-2",
+    "position": {
+      "x": -5,
+      "y": 2.773,
+      "z": 8
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z4"
+  },
+  {
+    "id": "N_Z4_G_1_3",
+    "name": "Varunapur St 1-3",
+    "position": {
+      "x": -5,
+      "y": 2.312,
+      "z": 12
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z4"
+  },
+  {
+    "id": "N_Z4_G_2_0",
+    "name": "Varunapur St 2-0",
+    "position": {
+      "x": 0,
+      "y": 3.612,
+      "z": 0
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z4"
+  },
+  {
+    "id": "N_Z4_G_2_2",
+    "name": "Varunapur St 2-2",
+    "position": {
+      "x": 0,
+      "y": 2.717,
+      "z": 8
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z4"
+  },
+  {
+    "id": "N_Z4_G_2_3",
+    "name": "Varunapur St 2-3",
+    "position": {
+      "x": 0,
+      "y": 2.274,
+      "z": 12
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z4"
+  },
+  {
+    "id": "N_Z4_G_3_0",
+    "name": "Varunapur St 3-0",
+    "position": {
+      "x": 4,
+      "y": 3.633,
+      "z": 0
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z4"
+  },
+  {
+    "id": "N_Z4_G_3_1",
+    "name": "Varunapur St 3-1",
+    "position": {
+      "x": 4,
+      "y": 3.208,
+      "z": 4
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z4"
+  },
+  {
+    "id": "N_Z4_G_3_2",
+    "name": "Varunapur St 3-2",
+    "position": {
+      "x": 4,
+      "y": 2.706,
+      "z": 8
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z4"
+  },
+  {
+    "id": "N_Z4_G_3_3",
+    "name": "Varunapur St 3-3",
+    "position": {
+      "x": 4,
+      "y": 2.257,
+      "z": 12
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z4"
+  },
+  {
+    "id": "N_Z3_G_0_0",
+    "name": "Greenfield St 0-0",
+    "position": {
+      "x": -34,
+      "y": 3.243,
+      "z": 6
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z3"
+  },
+  {
+    "id": "N_Z3_G_0_1",
+    "name": "Greenfield St 0-1",
+    "position": {
+      "x": -34,
+      "y": 2.924,
+      "z": 10
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z3"
+  },
+  {
+    "id": "N_Z3_G_0_2",
+    "name": "Greenfield St 0-2",
+    "position": {
+      "x": -34,
+      "y": 2.423,
+      "z": 14
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z3"
+  },
+  {
+    "id": "N_Z3_G_1_0",
+    "name": "Greenfield St 1-0",
+    "position": {
+      "x": -30,
+      "y": 3.261,
+      "z": 6
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z3"
+  },
+  {
+    "id": "N_Z3_G_1_2",
+    "name": "Greenfield St 1-2",
+    "position": {
+      "x": -30,
+      "y": 2.418,
+      "z": 14
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z3"
+  },
+  {
+    "id": "N_Z3_G_2_0",
+    "name": "Greenfield St 2-0",
+    "position": {
+      "x": -26,
+      "y": 3.276,
+      "z": 6
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z3"
+  },
+  {
+    "id": "N_Z3_G_2_1",
+    "name": "Greenfield St 2-1",
+    "position": {
+      "x": -26,
+      "y": 2.783,
+      "z": 10
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z3"
+  },
+  {
+    "id": "N_Z3_G_2_2",
+    "name": "Greenfield St 2-2",
+    "position": {
+      "x": -26,
+      "y": 2.324,
+      "z": 14
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z3"
+  },
+  {
+    "id": "N_Z5_G_0_0",
+    "name": "East Urban St 0-0",
+    "position": {
+      "x": 18,
+      "y": 2.904,
+      "z": 6
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z5"
+  },
+  {
+    "id": "N_Z5_G_0_1",
+    "name": "East Urban St 0-1",
+    "position": {
+      "x": 18,
+      "y": 2.323,
+      "z": 12
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z5"
+  },
+  {
+    "id": "N_Z5_G_0_2",
+    "name": "East Urban St 0-2",
+    "position": {
+      "x": 18,
+      "y": 1.692,
+      "z": 17
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z5"
+  },
+  {
+    "id": "N_Z5_G_1_0",
+    "name": "East Urban St 1-0",
+    "position": {
+      "x": 22,
+      "y": 2.893,
+      "z": 6
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z5"
+  },
+  {
+    "id": "N_Z5_G_1_2",
+    "name": "East Urban St 1-2",
+    "position": {
+      "x": 22,
+      "y": 1.3,
+      "z": 17
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z5"
+  },
+  {
+    "id": "N_Z5_G_2_0",
+    "name": "East Urban St 2-0",
+    "position": {
+      "x": 26,
+      "y": 2.909,
+      "z": 6
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z5"
+  },
+  {
+    "id": "N_Z5_G_2_1",
+    "name": "East Urban St 2-1",
+    "position": {
+      "x": 26,
+      "y": 2.319,
+      "z": 12
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z5"
+  },
+  {
+    "id": "N_Z5_G_2_2",
+    "name": "East Urban St 2-2",
+    "position": {
+      "x": 26,
+      "y": 1.3,
+      "z": 17
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z5"
+  },
+  {
+    "id": "N_Z1_PINE",
+    "name": "Pine Valley Junction",
+    "position": {
+      "x": -48,
+      "y": 14.283,
+      "z": -34
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z1"
+  },
+  {
+    "id": "N_Z1_RIDGE",
+    "name": "Ridgeview Junction",
+    "position": {
+      "x": -38,
+      "y": 9.409,
+      "z": -21
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z1"
+  },
+  {
+    "id": "N_Z1_MALLEI",
+    "name": "Mallei Junction",
+    "position": {
+      "x": -46,
+      "y": 8.044,
+      "z": -14
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z1"
+  },
+  {
+    "id": "N_Z1_DAM",
+    "name": "Varuna Dam Crest",
+    "position": {
+      "x": 2,
+      "y": 7.797,
+      "z": -26
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z2"
+  },
+  {
+    "id": "N_Z2_YASAVALE",
+    "name": "Yasavale Village Jct",
+    "position": {
+      "x": 12,
+      "y": 10.747,
+      "z": -31
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z2"
+  },
+  {
+    "id": "N_Z2_RAMANAHALLI",
+    "name": "Ramanahalli B1 West",
+    "position": {
+      "x": -10,
+      "y": 6.771,
+      "z": -17
+    },
+    "nodeType": "BRIDGE_ENTRY",
+    "zoneId": "Z2"
+  },
+  {
+    "id": "N_Z3_PATTIPALLI",
+    "name": "Pattipalli Village Jct",
+    "position": {
+      "x": -24,
+      "y": 1.571,
+      "z": 22
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z3"
+  },
+  {
+    "id": "N_Z4_ANANTHAPUR",
+    "name": "Ananthapur Village Jct",
+    "position": {
+      "x": -12,
+      "y": 1.062,
+      "z": 28
+    },
+    "nodeType": "INTERSECTION",
+    "zoneId": "Z4"
+  },
+  {
+    "id": "N_Z4_SOUTH_DEPOT",
+    "name": "South Depot B3 West",
+    "position": {
+      "x": -2,
+      "y": 0.817,
+      "z": 31
+    },
+    "nodeType": "BRIDGE_ENTRY",
+    "zoneId": "Z4"
+  },
+  {
+    "id": "N_Z5_SUNDARPUR",
+    "name": "Sundarpur Coastal End",
+    "position": {
+      "x": 15,
+      "y": 0.215,
+      "z": 41
+    },
+    "nodeType": "ROAD_ENDPOINT",
+    "zoneId": "Z5"
+  },
+  {
+    "id": "N_ACC_H1",
+    "name": "H1 Access",
+    "position": {
+      "x": -6,
+      "y": 3.132,
+      "z": 5
+    },
+    "nodeType": "FACILITY_ACCESS",
+    "zoneId": "Z4",
+    "facilityId": "H1"
+  },
+  {
+    "id": "N_ACC_H2",
+    "name": "H2 Access",
+    "position": {
+      "x": -27,
+      "y": 2.942,
+      "z": 9
+    },
+    "nodeType": "FACILITY_ACCESS",
+    "zoneId": "Z3",
+    "facilityId": "H2"
+  },
+  {
+    "id": "N_ACC_H3",
+    "name": "H3 Access",
+    "position": {
+      "x": 16,
+      "y": 6.279,
+      "z": -13
+    },
+    "nodeType": "FACILITY_ACCESS",
+    "zoneId": "Z2",
+    "facilityId": "H3"
+  },
+  {
+    "id": "N_ACC_H4",
+    "name": "H4 Access",
+    "position": {
+      "x": 27,
+      "y": 1.388,
+      "z": 20
+    },
+    "nodeType": "FACILITY_ACCESS",
+    "zoneId": "Z5",
+    "facilityId": "H4"
+  },
+  {
+    "id": "N_ACC_H5",
+    "name": "H5 Access",
+    "position": {
+      "x": 34,
+      "y": 1.278,
+      "z": 23
+    },
+    "nodeType": "FACILITY_ACCESS",
+    "zoneId": "Z5",
+    "facilityId": "H5"
+  },
+  {
+    "id": "N_ACC_S1",
+    "name": "S1 Access",
+    "position": {
+      "x": -49,
+      "y": 15.417,
+      "z": -36
+    },
+    "nodeType": "FACILITY_ACCESS",
+    "zoneId": "Z1",
+    "facilityId": "S1"
+  },
+  {
+    "id": "N_ACC_S2",
+    "name": "S2 Access",
+    "position": {
+      "x": 10,
+      "y": 8.346,
+      "z": -24
+    },
+    "nodeType": "FACILITY_ACCESS",
+    "zoneId": "Z2",
+    "facilityId": "S2"
+  },
+  {
+    "id": "N_ACC_S3",
+    "name": "S3 Access",
+    "position": {
+      "x": -11,
+      "y": 6.793,
+      "z": -19
+    },
+    "nodeType": "FACILITY_ACCESS",
+    "zoneId": "Z2",
+    "facilityId": "S3"
+  },
+  {
+    "id": "N_ACC_S4",
+    "name": "S4 Access",
+    "position": {
+      "x": 1,
+      "y": 2.993,
+      "z": 6
+    },
+    "nodeType": "FACILITY_ACCESS",
+    "zoneId": "Z4",
+    "facilityId": "S4"
+  },
+  {
+    "id": "N_ACC_S5",
+    "name": "S5 Access",
+    "position": {
+      "x": -32,
+      "y": 2.684,
+      "z": 12
+    },
+    "nodeType": "FACILITY_ACCESS",
+    "zoneId": "Z3",
+    "facilityId": "S5"
+  },
+  {
+    "id": "N_ACC_S6",
+    "name": "S6 Access",
+    "position": {
+      "x": 23,
+      "y": 2.474,
+      "z": 10
+    },
+    "nodeType": "FACILITY_ACCESS",
+    "zoneId": "Z5",
+    "facilityId": "S6"
+  },
+  {
+    "id": "N_ACC_S7",
+    "name": "S7 Access",
+    "position": {
+      "x": 32,
+      "y": 1.154,
+      "z": 26
+    },
+    "nodeType": "FACILITY_ACCESS",
+    "zoneId": "Z5",
+    "facilityId": "S7"
+  },
+  {
+    "id": "N_ACC_W1",
+    "name": "W1 Access",
+    "position": {
+      "x": -29,
+      "y": 2.589,
+      "z": 12
+    },
+    "nodeType": "FACILITY_ACCESS",
+    "zoneId": "Z3",
+    "facilityId": "W1"
+  },
+  {
+    "id": "N_ACC_W2",
+    "name": "W2 Access",
+    "position": {
+      "x": -2,
+      "y": 0.869,
+      "z": 30
+    },
+    "nodeType": "FACILITY_ACCESS",
+    "zoneId": "Z4",
+    "facilityId": "W2"
+  },
+  {
+    "id": "N_ACC_W3",
+    "name": "W3 Access",
+    "position": {
+      "x": 21,
+      "y": 3.177,
+      "z": 3
+    },
+    "nodeType": "FACILITY_ACCESS",
+    "zoneId": "Z5",
+    "facilityId": "W3"
+  },
+  {
+    "id": "N_ACC_EOC_1",
+    "name": "EOC_1 Access",
+    "position": {
+      "x": -5,
+      "y": 3.211,
+      "z": 3
+    },
+    "nodeType": "FACILITY_ACCESS",
+    "zoneId": "Z4",
+    "facilityId": "EOC_1"
+  },
+  {
+    "id": "N_ACC_FRS_1",
+    "name": "FRS_1 Access",
+    "position": {
+      "x": 2,
+      "y": 3.114,
+      "z": 4
+    },
+    "nodeType": "FACILITY_ACCESS",
+    "zoneId": "Z4",
+    "facilityId": "FRS_1"
+  },
+  {
+    "id": "N_ACC_DAM_1",
+    "name": "DAM_1 Access",
+    "position": {
+      "x": 2,
+      "y": 8.2,
+      "z": -28
+    },
+    "nodeType": "FACILITY_ACCESS",
+    "zoneId": "Z1",
+    "facilityId": "DAM_1"
+  }
+]

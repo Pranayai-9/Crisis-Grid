@@ -58,10 +58,19 @@ import {
   DEFAULT_FLOOD_INPUTS,
   FLOOD_SIMULATION_PRESETS
 } from '../simulation/hydrology';
-import { checkBackendHealth } from '../services/apiClient';
-import { simulationApi, BackendSimulationState } from '../services/simulationApi';
-import { riskApi, RiskRankingResponse } from '../services/riskApi';
+import {
+  stepSimulation,
+  TWIN_SCENARIOS,
+  TwinScenarioId,
+  TwinSimulationState
+} from '../simulation/stepSimulation';
+import { checkBackendHealth, BackendHealthResponse } from '../services/apiClient';
+import { simulationApi, BackendSimulationState, BackendZoneState } from '../services/simulationApi';
+import { riskApi, RiskRankingResponse, ZoneRiskPrediction } from '../services/riskApi';
 import { dispatchApi, DispatchOptimizationResponse } from '../services/dispatchApi';
+
+const CANONICAL_FRONTEND_ZONE_IDS = new Set(['zone-a', 'zone-h', 'zone-b', 'zone-c', 'zone-e']);
+const CANONICAL_INITIAL_ZONES = INITIAL_ZONES.filter((z) => CANONICAL_FRONTEND_ZONE_IDS.has(z.id));
 
 export interface AlertNotification {
   id: string;
@@ -123,12 +132,23 @@ interface SimulationContextType {
   optimizationResult: { baseline: OptimizationResult; crisisGrid: OptimizationResult };
   isOptimizing: boolean;
   backendConnected: boolean;
+  backendHealth: BackendHealthResponse | null;
+  backendLoading: boolean;
   backendSimulationId: string | null;
   backendState: BackendSimulationState | null;
   backendRisk: RiskRankingResponse | null;
   backendDispatch: DispatchOptimizationResponse | null;
   backendError: string | null;
   stepBackendSimulation: (steps?: number, roadOverrides?: Record<string, number>) => Promise<void>;
+  startBackendScenario: (params: {
+    scenario_id: string;
+    rainfall_peak_mm_hr?: number;
+    dam_release_cusecs?: number;
+    initial_reservoir_pct?: number;
+    drainage_blockage_pct?: number;
+    initial_soil_saturation_pct?: number;
+    inventory_scale_factor?: number;
+  }) => Promise<void>;
   activeRoutes: RouteOption[];
   showIntroModal: boolean;
   showDemoModal: boolean;
@@ -192,6 +212,22 @@ interface SimulationContextType {
   closeDemo: () => void;
   setShowIntroModal: (show: boolean) => void;
   setShowPresentationMode: (show: boolean) => void;
+
+  // Phase 7-8 Deterministic Twin Simulation Control System
+  twinSimState: TwinSimulationState;
+  startTwinSim: () => void;
+  pauseTwinSim: () => void;
+  resumeTwinSim: () => void;
+  resetTwinSim: () => void;
+  stepTwinSim: (deltaMinutes?: number) => void;
+  setTwinSimSpeed: (speed: 1 | 2 | 5 | 10) => void;
+  selectTwinScenario: (scenarioId: TwinScenarioId) => void;
+  updateTwinEnvControls: (params: {
+    rainfallIntensity?: number;
+    damRelease?: number;
+    drainageEffectiveness?: number;
+    riverLevelOffset?: number;
+  }) => void;
 }
 
 const SimulationContext = createContext<SimulationContextType | undefined>(undefined);
@@ -262,12 +298,155 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const [replayIsPlaying, setReplayIsPlaying] = useState<boolean>(false);
   const [replaySpeed, setReplaySpeed] = useState<1 | 2 | 4>(1);
 
+  // Deterministic Twin Simulation State (Phase 7-8)
+  const buildInitialTwinState = useCallback(
+    (scenarioId: TwinScenarioId): TwinSimulationState => {
+      const sc = TWIN_SCENARIOS.find((s) => s.id === scenarioId) ?? TWIN_SCENARIOS[0];
+      const base: TwinSimulationState = {
+        scenarioId: sc.id,
+        isRunning: false,
+        simulationTime: 0,
+        speed: 1,
+        rainfallIntensity: sc.initialRainfallMmHr,
+        damRelease: sc.initialDamReleasePct,
+        drainageEffectiveness: sc.initialDrainageEffPct,
+        riverLevelOffset: sc.initialRiverOffsetPct,
+        reservoirLevel: sc.initialReservoirPct,
+        riverLevel: 2.4,
+        zones: CANONICAL_INITIAL_ZONES,
+        roads: INITIAL_ROADS,
+        incidents: INITIAL_INCIDENTS,
+        resources: INITIAL_RESOURCES,
+        selectedEntityId: null,
+        eventHistory: [
+          {
+            id: `INIT_${sc.id}`,
+            timeMinutes: 0,
+            title: `Initialized ${sc.name}`,
+            severity: 'INFO'
+          }
+        ]
+      };
+      return stepSimulation(base, 0, priorityWeights);
+    },
+    [priorityWeights]
+  );
+
+  const [twinSimState, setTwinSimState] = useState<TwinSimulationState>(() =>
+    buildInitialTwinState('SCENARIO_A')
+  );
+
+  // Sync twinSimState hydrology & zones back into shared CrisisGrid state
+  const syncTwinToSharedState = useCallback((next: TwinSimulationState) => {
+    setFloodInputs({
+      heavyRainfallMmHr: Math.round(next.rainfallIntensity * 1.5),
+      damReleaseCusecs: Math.round((next.damRelease / 100) * 85000),
+      reservoirStoragePercent: Math.round(next.reservoirLevel),
+      drainageLeakPercent: Math.round(100 - next.drainageEffectiveness)
+    });
+    setRainfallMultiplier(Number((0.5 + (next.rainfallIntensity / 150) * 1.2).toFixed(2)));
+    setWaterLevelOffset(Number(((next.riverLevel - 3.5) * 0.45).toFixed(2)));
+    setRoads(next.roads);
+    setIncidents(next.incidents);
+  }, []);
+
+  // Fixed-step accumulator timer (decoupled from 3D rendering frame rate)
+  // Real 1s = 5 simulated minutes * speed (1x=5m/s, 2x=10m/s, 5x=25m/s, 10x=50m/s)
+  useEffect(() => {
+    if (!twinSimState.isRunning) return;
+    const timer = setInterval(() => {
+      setTwinSimState((prev) => {
+        const next = stepSimulation(prev, 5 * prev.speed, priorityWeights);
+        syncTwinToSharedState(next);
+        return next;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [twinSimState.isRunning, priorityWeights, syncTwinToSharedState]);
+
+  const startTwinSim = useCallback(() => {
+    setTwinSimState((prev) => ({ ...prev, isRunning: true }));
+    setIsPaused(false);
+  }, []);
+
+  const pauseTwinSim = useCallback(() => {
+    setTwinSimState((prev) => ({ ...prev, isRunning: false }));
+    setIsPaused(true);
+  }, []);
+
+  const resumeTwinSim = useCallback(() => {
+    setTwinSimState((prev) => ({ ...prev, isRunning: true }));
+    setIsPaused(false);
+  }, []);
+
+  const resetTwinSim = useCallback(() => {
+    setTwinSimState((prev) => {
+      const reset = buildInitialTwinState(prev.scenarioId);
+      syncTwinToSharedState(reset);
+      return reset;
+    });
+    setIsPaused(true);
+  }, [buildInitialTwinState, syncTwinToSharedState]);
+
+  const stepTwinSim = useCallback(
+    (deltaMinutes = 5) => {
+      setTwinSimState((prev) => {
+        const next = stepSimulation(prev, deltaMinutes, priorityWeights);
+        syncTwinToSharedState(next);
+        return next;
+      });
+    },
+    [priorityWeights, syncTwinToSharedState]
+  );
+
+  const setTwinSimSpeed = useCallback((speed: 1 | 2 | 5 | 10) => {
+    setTwinSimState((prev) => ({ ...prev, speed }));
+  }, []);
+
+  const selectTwinScenario = useCallback(
+    (scenarioId: TwinScenarioId) => {
+      const fresh = buildInitialTwinState(scenarioId);
+      setTwinSimState(fresh);
+      syncTwinToSharedState(fresh);
+      setCurrentScenarioId(scenarioId);
+      const sc = TWIN_SCENARIOS.find((s) => s.id === scenarioId);
+      if (sc) setCurrentScenarioName(sc.name);
+      setNh27Blocked(scenarioId === 'SCENARIO_C' || scenarioId === 'SCENARIO_D');
+    },
+    [buildInitialTwinState, syncTwinToSharedState]
+  );
+
+  const updateTwinEnvControls = useCallback(
+    (params: {
+      rainfallIntensity?: number;
+      damRelease?: number;
+      drainageEffectiveness?: number;
+      riverLevelOffset?: number;
+    }) => {
+      setTwinSimState((prev) => {
+        const updated: TwinSimulationState = {
+          ...prev,
+          rainfallIntensity: params.rainfallIntensity ?? prev.rainfallIntensity,
+          damRelease: params.damRelease ?? prev.damRelease,
+          drainageEffectiveness: params.drainageEffectiveness ?? prev.drainageEffectiveness,
+          riverLevelOffset: params.riverLevelOffset ?? prev.riverLevelOffset
+        };
+        const next = stepSimulation(updated, 0, priorityWeights);
+        syncTwinToSharedState(next);
+        return next;
+      });
+    },
+    [priorityWeights, syncTwinToSharedState]
+  );
+
   // Active snapshot for Mission Replay mode
   const activeSnapshot = useMemo(() => {
     return snapshots[replayIndex] || snapshots[0];
   }, [snapshots, replayIndex]);
 
   const [backendConnected, setBackendConnected] = useState<boolean>(false);
+  const [backendHealth, setBackendHealth] = useState<BackendHealthResponse | null>(null);
+  const [backendLoading, setBackendLoading] = useState<boolean>(false);
   const [backendSimulationId, setBackendSimulationId] = useState<string | null>(null);
   const [backendState, setBackendState] = useState<BackendSimulationState | null>(null);
   const [backendRisk, setBackendRisk] = useState<RiskRankingResponse | null>(null);
@@ -275,6 +454,7 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const [backendError, setBackendError] = useState<string | null>(null);
 
   const syncFromBackend = useCallback(async (simId: string, stateSnapshot?: BackendSimulationState) => {
+    setBackendLoading(true);
     try {
       const [st, rk, dp] = await Promise.all([
         stateSnapshot ? Promise.resolve(stateSnapshot) : simulationApi.getState(simId),
@@ -284,21 +464,51 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       setBackendState(st);
       setBackendRisk(rk);
       setBackendDispatch(dp);
+      setNh27Blocked(dp.nh27_closed);
       setBackendConnected(true);
       setBackendError(null);
     } catch (err) {
       setBackendError(err instanceof Error ? err.message : 'Backend sync failed');
+    } finally {
+      setBackendLoading(false);
     }
   }, []);
+
+  const startBackendScenario = useCallback(
+    async (params: {
+      scenario_id: string;
+      rainfall_peak_mm_hr?: number;
+      dam_release_cusecs?: number;
+      initial_reservoir_pct?: number;
+      drainage_blockage_pct?: number;
+      initial_soil_saturation_pct?: number;
+      inventory_scale_factor?: number;
+    }) => {
+      setBackendLoading(true);
+      try {
+        const started = await simulationApi.start(params);
+        setBackendSimulationId(started.simulation_id);
+        await syncFromBackend(started.simulation_id, started);
+      } catch (err) {
+        setBackendError(err instanceof Error ? err.message : 'Failed to start backend scenario');
+      } finally {
+        setBackendLoading(false);
+      }
+    },
+    [syncFromBackend]
+  );
 
   const stepBackendSimulation = useCallback(
     async (steps = 1, roadOverrides?: Record<string, number>) => {
       if (!backendSimulationId) return;
+      setBackendLoading(true);
       try {
         const nextSt = await simulationApi.step(backendSimulationId, steps, roadOverrides);
         await syncFromBackend(backendSimulationId, nextSt);
       } catch (err) {
         setBackendError(err instanceof Error ? err.message : 'Backend step failed');
+      } finally {
+        setBackendLoading(false);
       }
     },
     [backendSimulationId, syncFromBackend]
@@ -310,7 +520,9 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     (async () => {
       try {
         const health = await checkBackendHealth();
-        if (!health.model_available || cancelled) return;
+        if (cancelled) return;
+        setBackendHealth(health);
+        if (!health.model_available) return;
         const started = await simulationApi.start({
           scenario_id: 'E3',
           rainfall_peak_mm_hr: DEFAULT_FLOOD_INPUTS.heavyRainfallMmHr,
@@ -335,7 +547,7 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   // Compute live updated zones: use authoritative Python backend ML risk + simulation state when connected
   const zones = useMemo(() => {
     const baseZones = updateZonePriorities(
-      INITIAL_ZONES,
+      CANONICAL_INITIAL_ZONES,
       priorityWeights,
       rainfallMultiplier,
       waterLevelOffset,
@@ -344,40 +556,46 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     if (!backendConnected || !backendRisk || !backendState) {
       return baseZones;
     }
-    const riskByFrontendId = new Map(backendRisk.zones.map((z) => [z.frontend_id, z]));
-    const simByFrontendId = new Map(backendState.zones.map((z) => [z.frontend_id, z]));
-    return baseZones.map((z) => {
-      const rk = riskByFrontendId.get(z.id);
-      const st = simByFrontendId.get(z.id);
-      if (!rk || !st) return z;
-      const sevMap: Record<string, Zone['severity']> = {
-        Critical: 'CRITICAL',
-        'Very High': 'CRITICAL',
-        High: 'HIGH',
-        Moderate: 'MODERATE',
-        Low: 'LOW'
-      };
-      const factors = rk.main_contributing_factors.map(
-        (f) => `${f.feature}: ${f.value} (${f.direction === 'increases_risk' ? '+' : ''}${f.impact_contribution})`
-      );
-      return {
-        ...z,
-        priorityScore: Math.round(rk.current_risk_score),
-        priorityRank: rk.priority_rank,
-        severity: sevMap[rk.risk_classification] || z.severity,
-        predictedDemandLevel: sevMap[rk.risk_classification] || z.predictedDemandLevel,
-        waterLevelMeters: Number((st.hydrological_state.flood_depth_cm / 100.0).toFixed(2)),
-        rainfallMm6h: Math.round(st.hydrological_state.rainfall_intensity_mm_hr),
-        populationExposed: Math.round(
-          st.population_state.total_population * (st.population_state.population_exposure_pct / 100.0)
-        ),
-        roadAccessibilityPercent: Math.round(st.infrastructure_state.road_accessibility_pct),
-        reasoning: [
-          `ML 30-min Predicted Impact: ${rk.predicted_future_impact.toFixed(1)}/100 (${rk.risk_classification})`,
-          ...factors
-        ]
-      };
-    });
+    const riskByFrontendId = new Map<string, ZoneRiskPrediction>(
+      backendRisk.zones.map((z) => [z.frontend_id, z])
+    );
+    const simByFrontendId = new Map<string, BackendZoneState>(
+      backendState.zones.map((z) => [z.frontend_id, z])
+    );
+    return baseZones
+      .map((z) => {
+        const rk = riskByFrontendId.get(z.id);
+        const st = simByFrontendId.get(z.id);
+        if (!rk || !st) return z;
+        const sevMap: Record<string, Zone['severity']> = {
+          Critical: 'CRITICAL',
+          'Very High': 'CRITICAL',
+          High: 'HIGH',
+          Moderate: 'MODERATE',
+          Low: 'LOW'
+        };
+        const factors = rk.main_contributing_factors.map(
+          (f) => `${f.feature}: ${f.value} (${f.direction === 'increases_risk' ? '+' : ''}${f.impact_contribution})`
+        );
+        return {
+          ...z,
+          priorityScore: Math.round(rk.current_risk_score),
+          priorityRank: rk.priority_rank,
+          severity: sevMap[rk.risk_classification] || z.severity,
+          predictedDemandLevel: sevMap[rk.risk_classification] || z.predictedDemandLevel,
+          waterLevelMeters: Number((st.hydrological_state.flood_depth_cm / 100.0).toFixed(2)),
+          rainfallMm6h: Math.round(st.hydrological_state.rainfall_intensity_mm_hr),
+          populationExposed: Math.round(
+            st.population_state.total_population * (st.population_state.population_exposure_pct / 100.0)
+          ),
+          roadAccessibilityPercent: Math.round(st.infrastructure_state.road_accessibility_pct),
+          reasoning: [
+            `ML 30-min Predicted Impact: ${rk.predicted_future_impact.toFixed(1)}/100 (${rk.risk_classification})`,
+            ...factors
+          ]
+        };
+      })
+      .sort((a, b) => a.priorityRank - b.priorityRank);
   }, [priorityWeights, rainfallMultiplier, waterLevelOffset, incidentMultiplier, backendConnected, backendRisk, backendState]);
 
   // Selected Zone instance
@@ -1162,12 +1380,15 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         optimizationResult,
         isOptimizing,
         backendConnected,
+        backendHealth,
+        backendLoading,
         backendSimulationId,
         backendState,
         backendRisk,
         backendDispatch,
         backendError,
         stepBackendSimulation,
+        startBackendScenario,
         activeRoutes: effectiveRoutes,
         showIntroModal,
         showDemoModal,
@@ -1215,7 +1436,16 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         setDemoStep,
         closeDemo,
         setShowIntroModal,
-        setShowPresentationMode
+        setShowPresentationMode,
+        twinSimState,
+        startTwinSim,
+        pauseTwinSim,
+        resumeTwinSim,
+        resetTwinSim,
+        stepTwinSim,
+        setTwinSimSpeed,
+        selectTwinScenario,
+        updateTwinEnvControls
       }}
     >
       {children}

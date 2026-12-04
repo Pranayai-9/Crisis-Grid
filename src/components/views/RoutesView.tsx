@@ -1,262 +1,143 @@
 import React from 'react';
 import { useSimulation } from '../../context/SimulationContext';
-import {
-  Navigation,
-  AlertTriangle,
-  CheckCircle2,
-  XCircle,
-  ArrowRight,
-  RotateCcw,
-  Sparkles,
-  ShieldCheck,
-  Zap,
-  Clock,
-  Gauge
-} from 'lucide-react';
+import { DisasterMap } from '../map/DisasterMap';
+import { Panel } from '../ui/Panel';
+import { SectionHeader } from '../ui/SectionHeader';
+import { StatusBadge } from '../ui/RiskBadge';
+import { EmptyState } from '../ui/Feedback';
+import { Navigation, AlertTriangle } from 'lucide-react';
 
 export const RoutesView: React.FC = () => {
   const {
-    roads,
-    activeRoutes,
+    backendDispatch,
     nh27Blocked,
-    simulateRoadBlockEvent,
-    setActiveTab
+    stepBackendSimulation,
+    backendConnected,
+    backendLoading
   } = useSimulation();
 
+  const roads = backendDispatch?.roads ?? [];
+  const recs = backendDispatch?.recommendations ?? [];
+
   return (
-    <div className="flex-1 p-6 space-y-6 overflow-y-auto bg-[#070b14] text-slate-200">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+    <div className="flex-1 overflow-y-auto p-4 lg:p-5 space-y-4 bg-[#080E18] text-[#EAF1F8]">
+      <div className="flex flex-wrap items-end justify-between gap-3 pb-2 border-b border-[#26374B]">
         <div>
-          <div className="flex items-center gap-2">
-            <Navigation className="w-5 h-5 text-cyan-400" />
-            <h1 className="text-xl font-mono font-black text-white uppercase tracking-wider">
-              SAFE ROUTE EVALUATION & DYNAMIC RE-PLANNING
-            </h1>
+          <div className="text-[11px] font-mono uppercase tracking-widest text-[#38BDF8]">
+            PHASE 2 · NETWORKX SHORTEST-PATH ROUTING
           </div>
-          <p className="text-xs text-slate-400 font-mono mt-1">
-            Real-time arterial passability, bridge water logging & automated bypass replanning
+          <h1 className="text-2xl font-semibold tracking-tight text-[#EAF1F8] mt-0.5">
+            Network & Route Intelligence
+          </h1>
+          <p className="text-xs text-[#A3B2C5] mt-0.5">
+            Dynamic flood-aware routing. NH-27 closes at ≥110 cm and triggers Ring Road East recalculation.
           </p>
         </div>
-
-        {/* Dynamic Replanning Trigger Button */}
-        <button
-          onClick={simulateRoadBlockEvent}
-          className={`px-4 py-2 rounded-lg font-mono text-xs font-bold flex items-center gap-2 transition cursor-pointer shadow-lg ${
-            nh27Blocked
-              ? 'bg-amber-600 hover:bg-amber-500 text-white shadow-amber-950'
-              : 'bg-rose-700 hover:bg-rose-600 text-white shadow-rose-950'
-          }`}
-        >
-          <AlertTriangle className="w-4 h-4" />
-          <span>{nh27Blocked ? 'CLEAR NH-27 INUNDATION' : 'SIMULATE NH-27 ROAD BREACH'}</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <StatusBadge
+            label={nh27Blocked ? 'NH-27 INACCESSIBLE (≥110 cm)' : 'NH-27 OPEN'}
+            variant={nh27Blocked ? 'crit' : 'ok'}
+            dot
+          />
+          {backendConnected && (
+            <button
+              disabled={backendLoading}
+              onClick={() => stepBackendSimulation(1, { 'NH-27': nh27Blocked ? 35.0 : 115.0 })}
+              className="px-3 py-1.5 rounded-lg bg-[#162437] border border-[#38BDF8]/40 text-[#38BDF8] hover:bg-[#38BDF8]/15 text-xs font-mono cursor-pointer"
+            >
+              {nh27Blocked ? 'Restore NH-27 (35 cm)' : 'Trigger NH-27 Closure (115 cm)'}
+            </button>
+          )}
+        </div>
       </div>
 
-      {/* Dynamic Replanning Scenario Alert Banner */}
-      {nh27Blocked ? (
-        <div className="p-4 rounded-xl bg-rose-950/40 border border-rose-700/80 shadow-xl space-y-2 font-mono text-xs text-rose-200">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 font-bold text-sm text-white">
-              <AlertTriangle className="w-5 h-5 text-rose-400" />
-              <span>INCIDENT DETECTED: NH-27 ARTERIAL ROAD BREACHED</span>
-            </div>
-            <span className="px-2 py-0.5 rounded bg-rose-900 border border-rose-700 text-white text-[10px]">
-              REPLANNING TRIGGERED
-            </span>
-          </div>
-          <p className="text-[11px] text-slate-300 font-sans">
-            Water depth on segment R-04 reached 110cm. All low-clearance emergency transport (ambulances and light relief vans) cannot traverse safely.
-            CrisisGrid automatically invalidated Corridor A and transitioned active dispatches to Ring Road East Bypass.
-          </p>
-          <div className="pt-2 flex flex-wrap gap-4 text-[11px] text-slate-300">
-            <div>
-              Original Corridor (NH-27): <strong className="text-rose-400">18 min (IMPASSABLE)</strong>
-            </div>
-            <div>&rarr;</div>
-            <div>
-              Replanned Corridor (Ring Road East): <strong className="text-emerald-400">24 min (100% CLEAR, +6 min delta)</strong>
-            </div>
-          </div>
-        </div>
-      ) : (
-        <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between font-mono text-xs text-slate-300">
-          <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-            <span>Primary arterial corridors operating under normal emergency passability standards.</span>
-          </div>
-          <span className="text-[11px] text-slate-500">Click button above to test dynamic replanning</span>
+      {nh27Blocked && (
+        <div className="p-3 rounded-lg bg-[#F43F5E]/10 border border-[#F43F5E]/40 flex items-center gap-2.5 text-xs">
+          <AlertTriangle className="w-4 h-4 text-[#F43F5E] shrink-0" />
+          <span>
+            <strong className="text-[#EAF1F8]">NH-27 Closure Active:</strong> Water depth reached
+            ≥110 cm. NetworkX routing removed NH-27 from the active graph and dynamically
+            evaluated <strong className="text-[#34D399]">Ring Road East</strong>.
+          </span>
         </div>
       )}
 
-      {/* Active Evaluated Route Cards */}
-      <div className="space-y-3">
-        <div className="flex items-center justify-between font-mono text-xs">
-          <span className="font-bold text-white uppercase tracking-wider">
-            Evaluated Transit Corridors to Zone C (Lowland East)
-          </span>
-          <span className="text-slate-400">{activeRoutes.length} Corridors Evaluated</span>
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
+        <div className="xl:col-span-7 min-h-[440px]">
+          <DisasterMap />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 font-mono">
-          {activeRoutes.map((route) => {
-            const isBlocked = route.blockedSegmentsCount > 0;
-            return (
-              <div
-                key={route.id}
-                className={`p-5 rounded-xl border transition shadow-lg ${
-                  route.isRecommended
-                    ? 'bg-cyan-950/30 border-cyan-600/80'
-                    : isBlocked
-                    ? 'bg-rose-950/20 border-rose-900/40 opacity-80'
-                    : 'bg-slate-900/80 border-slate-800'
-                }`}
-              >
-                <div className="flex items-center justify-between mb-3 border-b border-slate-800/80 pb-2.5">
-                  <div>
-                    <span className="text-[10px] text-slate-400 block uppercase">Transit Option</span>
-                    <h3 className="text-sm font-bold text-white">{route.name}</h3>
-                  </div>
-                  {route.isRecommended ? (
-                    <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 text-[10px] font-bold">
-                      RECOMMENDED
-                    </span>
-                  ) : isBlocked ? (
-                    <span className="px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-700 text-[10px] font-bold">
-                      IMPASSABLE
-                    </span>
-                  ) : (
-                    <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px]">
-                      SECONDARY
-                    </span>
-                  )}
-                </div>
-
-                <div className="grid grid-cols-3 gap-2 text-xs mb-4">
-                  <div className="p-2 rounded bg-slate-950/80 border border-slate-800">
-                    <span className="text-[9px] text-slate-400 block">ETA</span>
-                    <span
-                      className={`text-sm font-bold ${
-                        isBlocked ? 'text-rose-400' : 'text-slate-200'
-                      }`}
-                    >
-                      {isBlocked ? 'Blocked' : `${route.etaMinutes} min`}
-                    </span>
-                  </div>
-
-                  <div className="p-2 rounded bg-slate-950/80 border border-slate-800">
-                    <span className="text-[9px] text-slate-400 block">Distance</span>
-                    <span className="text-sm font-bold text-slate-200">{route.distanceKm} km</span>
-                  </div>
-
-                  <div className="p-2 rounded bg-slate-950/80 border border-slate-800">
-                    <span className="text-[9px] text-slate-400 block">Accessibility</span>
-                    <span
-                      className={`text-sm font-bold ${
-                        route.accessibilityPercent < 50 ? 'text-rose-400' : 'text-emerald-400'
-                      }`}
-                    >
-                      {route.accessibilityPercent}%
-                    </span>
-                  </div>
-                </div>
-
-                <div className="p-3 rounded bg-slate-950/80 border border-slate-800/80 text-xs mb-3">
-                  <span className="text-[10px] text-slate-400 uppercase block mb-1">
-                    Route Feasibility Reasoning:
-                  </span>
-                  <p className="text-slate-300 text-[11px] leading-relaxed">
-                    {route.hazards && route.hazards.length > 0 ? route.hazards.join('; ') : 'All segments verified clear and above flood crest.'}
-                  </p>
-                </div>
-
-                <div className="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-slate-800/60">
-                  <span>Hazards: {route.hazards ? route.hazards.length : 0} alerts</span>
-                  <span>Risk Level: <strong className="text-cyan-300">{route.riskLevel}</strong></span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Road Segment Catalog */}
-      <div className="bg-slate-900/80 border border-slate-800 rounded-xl overflow-hidden shadow-lg font-mono text-xs">
-        <div className="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
-          <span className="font-bold text-white uppercase tracking-wider">
-            Monitored District Arterial & Feeder Road Segments
-          </span>
-          <span className="text-slate-400 text-[11px]">{roads.length} Segments Logged</span>
-        </div>
-
-        <div className="overflow-x-auto">
-          <table className="w-full text-left">
-            <thead className="bg-slate-950/80 text-slate-400 border-b border-slate-800">
-              <tr>
-                <th className="px-3 py-2.5">Road Code & Name</th>
-                <th className="px-3 py-2.5">Status</th>
-                <th className="px-3 py-2.5">Inundation Depth</th>
-                <th className="px-3 py-2.5">Accessibility</th>
-                <th className="px-3 py-2.5">Length</th>
-                <th className="px-3 py-2.5">Priority Role</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-800/80">
-              {roads.map((rd) => {
-                const isNh27 = rd.id === 'road-nh27-main';
-                const isBlocked = rd.status === 'BLOCKED' || (isNh27 && nh27Blocked);
-                return (
-                  <tr key={rd.id} className="hover:bg-slate-800/40 transition">
-                    <td className="px-3 py-2.5 font-bold text-white">
-                      {rd.name}
-                      {rd.criticalRoute && (
-                        <span className="ml-2 text-[9px] px-1 rounded bg-cyan-950 text-cyan-300 border border-cyan-800">
-                          CRITICAL ARTERY
-                        </span>
-                      )}
-                    </td>
-                    <td className="px-3 py-2.5">
-                      <span
-                        className={`text-[10px] px-2 py-0.5 rounded font-bold uppercase ${
-                          isBlocked
-                            ? 'bg-rose-950 text-rose-300 border border-rose-800'
-                            : rd.status === 'CAUTION'
-                            ? 'bg-amber-950 text-amber-300 border border-amber-800'
-                            : 'bg-emerald-950 text-emerald-300 border border-emerald-800'
-                        }`}
-                      >
-                        {isBlocked ? 'BLOCKED' : rd.status}
+        <div className="xl:col-span-5 space-y-4">
+          <Panel>
+            <SectionHeader
+              title="Active Dispatch Routes"
+              subtitle="Calculated by NetworkX Dijkstra on passable corridors"
+              className="mb-3"
+            />
+            {recs.length === 0 ? (
+              <EmptyState
+                title="No Active Routes"
+                description="Execute optimization to inspect backend-calculated dispatch corridors."
+              />
+            ) : (
+              <div className="space-y-2 max-h-[240px] overflow-y-auto pr-1">
+                {recs.slice(0, 6).map((rec) => (
+                  <div
+                    key={rec.dispatch_id}
+                    className="p-2.5 rounded-lg bg-[#0D1624] border border-[#26374B] text-xs"
+                  >
+                    <div className="flex items-center justify-between font-mono">
+                      <span className="text-[#38BDF8] font-semibold flex items-center gap-1">
+                        <Navigation className="w-3 h-3" /> {rec.warehouse_id} →{' '}
+                        {rec.destination_zone}
                       </span>
-                    </td>
-                    <td className="px-3 py-2.5 text-cyan-300 font-bold">
-                      {isBlocked ? '110 cm' : `${rd.inundationDepthCm} cm`}
-                    </td>
-                    <td className="px-3 py-2.5">
-                      <div className="flex items-center gap-1.5">
-                        <div className="w-16 h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                          <div
-                            className={`h-full ${
-                              isBlocked ? 'bg-rose-500' : rd.accessibilityPercent < 70 ? 'bg-amber-500' : 'bg-emerald-500'
-                            }`}
-                            style={{ width: `${isBlocked ? 0 : rd.accessibilityPercent}%` }}
-                          />
-                        </div>
-                        <span className="text-slate-400 text-[10px]">
-                          {isBlocked ? '0%' : `${rd.accessibilityPercent}%`}
-                        </span>
-                      </div>
-                    </td>
-                    <td className="px-3 py-2.5 text-slate-300">
-                      {rd.lengthKm} km
-                    </td>
-                    <td className="px-3 py-2.5 text-slate-400">
-                      {rd.criticalRoute ? 'Primary Arterial' : 'Secondary Feeder'}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                      <span className="text-[#2DD4BF]">
+                        {rec.estimated_travel_time_min.toFixed(1)} min · {rec.distance_km} km
+                      </span>
+                    </div>
+                    <div className="text-[#A3B2C5] font-mono text-[11px] mt-1">
+                      {rec.road_segments_used.join(' → ')}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </Panel>
+
+          <Panel>
+            <SectionHeader
+              title="Varuna Road Segment Status"
+              subtitle="Real-time water depth & closure thresholds"
+              className="mb-3"
+            />
+            <div className="space-y-1.5 max-h-[240px] overflow-y-auto pr-1 text-xs">
+              {roads.map((r) => (
+                <div
+                  key={r.road_id}
+                  className="p-2 rounded bg-[#0D1624] border border-[#26374B] flex items-center justify-between gap-2"
+                >
+                  <div className="min-w-0">
+                    <div className="font-mono font-semibold text-[#EAF1F8] truncate">
+                      {r.road_id} · {r.road_name}
+                    </div>
+                    <div className="text-[11px] font-mono text-[#71839A]">
+                      Depth: {r.current_water_depth_cm} / {r.maximum_operational_water_depth_cm} cm
+                    </div>
+                  </div>
+                  <StatusBadge
+                    label={r.accessibility_status}
+                    variant={
+                      r.accessibility_status === 'OPEN'
+                        ? 'ok'
+                        : r.accessibility_status === 'CAUTION'
+                          ? 'warn'
+                          : 'crit'
+                    }
+                  />
+                </div>
+              ))}
+            </div>
+          </Panel>
         </div>
       </div>
     </div>

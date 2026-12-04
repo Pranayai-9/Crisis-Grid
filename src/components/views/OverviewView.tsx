@@ -1,569 +1,426 @@
 import React, { useState } from 'react';
 import { useSimulation } from '../../context/SimulationContext';
 import { DisasterMap } from '../map/DisasterMap';
+import { VarunaDigitalTwin } from '../twin/VarunaDigitalTwin';
+import { Panel } from '../ui/Panel';
+import { MetricCard } from '../ui/MetricCard';
+import { SectionHeader } from '../ui/SectionHeader';
+import { RiskBadge, StatusBadge } from '../ui/RiskBadge';
+import { ProgressBar, EmptyState, ErrorBanner } from '../ui/Feedback';
 import {
-  AlertTriangle,
+  AlertOctagon,
   Users,
-  Activity,
-  Droplets,
-  Gauge,
-  Sparkles,
-  ArrowRight,
-  TrendingUp,
-  ShieldCheck,
+  ShieldAlert,
   Truck,
-  Check,
-  X,
-  Sliders,
-  ExternalLink,
-  ChevronRight,
-  HelpCircle,
-  CloudRain,
-  Waves,
-  PhoneCall,
-  RotateCcw,
-  Navigation
+  Navigation,
+  ArrowRight,
+  Clock,
+  Activity
 } from 'lucide-react';
 
 export const OverviewView: React.FC = () => {
   const {
-    kpis,
+    zones,
     selectedZone,
     selectZone,
-    zones,
-    currentRecommendation,
-    acceptRecommendation,
-    rejectRecommendation,
-    setActiveTab,
-    runOptimization,
-    isOptimizing,
+    kpis,
     nh27Blocked,
-    activeRoutes,
-    triggerSimulationEvent,
-    runReplanning,
-    incidents,
-    simTimeCode
+    backendConnected,
+    backendState,
+    backendRisk,
+    backendDispatch,
+    backendError,
+    startBackendScenario,
+    stepBackendSimulation,
+    setActiveTab,
+    decisionLog,
+    lastUpdated
   } = useSimulation();
 
-  const isRerouted = activeRoutes.some(
-    (r) => (r.id === 'route-ring-east' || r.id === 'route-varuna-02-reroute') && r.isRecommended
+  const canonicalZones = zones.slice(0, 5);
+  const sortedZones = [...canonicalZones].sort((a, b) => a.priorityRank - b.priorityRank);
+  const topZone = sortedZones[0] || selectedZone;
+
+  const totalExposed = canonicalZones.reduce((acc, z) => acc + z.populationExposed, 0);
+  const criticalCount = canonicalZones.filter((z) => z.severity === 'CRITICAL').length;
+  const meanRoadAccess = Math.round(
+    canonicalZones.reduce((acc, z) => acc + z.roadAccessibilityPercent, 0) /
+      Math.max(1, canonicalZones.length)
   );
 
-  const [showExplainModal, setShowExplainModal] = useState(false);
-  const [rejectReason, setRejectReason] = useState('');
-  const [isRejecting, setIsRejecting] = useState(false);
+  const topDispatch = backendDispatch?.recommendations?.[0] || null;
+  const riskByZoneId = new Map(
+    (backendRisk?.zones ?? []).map((z) => [z.frontend_id, z])
+  );
 
-  const getSeverityBadge = (severity: string) => {
-    switch (severity) {
-      case 'CRITICAL':
-        return 'bg-rose-500/20 text-rose-300 border-rose-500/40';
-      case 'HIGH':
-        return 'bg-orange-500/20 text-orange-300 border-orange-500/40';
-      case 'MODERATE':
-        return 'bg-amber-500/20 text-amber-300 border-amber-500/40';
-      case 'LOW':
-      default:
-        return 'bg-teal-500/20 text-teal-300 border-teal-500/40';
-    }
-  };
+  const simStep = backendState?.simulation_step ?? 0;
+  const simMin = backendState?.simulation_time_min ?? 0;
+  const [mapMode, setMapMode] = useState<'3D' | '2D'>('3D');
 
   return (
-    <div className="flex-1 p-4 space-y-4 overflow-y-auto bg-[#070b14] text-slate-200">
-      {/* 1. Top KPI Strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-        <div className="bg-slate-900/80 border border-slate-800 p-3 rounded-lg shadow-sm">
-          <div className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Active Incidents</div>
-          <div className="text-2xl font-mono font-black text-amber-400 mt-1">{kpis.activeIncidents}</div>
-          <div className="text-[10px] text-slate-400 mt-0.5 flex items-center gap-1 font-mono">
-            <span className="text-amber-400">↑ 38%</span> surge rate
+    <div className="flex-1 overflow-y-auto p-4 lg:p-5 space-y-4 bg-[#080E18] text-[#EAF1F8]">
+      {/* Page Header */}
+      <div className="flex flex-wrap items-end justify-between gap-3 pb-2 border-b border-[#26374B]">
+        <div>
+          <div className="text-[11px] font-mono uppercase tracking-widest text-[#F59E0B]">
+            VARUNA DISTRICT · 5 CANONICAL ZONES (Z1–Z5)
           </div>
+          <h1 className="text-2xl font-semibold tracking-tight text-[#EAF1F8] mt-0.5">
+            Operational Command Centre
+          </h1>
+          <p className="text-xs text-[#A3B2C5] mt-0.5">
+            Integrated disaster monitoring, predictive risk intelligence and emergency resource coordination.
+          </p>
         </div>
 
-        <div className="bg-slate-900/80 border border-slate-800 p-3 rounded-lg shadow-sm">
-          <div className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Critical Zones</div>
-          <div className="text-2xl font-mono font-black text-rose-400 mt-1">{kpis.criticalZonesCount}</div>
-          <div className="text-[10px] text-slate-400 mt-0.5 font-mono">of 12 total zones</div>
-        </div>
-
-        <div className="bg-slate-900/80 border border-slate-800 p-3 rounded-lg shadow-sm">
-          <div className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Resources Deployed</div>
-          <div className="text-2xl font-mono font-black text-cyan-400 mt-1">
-            {kpis.resourcesDeployedCount} <span className="text-xs text-slate-500">/ {kpis.totalResourcesCount}</span>
-          </div>
-          <div className="text-[10px] text-cyan-300/80 mt-0.5 font-mono">
-            {Math.round((kpis.resourcesDeployedCount / kpis.totalResourcesCount) * 100)}% fleet committed
-          </div>
-        </div>
-
-        <div className="bg-slate-900/80 border border-slate-800 p-3 rounded-lg shadow-sm">
-          <div className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Unmet Demand</div>
-          <div className="text-2xl font-mono font-black text-rose-300 mt-1">{kpis.unmetDemandPercent}%</div>
-          <div className="text-[10px] text-slate-400 mt-0.5 font-mono">Priority gap active</div>
-        </div>
-
-        <div className="bg-slate-900/80 border border-slate-800 p-3 rounded-lg shadow-sm">
-          <div className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Roads Blocked</div>
-          <div className="text-2xl font-mono font-black text-amber-300 mt-1">{kpis.roadsBlockedCount}</div>
-          <div className="text-[10px] text-slate-400 mt-0.5 font-mono">
-            {nh27Blocked ? 'NH-27 Arterial cutoff' : 'Segment R-11 flooded'}
-          </div>
-        </div>
-
-        <div className="bg-slate-900/80 border border-slate-800 p-3 rounded-lg shadow-sm">
-          <div className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Forecast Stress</div>
-          <div className="text-2xl font-mono font-black text-rose-400 mt-1">{kpis.forecastStress}</div>
-          <div className="text-[10px] text-slate-400 mt-0.5 font-mono">+3h peak window</div>
-        </div>
-      </div>
-
-      {/* 2. Interactive Disaster Event Injection Deck */}
-      <div className="bg-slate-900/90 border border-slate-800 p-3 rounded-lg shadow-md flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs font-mono">
-        <div className="flex items-center gap-2">
-          <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider px-2 py-0.5 rounded bg-amber-950/60 border border-amber-800/60">
-            EVENT INJECTOR
+        <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+          <select
+            aria-label="Select Varuna Scenario"
+            onChange={(e) => startBackendScenario({ scenario_id: e.target.value })}
+            defaultValue="E3"
+            className="px-3 py-1.5 rounded-lg bg-[#111D2C] border border-[#26374B] text-[#EAF1F8] cursor-pointer"
+          >
+            <option value="E1">E1 — Flash Flood</option>
+            <option value="E2">E2 — Reservoir-Induced Flood</option>
+            <option value="E3">E3 — Compound Urban Flood</option>
+            <option value="E4">E4 — Road Network Failure (NH-27)</option>
+            <option value="E5">E5 — Hospital Disruption</option>
+            <option value="E6">E6 — Resource Shortage</option>
+            <option value="E7">E7 — Urban Drainage Failure</option>
+            <option value="E8">E8 — High Population Exposure</option>
+          </select>
+          <StatusBadge label={`STEP ${simStep} · T+${simMin}m`} variant="info" />
+          <span className="text-[#71839A] text-[11px] hidden sm:inline">
+            Sync: {lastUpdated}
           </span>
-          <span className="text-slate-300 font-bold hidden sm:inline">Simulate Compounding Cascades:</span>
-        </div>
-
-        <div className="flex items-center flex-wrap gap-2">
-          <button
-            onClick={() => triggerSimulationEvent('CLOUDBURST')}
-            className="px-2.5 py-1.5 rounded bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs flex items-center gap-1.5 transition cursor-pointer"
-            title="Inject Sudden High-Intensity Rainfall (+35% across Varuna)"
-          >
-            <CloudRain className="w-3.5 h-3.5 text-cyan-400" />
-            <span>+ Cloudburst</span>
-          </button>
-
-          <button
-            onClick={() => triggerSimulationEvent('RIVER_BREACH')}
-            className="px-2.5 py-1.5 rounded bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs flex items-center gap-1.5 transition cursor-pointer"
-            title="Trigger Embankment Ingress (+0.6m River Overflow in Zone C & B)"
-          >
-            <Waves className="w-3.5 h-3.5 text-blue-400" />
-            <span>+ Embankment Breach</span>
-          </button>
-
-          <button
-            onClick={() => triggerSimulationEvent('ROAD_BLOCK_NH27')}
-            disabled={nh27Blocked}
-            className={`px-2.5 py-1.5 rounded text-xs flex items-center gap-1.5 border transition cursor-pointer ${
-              nh27Blocked
-                ? 'bg-rose-950/60 border-rose-800 text-rose-300 opacity-70 cursor-not-allowed'
-                : 'bg-rose-950/40 hover:bg-rose-900/50 border-rose-700/60 text-rose-200'
-            }`}
-            title="Submerge and sever the NH-27 arterial bypass corridor"
-          >
-            <AlertTriangle className="w-3.5 h-3.5 text-rose-400" />
-            <span>{nh27Blocked ? 'NH-27 Inundated' : '+ Block NH-27'}</span>
-          </button>
-
-          <button
-            onClick={() => triggerSimulationEvent('DEMAND_SURGE')}
-            className="px-2.5 py-1.5 rounded bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs flex items-center gap-1.5 transition cursor-pointer"
-            title="Simulate surge in incoming 112 emergency distress calls"
-          >
-            <PhoneCall className="w-3.5 h-3.5 text-amber-400" />
-            <span>+ Demand Surge</span>
-          </button>
-
-          <button
-            onClick={() => triggerSimulationEvent('RESOURCE_SHORTAGE')}
-            className="px-2.5 py-1.5 rounded bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs flex items-center gap-1.5 transition cursor-pointer"
-            title="Deplete field resource batteries / maintenance reserves"
-          >
-            <Truck className="w-3.5 h-3.5 text-purple-400" />
-            <span>+ Fleet Shortage</span>
-          </button>
         </div>
       </div>
 
-      {/* Dynamic Acute Disruption / Replanning Banner */}
-      {nh27Blocked && (
-        <div className="bg-rose-950/40 border border-rose-600/80 rounded-lg p-3.5 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs font-mono shadow-lg animate-fadeIn">
-          <div className="flex items-start gap-3">
-            <div className="p-2 rounded bg-rose-900/50 border border-rose-500 text-rose-200 shrink-0">
-              <AlertTriangle className="w-5 h-5 text-rose-300 animate-pulse" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-black text-white uppercase text-sm">
-                  CRITICAL DISRUPTION: NH-27 ARTERIAL SEVERED (110cm INUNDATION)
-                </span>
-                <span className="px-1.5 py-0.5 rounded text-[10px] bg-rose-500 text-slate-950 font-bold">
-                  HAZARD ACTIVE
-                </span>
-              </div>
-              <p className="text-slate-300 text-[11px] mt-0.5 font-sans">
-                Deployed unit <strong>ALPHA-03 (Medical Team)</strong> en route to Zone C clinic is trapped by rising floodwaters.
-                CrisisGrid recalculation identifies bypass corridor: <strong>Ring Road East via R-04</strong> (+7 min detour vs. +58 min complete stoppage).
-              </p>
-            </div>
-          </div>
-
-          <button
-            onClick={() => runReplanning()}
-            className="px-4 py-2 rounded bg-gradient-to-r from-amber-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-slate-950 font-bold text-xs uppercase flex items-center gap-2 shadow-lg shadow-rose-950/60 transition cursor-pointer shrink-0"
-          >
-            <Navigation className="w-4 h-4 text-slate-950" />
-            <span>{isRerouted ? 'RE-ROUTING COMMITTED' : 'AUTHORIZE DYNAMIC REROUTE'}</span>
-          </button>
-        </div>
+      {backendError && (
+        <ErrorBanner
+          title="Backend Synchronization Warning"
+          message={backendError}
+          onRetry={() => stepBackendSimulation(0)}
+        />
       )}
 
-      {/* 3. Main Area: Map (Left/Center) + Operational Intelligence (Right) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        {/* Left/Center: Interactive Map (8 cols) */}
-        <div className="lg:col-span-8 space-y-3">
-          <div className="h-[520px] lg:h-[580px] flex flex-col">
-            <DisasterMap />
-          </div>
+      {/* Top 5-Card KPI Strip */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <MetricCard
+          label="Active Incidents"
+          value={kpis.activeIncidents}
+          subtext="Simulated district distress calls"
+          icon={<AlertOctagon className="w-4 h-4" />}
+          accent="amber"
+        />
+        <MetricCard
+          label="Affected Population"
+          value={totalExposed.toLocaleString()}
+          subtext="Estimated across Z1–Z5"
+          icon={<Users className="w-4 h-4" />}
+          accent="orange"
+        />
+        <MetricCard
+          label="Critical Zones"
+          value={`${criticalCount} / ${canonicalZones.length}`}
+          subtext={topZone ? `Highest: ${topZone.code} (${topZone.priorityScore})` : 'Evaluating'}
+          icon={<ShieldAlert className="w-4 h-4" />}
+          accent="red"
+        />
+        <MetricCard
+          label="Resources Deployed"
+          value={`${kpis.resourcesDeployedCount} / ${kpis.totalResourcesCount}`}
+          subtext={`${Math.round((kpis.resourcesDeployedCount / Math.max(1, kpis.totalResourcesCount)) * 100)}% fleet committed`}
+          icon={<Truck className="w-4 h-4" />}
+          accent="primary"
+        />
+        <MetricCard
+          label="Network Accessibility"
+          value={`${meanRoadAccess}%`}
+          subtext={nh27Blocked ? 'NH-27 CLOSED · Ring Road active' : `${kpis.roadsBlockedCount} blocked corridors`}
+          icon={<Navigation className="w-4 h-4" />}
+          accent={nh27Blocked ? 'red' : 'teal'}
+        />
+      </div>
 
-          {/* Real-time 112 Emergency CAD Calls Stream */}
-          <div className="bg-slate-900/80 border border-slate-800 p-3 rounded-lg font-mono text-xs">
-            <div className="flex items-center justify-between mb-2">
-              <div className="flex items-center gap-2">
-                <PhoneCall className="w-3.5 h-3.5 text-amber-400" />
-                <span className="font-bold text-white uppercase text-[11px]">112 EMERGENCY INTAKE FEED (CAD LIVE)</span>
-              </div>
-              <span className="text-[10px] text-slate-400">Total Active: {incidents.length} Calls</span>
+      {/* Main 8:4 Command Workspace */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+        {/* Left 8 Cols: 3D Digital Twin / 2D Geospatial Intelligence Map */}
+        <div className="xl:col-span-8 min-h-[540px] flex flex-col gap-2">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#71839A]">
+              Varuna Spatial Twin &amp; Operational Map
+            </span>
+            <div className="inline-flex rounded-lg bg-[#171A21] border border-[#2A2F3A] p-0.5 text-[11px] font-mono">
+              <button
+                type="button"
+                onClick={() => setMapMode('3D')}
+                className={`px-2.5 py-1 rounded-md transition cursor-pointer ${
+                  mapMode === '3D'
+                    ? 'bg-amber-500/20 text-amber-300 font-semibold'
+                    : 'text-[#A1A8B3] hover:text-white'
+                }`}
+              >
+                3D Digital Twin
+              </button>
+              <button
+                type="button"
+                onClick={() => setMapMode('2D')}
+                className={`px-2.5 py-1 rounded-md transition cursor-pointer ${
+                  mapMode === '2D'
+                    ? 'bg-amber-500/20 text-amber-300 font-semibold'
+                    : 'text-[#A1A8B3] hover:text-white'
+                }`}
+              >
+                2D GIS Map
+              </button>
             </div>
+          </div>
+          <div className="flex-1 min-h-[500px]">
+            {mapMode === '3D' ? <VarunaDigitalTwin /> : <DisasterMap />}
+          </div>
+        </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
-              {incidents.slice(0, 3).map((inc) => (
-                <div key={inc.id} className="bg-slate-950/80 border border-slate-800/90 p-2 rounded text-[11px] space-y-1">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-amber-300">{inc.zoneId.toUpperCase()}</span>
-                    <span className="text-[10px] text-slate-500">{inc.reportedTime}</span>
+        {/* Right 4 Cols: Decision Intelligence Summary */}
+        <div className="xl:col-span-4 flex flex-col gap-4">
+          {/* Section 1: Current District Alert */}
+          <Panel elevated className="border-l-4 border-l-[#F43F5E]">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#F43F5E] font-semibold">
+                Current District Alert
+              </span>
+              <RiskBadge level={topZone.severity} />
+            </div>
+            <div className="text-base font-semibold text-[#EAF1F8] mt-1">
+              {topZone.code} · {topZone.name}
+            </div>
+            <ul className="mt-2 space-y-1 text-xs text-[#A3B2C5] list-disc pl-4">
+              {topZone.reasoning.slice(0, 3).map((r, i) => (
+                <li key={i}>{r}</li>
+              ))}
+            </ul>
+          </Panel>
+
+          {/* Section 2: Top Priority Zones Ledger */}
+          <Panel>
+            <SectionHeader
+              title="Priority Zones (Z1–Z5)"
+              subtitle={backendConnected ? 'ML T+30m Hybrid Rank' : 'Fallback Heuristic'}
+              className="mb-3"
+            />
+            <div className="space-y-1.5" role="listbox" aria-label="Priority zones">
+              {sortedZones.map((z) => {
+                const isSel = z.id === selectedZone.id;
+                const rk = riskByZoneId.get(z.id);
+                const barColor =
+                  z.severity === 'CRITICAL'
+                    ? 'bg-[#F43F5E]'
+                    : z.severity === 'HIGH'
+                      ? 'bg-[#FB923C]'
+                      : z.severity === 'MODERATE'
+                        ? 'bg-[#FBBF24]'
+                        : 'bg-[#2DD4BF]';
+                return (
+                  <button
+                    key={z.id}
+                    role="option"
+                    aria-selected={isSel}
+                    onClick={() => selectZone(z.id)}
+                    className={`w-full text-left p-2.5 rounded-lg border transition-colors cursor-pointer ${
+                      isSel
+                        ? 'bg-[#162437] border-[#38BDF8]/50'
+                        : 'bg-[#0D1624]/60 border-transparent hover:border-[#26374B]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="font-mono text-sm font-bold text-[#71839A] w-5">
+                          #{z.priorityRank}
+                        </span>
+                        <div className="min-w-0">
+                          <div className="text-xs font-semibold text-[#EAF1F8] truncate">
+                            {z.code} · {z.name.split('(')[0].trim()}
+                          </div>
+                          <div className="text-[11px] font-mono text-[#71839A]">
+                            {z.waterLevelMeters.toFixed(1)}m flood ·{' '}
+                            {rk ? `Pred ${rk.predicted_future_impact.toFixed(1)}` : z.severity}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <span className="font-mono text-lg font-bold text-[#EAF1F8]">
+                          {z.priorityScore}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="mt-1.5">
+                      <ProgressBar value={z.priorityScore} colorClass={barColor} />
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </Panel>
+
+          {/* Section 3: System Recommendation (Strict backend-driven) */}
+          <Panel>
+            <SectionHeader
+              title="System Recommendation"
+              badge={
+                backendDispatch ? (
+                  <StatusBadge label={backendDispatch.solver_status} variant="ok" />
+                ) : undefined
+              }
+              className="mb-2"
+            />
+            {topDispatch ? (
+              <div className="space-y-2.5 text-xs">
+                <div className="p-2.5 rounded-lg bg-[#0D1624] border border-[#26374B]">
+                  <div className="font-mono text-[11px] text-[#38BDF8]">
+                    {topDispatch.dispatch_id} · {topDispatch.warehouse_id} →{' '}
+                    {topDispatch.destination_zone}
                   </div>
-                  <div className="text-slate-200 line-clamp-1">{inc.description}</div>
-                  <div className="flex items-center justify-between text-[10px] text-slate-400 pt-0.5">
-                    <span>Pop: {inc.peopleAffected}</span>
-                    <span className={`font-bold ${inc.status === 'ASSIGNED' ? 'text-cyan-400' : 'text-rose-400'}`}>
-                      {inc.status}
+                  <div className="text-sm font-semibold text-[#EAF1F8] mt-1">
+                    Dispatch {topDispatch.allocated_quantity} {topDispatch.measurement_unit} of{' '}
+                    {topDispatch.resource_name}
+                  </div>
+                  <div className="text-[#A3B2C5] mt-1">
+                    Route: {topDispatch.road_segments_used.join(' → ')} · ETA{' '}
+                    <span className="font-mono text-[#2DD4BF]">
+                      {topDispatch.estimated_travel_time_min.toFixed(1)} min
                     </span>
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Right: Operational Intelligence Panel (4 cols) */}
-        <div className="lg:col-span-4 space-y-3.5">
-          {/* Active Zone Detail Card */}
-          <div className="bg-slate-900/90 border border-slate-800 rounded-lg p-4 shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-2.5 mb-3">
-              <div>
-                <span className="text-[10px] font-mono text-cyan-400 font-bold tracking-wider uppercase">
-                  OPERATIONAL INTELLIGENCE
-                </span>
-                <h2 className="text-base font-mono font-black text-white flex items-center gap-2">
-                  <span>{selectedZone.code} — {selectedZone.name}</span>
-                </h2>
-              </div>
-              <span
-                className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border uppercase ${getSeverityBadge(
-                  selectedZone.severity
-                )}`}
-              >
-                {selectedZone.severity}
-              </span>
-            </div>
-
-            <p className="text-[11px] text-slate-400 leading-snug mb-3">
-              {selectedZone.subtext}
-            </p>
-
-            {/* Metrics Matrix */}
-            <div className="grid grid-cols-2 gap-2 text-xs font-mono mb-3">
-              <div className="p-2 rounded bg-slate-950/60 border border-slate-800/80">
-                <span className="text-[10px] text-slate-400 block">Exposed Population</span>
-                <span className="text-sm font-bold text-slate-200">
-                  {selectedZone.populationExposed.toLocaleString()}
-                </span>
-              </div>
-              <div className="p-2 rounded bg-slate-950/60 border border-slate-800/80">
-                <span className="text-[10px] text-slate-400 block">Active Incidents</span>
-                <span className="text-sm font-bold text-amber-300">
-                  {selectedZone.activeIncidents}{' '}
-                  <span className="text-[10px] text-rose-400">+{selectedZone.incidentGrowthRate}%</span>
-                </span>
-              </div>
-              <div className="p-2 rounded bg-slate-950/60 border border-slate-800/80">
-                <span className="text-[10px] text-slate-400 block">Water Level</span>
-                <span className="text-sm font-bold text-cyan-300">
-                  {selectedZone.waterLevelMeters}m
-                </span>
-                <span className="text-[10px] text-slate-400 block">{selectedZone.rainfallMm6h} mm / 6h</span>
-              </div>
-              <div className="p-2 rounded bg-slate-950/60 border border-slate-800/80">
-                <span className="text-[10px] text-slate-400 block">Road Access</span>
-                <span
-                  className={`text-sm font-bold ${
-                    selectedZone.roadAccessibilityPercent < 65 ? 'text-rose-400' : 'text-emerald-400'
-                  }`}
-                >
-                  {selectedZone.roadAccessibilityPercent}%
-                </span>
-              </div>
-              <div className="p-2 rounded bg-slate-950/60 border border-slate-800/80">
-                <span className="text-[10px] text-slate-400 block">Hospital Bed Stress</span>
-                <span className="text-sm font-bold text-slate-200">{selectedZone.hospitalCapacityStress}%</span>
-              </div>
-              <div className="p-2 rounded bg-slate-950/60 border border-slate-800/80">
-                <span className="text-[10px] text-slate-400 block">Shelter Occupancy</span>
-                <span className="text-sm font-bold text-slate-200">{selectedZone.shelterOccupancy}%</span>
-              </div>
-            </div>
-
-            {/* Resource Gap Summary */}
-            <div className="p-2.5 rounded bg-rose-950/20 border border-rose-900/40 mb-3">
-              <div className="text-[10px] font-mono font-bold text-rose-300 uppercase tracking-wider mb-1.5 flex items-center justify-between">
-                <span>Resource Scarcity Gap</span>
-                <span className="text-[9px] text-slate-400">DEMAND EXCEEDS CAPACITY</span>
-              </div>
-              <div className="grid grid-cols-4 gap-1 text-center font-mono text-xs">
-                <div className="p-1 rounded bg-slate-950/80">
-                  <span className="text-[9px] text-slate-400 block">Medical</span>
-                  <span className="font-bold text-rose-400">{selectedZone.resourceGaps.medicalTeams}</span>
-                </div>
-                <div className="p-1 rounded bg-slate-950/80">
-                  <span className="text-[9px] text-slate-400 block">Amb</span>
-                  <span className="font-bold text-rose-400">{selectedZone.resourceGaps.ambulances}</span>
-                </div>
-                <div className="p-1 rounded bg-slate-950/80">
-                  <span className="text-[9px] text-slate-400 block">Rescue</span>
-                  <span className="font-bold text-rose-400">{selectedZone.resourceGaps.rescueTeams}</span>
-                </div>
-                <div className="p-1 rounded bg-slate-950/80">
-                  <span className="text-[9px] text-slate-400 block">Relief</span>
-                  <span className="font-bold text-rose-400">{selectedZone.resourceGaps.reliefUnits}</span>
+                <p className="text-[11px] text-[#71839A]">{topDispatch.dispatch_explanation}</p>
+                <div className="flex items-center gap-2 pt-1">
+                  <button
+                    onClick={() => setActiveTab('allocation')}
+                    className="flex-1 px-3 py-1.5 rounded-md bg-[#38BDF8] text-[#080E18] font-semibold text-xs hover:opacity-90 flex items-center justify-center gap-1 cursor-pointer"
+                  >
+                    <span>View Dispatch Plan</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    onClick={() => setActiveTab('priority')}
+                    className="px-3 py-1.5 rounded-md bg-[#162437] border border-[#26374B] text-[#EAF1F8] hover:border-[#38BDF8] text-xs cursor-pointer"
+                  >
+                    View Explanation
+                  </button>
                 </div>
               </div>
-            </div>
-
-            {/* Recommended Action Box */}
-            <div className="p-2.5 rounded bg-slate-950/90 border border-slate-800 mb-3">
-              <div className="text-[10px] font-mono text-slate-400 uppercase font-semibold mb-1">
-                Recommended Action:
-              </div>
-              <p className="text-xs text-cyan-200 font-medium leading-relaxed">
-                "{selectedZone.recommendedAction}"
-              </p>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                onClick={() => setShowExplainModal(true)}
-                className="py-2 px-2.5 rounded bg-cyan-950 hover:bg-cyan-900 border border-cyan-700/80 text-cyan-200 text-xs font-mono font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Explain Logic</span>
-              </button>
-              <button
-                onClick={() => {
-                  runOptimization();
-                  setActiveTab('allocation');
-                }}
-                className="py-2 px-2.5 rounded bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white text-xs font-mono font-bold flex items-center justify-center gap-1.5 shadow-md shadow-cyan-950 transition cursor-pointer"
-              >
-                <span>Simulate Allocation</span>
-                <ArrowRight className="w-3 h-3" />
-              </button>
-            </div>
-          </div>
-
-          {/* Quick Primary Recommendation Card */}
-          {currentRecommendation && (
-            <div className="bg-slate-900/90 border border-cyan-800/60 rounded-lg p-3.5 shadow-lg">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-[10px] font-mono font-bold text-cyan-400 tracking-wider uppercase flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-                  SYSTEM RECOMMENDATION
-                </span>
-                <span className="text-[10px] font-mono text-slate-400">Score: {currentRecommendation.priorityScore}</span>
-              </div>
-
-              <div className="text-xs font-mono font-bold text-white mb-2 leading-snug">
-                {currentRecommendation.action}
-              </div>
-
-              <div className="text-[11px] text-slate-300 space-y-1 mb-3">
-                <div className="flex items-center gap-1.5">
-                  <Check className="w-3 h-3 text-emerald-400 shrink-0" />
-                  <span>Unmet Demand Impact: <strong>-{currentRecommendation.expectedImpact.unmetDemandReduction}%</strong></span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <Check className="w-3 h-3 text-cyan-400 shrink-0" />
-                  <span>Response Time: <strong>-{currentRecommendation.expectedImpact.responseTimeReduction}%</strong></span>
-                </div>
-              </div>
-
-              <div className="text-[10px] font-mono text-slate-400 italic mb-2.5">
-                "Human operator retains final authority."
-              </div>
-
-              {/* Accept / Modify / Reject */}
-              <div className="grid grid-cols-3 gap-1.5">
-                <button
-                  onClick={() => acceptRecommendation()}
-                  className="py-1.5 rounded bg-emerald-950 hover:bg-emerald-900 border border-emerald-700/80 text-emerald-200 text-[11px] font-mono font-bold transition cursor-pointer"
-                >
-                  ACCEPT
-                </button>
-                <button
-                  onClick={() => setActiveTab('allocation')}
-                  className="py-1.5 rounded bg-amber-950 hover:bg-amber-900 border border-amber-700/80 text-amber-200 text-[11px] font-mono font-bold transition cursor-pointer"
-                >
-                  MODIFY
-                </button>
-                <button
-                  onClick={() => setIsRejecting(true)}
-                  className="py-1.5 rounded bg-rose-950 hover:bg-rose-900 border border-rose-700/80 text-rose-200 text-[11px] font-mono font-bold transition cursor-pointer"
-                >
-                  REJECT
-                </button>
-              </div>
-
-              {isRejecting && (
-                <div className="mt-3 pt-2 border-t border-slate-800 space-y-2">
-                  <input
-                    type="text"
-                    placeholder="Reason for rejection (e.g. field constraint)"
-                    value={rejectReason}
-                    onChange={(e) => setRejectReason(e.target.value)}
-                    className="w-full text-xs font-mono bg-slate-950 border border-slate-700 rounded px-2 py-1 text-slate-200"
-                  />
-                  <div className="flex gap-2 justify-end">
-                    <button
-                      onClick={() => setIsRejecting(false)}
-                      className="text-[10px] text-slate-400 font-mono px-2 py-0.5"
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      onClick={() => {
-                        rejectRecommendation(rejectReason || 'Operator tactical rejection');
-                        setIsRejecting(false);
-                      }}
-                      className="text-[10px] font-mono bg-rose-700 text-white px-2.5 py-0.5 rounded font-bold"
-                    >
-                      Confirm Rejection
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
+            ) : (
+              <EmptyState
+                title="No Backend Recommendation Yet"
+                description="Start or step the backend simulation to generate MILP-optimized dispatch recommendations."
+              />
+            )}
+          </Panel>
         </div>
       </div>
 
-      {/* 3. Bottom Operational Bar: Critical Zones Quick Ticker */}
-      <div className="bg-slate-900/80 border border-slate-800 p-3 rounded-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs font-mono">
-        <div className="flex items-center gap-2">
-          <span className="text-slate-400 uppercase font-bold text-[10px]">ZONE RANKINGS:</span>
-          <div className="flex items-center gap-1.5 overflow-x-auto py-1 max-w-2xl">
-            {zones.slice(0, 6).map((z) => (
-              <button
-                key={z.id}
-                onClick={() => selectZone(z.id)}
-                className={`px-2 py-1 rounded text-[10px] whitespace-nowrap transition cursor-pointer border ${
-                  z.id === selectedZone.id
-                    ? 'bg-cyan-950 text-cyan-200 border-cyan-600 font-bold'
-                    : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700'
-                }`}
+      {/* Lower Analytics Section: 3 Balanced Panels */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        {/* Panel 1: Risk Trajectory */}
+        <Panel>
+          <SectionHeader
+            title="Zone Risk Comparison (T+30m)"
+            subtitle="Current hybrid score vs ML predicted impact"
+            className="mb-3"
+          />
+          <div className="space-y-2.5">
+            {sortedZones.map((z) => {
+              const rk = riskByZoneId.get(z.id);
+              return (
+                <div key={z.id} className="space-y-1 text-xs">
+                  <div className="flex justify-between font-mono">
+                    <span className="text-[#EAF1F8]">
+                      {z.code} · {z.name.split(' ')[0]}
+                    </span>
+                    <span className="text-[#A3B2C5]">
+                      Risk {z.priorityScore} / Pred{' '}
+                      {rk ? rk.predicted_future_impact.toFixed(1) : '—'}
+                    </span>
+                  </div>
+                  <ProgressBar
+                    value={z.priorityScore}
+                    colorClass={z.severity === 'CRITICAL' ? 'bg-[#F43F5E]' : 'bg-[#38BDF8]'}
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </Panel>
+
+        {/* Panel 2: Resource Fulfilment */}
+        <Panel>
+          <SectionHeader
+            title="Zone Demand Fulfilment"
+            subtitle="MILP optimizer coverage across Z1–Z5"
+            className="mb-3"
+          />
+          {backendDispatch ? (
+            <div className="space-y-2.5">
+              {backendDispatch.zone_summaries.map((zs) => (
+                <div key={zs.zone_id} className="space-y-1 text-xs">
+                  <div className="flex justify-between font-mono">
+                    <span className="text-[#EAF1F8]">
+                      {zs.zone_id} ({zs.accessibility_status})
+                    </span>
+                    <span className="text-[#2DD4BF]">
+                      {zs.demand_fulfillment_percent.toFixed(1)}%
+                    </span>
+                  </div>
+                  <ProgressBar
+                    value={zs.demand_fulfillment_percent}
+                    colorClass={
+                      zs.accessibility_status === 'UNREACHABLE'
+                        ? 'bg-[#F43F5E]'
+                        : 'bg-[#2DD4BF]'
+                    }
+                  />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <EmptyState
+              title="Awaiting Optimizer Output"
+              description="Fulfilment bars populate once the MILP solver completes."
+            />
+          )}
+        </Panel>
+
+        {/* Panel 3: Event Timeline */}
+        <Panel>
+          <SectionHeader
+            title="Operational Event Timeline"
+            subtitle="Recent simulated triggers & decisions"
+            className="mb-3"
+          />
+          <div className="space-y-2 max-h-[210px] overflow-y-auto pr-1">
+            {decisionLog.slice(0, 5).map((entry) => (
+              <div
+                key={entry.id}
+                className="p-2 rounded-lg bg-[#0D1624] border border-[#26374B] text-xs"
               >
-                #{z.priorityRank} {z.code} ({z.priorityScore})
-              </button>
+                <div className="flex items-center justify-between font-mono text-[10px] text-[#71839A]">
+                  <span className="flex items-center gap-1">
+                    <Clock className="w-3 h-3" /> {entry.timestamp}
+                  </span>
+                  <span className="flex items-center gap-1 text-[#34D399]">
+                    <Activity className="w-3 h-3" /> {entry.operatorDecision}
+                  </span>
+                </div>
+                <div className="text-[#EAF1F8] font-medium mt-1 line-clamp-1">
+                  {entry.situation}
+                </div>
+                <div className="text-[#A3B2C5] text-[11px] mt-0.5 line-clamp-1">
+                  {entry.recommendation}
+                </div>
+              </div>
             ))}
           </div>
-        </div>
-
-        <div className="flex items-center gap-3 shrink-0">
-          <button
-            onClick={() => setActiveTab('priority')}
-            className="text-cyan-400 hover:text-cyan-300 flex items-center gap-1 text-[11px] underline cursor-pointer"
-          >
-            <span>Priority Model Weights &rarr;</span>
-          </button>
-        </div>
+        </Panel>
       </div>
-
-      {/* Explainable Recommendation Modal */}
-      {showExplainModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="w-full max-w-xl bg-slate-900 border border-cyan-700/80 rounded-xl shadow-2xl p-6 text-slate-200">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
-              <div className="flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-cyan-400" />
-                <h3 className="text-base font-mono font-bold text-white uppercase tracking-wider">
-                  WHY THIS RECOMMENDATION?
-                </h3>
-              </div>
-              <button
-                onClick={() => setShowExplainModal(false)}
-                className="p-1 rounded text-slate-400 hover:text-white"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="text-sm font-mono font-bold text-cyan-300 mb-3">
-              {currentRecommendation?.action}
-            </div>
-
-            <div className="text-xs font-mono text-slate-400 mb-2 uppercase tracking-wide">
-              Causal Factors:
-            </div>
-            <ul className="space-y-2 mb-5 text-xs text-slate-300">
-              {selectedZone.reasoning.map((reason, idx) => (
-                <li key={idx} className="flex items-start gap-2 bg-slate-950/60 p-2 rounded border border-slate-800">
-                  <span className="text-cyan-400 font-bold">+</span>
-                  <span>{reason}</span>
-                </li>
-              ))}
-              <li className="flex items-start gap-2 bg-slate-950/60 p-2 rounded border border-slate-800">
-                <span className="text-cyan-400 font-bold">+</span>
-                <span>
-                  Corridor clearance: {activeRoutes[0]?.name} verified ({activeRoutes[0]?.accessibilityPercent}% accessible)
-                </span>
-              </li>
-            </ul>
-
-            <div className="p-3 rounded bg-cyan-950/40 border border-cyan-800/80 text-xs font-mono mb-5">
-              <div className="font-bold text-white mb-1">Estimated Simulated Impact:</div>
-              <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-300">
-                <div>Unmet Medical Demand: <strong className="text-emerald-400">-18%</strong></div>
-                <div>Average Response Time: <strong className="text-cyan-400">-14%</strong></div>
-              </div>
-            </div>
-
-            <div className="text-[10px] font-mono text-amber-300/90 mb-4 italic">
-              "CrisisGrid provides decision intelligence to support emergency commanders. All recommendations require human validation."
-            </div>
-
-            <div className="flex justify-end gap-2 font-mono text-xs">
-              <button
-                onClick={() => setShowExplainModal(false)}
-                className="px-4 py-2 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer"
-              >
-                Close
-              </button>
-              <button
-                onClick={() => {
-                  acceptRecommendation();
-                  setShowExplainModal(false);
-                }}
-                className="px-4 py-2 rounded bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-bold cursor-pointer"
-              >
-                Accept Dispatch
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

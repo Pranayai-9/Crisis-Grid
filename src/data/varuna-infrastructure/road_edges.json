@@ -1,0 +1,5633 @@
+[
+  {
+    "id": "E_NH48_1",
+    "name": "NH-48 North Approach",
+    "startNodeId": "N_NH48_NORTH",
+    "endNodeId": "N_NH48_YASAVALE",
+    "geometry": [
+      {
+        "x": 36,
+        "y": 16.319,
+        "z": -46
+      },
+      {
+        "x": 34.667,
+        "y": 15.851,
+        "z": -44.667
+      },
+      {
+        "x": 33.333,
+        "y": 15.455,
+        "z": -43.333
+      },
+      {
+        "x": 32,
+        "y": 14.883,
+        "z": -42
+      },
+      {
+        "x": 30.667,
+        "y": 14.42,
+        "z": -40.667
+      },
+      {
+        "x": 29.333,
+        "y": 14.2,
+        "z": -39.333
+      },
+      {
+        "x": 28,
+        "y": 13.715,
+        "z": -38
+      },
+      {
+        "x": 26.667,
+        "y": 13.265,
+        "z": -36.667
+      },
+      {
+        "x": 25.333,
+        "y": 12.793,
+        "z": -35.333
+      },
+      {
+        "x": 24,
+        "y": 12.029,
+        "z": -34
+      },
+      {
+        "x": 22.667,
+        "y": 11.284,
+        "z": -32.667
+      },
+      {
+        "x": 21.333,
+        "y": 10.808,
+        "z": -31.333
+      },
+      {
+        "x": 20,
+        "y": 10.887,
+        "z": -30
+      }
+    ],
+    "roadClass": "HIGHWAY",
+    "laneCount": 4,
+    "widthMeters": 1.55,
+    "distanceMeters": 10182,
+    "baseSpeedKmh": 80,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.027,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z2"
+  },
+  {
+    "id": "E_NH48_2",
+    "name": "NH-48 Upper Valley",
+    "startNodeId": "N_NH48_YASAVALE",
+    "endNodeId": "N_NH48_SRIRAMPUR",
+    "geometry": [
+      {
+        "x": 20,
+        "y": 10.887,
+        "z": -30
+      },
+      {
+        "x": 19.833,
+        "y": 10.696,
+        "z": -28.667
+      },
+      {
+        "x": 19.667,
+        "y": 10.481,
+        "z": -27.333
+      },
+      {
+        "x": 19.5,
+        "y": 10.048,
+        "z": -26
+      },
+      {
+        "x": 19.333,
+        "y": 9.622,
+        "z": -24.667
+      },
+      {
+        "x": 19.167,
+        "y": 9.216,
+        "z": -23.333
+      },
+      {
+        "x": 19,
+        "y": 8.803,
+        "z": -22
+      },
+      {
+        "x": 18.833,
+        "y": 8.595,
+        "z": -20.667
+      },
+      {
+        "x": 18.667,
+        "y": 8.387,
+        "z": -19.333
+      },
+      {
+        "x": 18.5,
+        "y": 7.59,
+        "z": -18
+      },
+      {
+        "x": 18.333,
+        "y": 7.242,
+        "z": -16.667
+      },
+      {
+        "x": 18.167,
+        "y": 6.961,
+        "z": -15.333
+      },
+      {
+        "x": 18,
+        "y": 6.634,
+        "z": -14
+      }
+    ],
+    "roadClass": "HIGHWAY",
+    "laneCount": 4,
+    "widthMeters": 1.55,
+    "distanceMeters": 7256,
+    "baseSpeedKmh": 80,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.029,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z2"
+  },
+  {
+    "id": "E_NH48_3",
+    "name": "NH-48 East Corridor",
+    "startNodeId": "N_NH48_SRIRAMPUR",
+    "endNodeId": "N_NH48_EAST_JCT",
+    "geometry": [
+      {
+        "x": 18,
+        "y": 6.634,
+        "z": -14
+      },
+      {
+        "x": 18.167,
+        "y": 6.338,
+        "z": -12.667
+      },
+      {
+        "x": 18.333,
+        "y": 6.057,
+        "z": -11.333
+      },
+      {
+        "x": 18.5,
+        "y": 5.752,
+        "z": -10
+      },
+      {
+        "x": 18.667,
+        "y": 5.396,
+        "z": -8.667
+      },
+      {
+        "x": 18.833,
+        "y": 5.012,
+        "z": -7.333
+      },
+      {
+        "x": 19,
+        "y": 4.607,
+        "z": -6
+      },
+      {
+        "x": 19.167,
+        "y": 4.354,
+        "z": -4.667
+      },
+      {
+        "x": 19.333,
+        "y": 4.155,
+        "z": -3.333
+      },
+      {
+        "x": 19.5,
+        "y": 3.893,
+        "z": -2
+      },
+      {
+        "x": 19.667,
+        "y": 3.68,
+        "z": -0.667
+      },
+      {
+        "x": 19.833,
+        "y": 3.534,
+        "z": 0.667
+      },
+      {
+        "x": 20,
+        "y": 3.351,
+        "z": 2
+      }
+    ],
+    "roadClass": "HIGHWAY",
+    "laneCount": 4,
+    "widthMeters": 1.55,
+    "distanceMeters": 7256,
+    "baseSpeedKmh": 80,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.023,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z2"
+  },
+  {
+    "id": "E_NH48_4",
+    "name": "NH-48 East Urban",
+    "startNodeId": "N_NH48_EAST_JCT",
+    "endNodeId": "N_NH48_EAST_URBAN",
+    "geometry": [
+      {
+        "x": 20,
+        "y": 3.351,
+        "z": 2
+      },
+      {
+        "x": 20.167,
+        "y": 3.248,
+        "z": 2.833
+      },
+      {
+        "x": 20.333,
+        "y": 3.102,
+        "z": 3.667
+      },
+      {
+        "x": 20.5,
+        "y": 2.936,
+        "z": 4.5
+      },
+      {
+        "x": 20.667,
+        "y": 2.975,
+        "z": 5.333
+      },
+      {
+        "x": 20.833,
+        "y": 2.872,
+        "z": 6.167
+      },
+      {
+        "x": 21,
+        "y": 2.788,
+        "z": 7
+      },
+      {
+        "x": 21.167,
+        "y": 2.713,
+        "z": 7.833
+      },
+      {
+        "x": 21.333,
+        "y": 2.63,
+        "z": 8.667
+      },
+      {
+        "x": 21.5,
+        "y": 2.547,
+        "z": 9.5
+      },
+      {
+        "x": 21.667,
+        "y": 2.452,
+        "z": 10.333
+      },
+      {
+        "x": 21.833,
+        "y": 2.363,
+        "z": 11.167
+      },
+      {
+        "x": 22,
+        "y": 2.284,
+        "z": 12
+      }
+    ],
+    "roadClass": "HIGHWAY",
+    "laneCount": 4,
+    "widthMeters": 1.55,
+    "distanceMeters": 4589,
+    "baseSpeedKmh": 80,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.012,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z5"
+  },
+  {
+    "id": "E_NH48_5",
+    "name": "NH-48 Madhavpur Link",
+    "startNodeId": "N_NH48_EAST_URBAN",
+    "endNodeId": "N_NH48_MADHAVPUR",
+    "geometry": [
+      {
+        "x": 22,
+        "y": 2.284,
+        "z": 12
+      },
+      {
+        "x": 22.667,
+        "y": 2.029,
+        "z": 12.833
+      },
+      {
+        "x": 23.333,
+        "y": 1.378,
+        "z": 13.667
+      },
+      {
+        "x": 24,
+        "y": 1.3,
+        "z": 14.5
+      },
+      {
+        "x": 24.667,
+        "y": 1.3,
+        "z": 15.333
+      },
+      {
+        "x": 25.333,
+        "y": 1.3,
+        "z": 16.167
+      },
+      {
+        "x": 26,
+        "y": 1.3,
+        "z": 17
+      },
+      {
+        "x": 26.667,
+        "y": 1.3,
+        "z": 17.833
+      },
+      {
+        "x": 27.333,
+        "y": 1.3,
+        "z": 18.667
+      },
+      {
+        "x": 28,
+        "y": 1.439,
+        "z": 19.5
+      },
+      {
+        "x": 28.667,
+        "y": 1.549,
+        "z": 20.333
+      },
+      {
+        "x": 29.333,
+        "y": 1.514,
+        "z": 21.167
+      },
+      {
+        "x": 30,
+        "y": 1.455,
+        "z": 22
+      }
+    ],
+    "roadClass": "HIGHWAY",
+    "laneCount": 4,
+    "widthMeters": 1.55,
+    "distanceMeters": 5763,
+    "baseSpeedKmh": 80,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.007,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z5"
+  },
+  {
+    "id": "E_NH48_6",
+    "name": "NH-48 South Delta",
+    "startNodeId": "N_NH48_MADHAVPUR",
+    "endNodeId": "N_NH48_SOUTH_DELTA",
+    "geometry": [
+      {
+        "x": 30,
+        "y": 1.455,
+        "z": 22
+      },
+      {
+        "x": 28.833,
+        "y": 1.363,
+        "z": 23.167
+      },
+      {
+        "x": 27.667,
+        "y": 1.305,
+        "z": 24.333
+      },
+      {
+        "x": 26.5,
+        "y": 1.228,
+        "z": 25.5
+      },
+      {
+        "x": 25.333,
+        "y": 1.134,
+        "z": 26.667
+      },
+      {
+        "x": 24.167,
+        "y": 1.032,
+        "z": 27.833
+      },
+      {
+        "x": 23,
+        "y": 0.95,
+        "z": 29
+      },
+      {
+        "x": 21.833,
+        "y": 0.868,
+        "z": 30.167
+      },
+      {
+        "x": 20.667,
+        "y": 0.782,
+        "z": 31.333
+      },
+      {
+        "x": 19.5,
+        "y": 0.695,
+        "z": 32.5
+      },
+      {
+        "x": 18.333,
+        "y": 0.63,
+        "z": 33.667
+      },
+      {
+        "x": 17.167,
+        "y": 0.51,
+        "z": 34.833
+      },
+      {
+        "x": 16,
+        "y": 0.369,
+        "z": 36
+      }
+    ],
+    "roadClass": "HIGHWAY",
+    "laneCount": 4,
+    "widthMeters": 1.55,
+    "distanceMeters": 8910,
+    "baseSpeedKmh": 80,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.006,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z5"
+  },
+  {
+    "id": "E_SH27_1",
+    "name": "SH-27 West Entry",
+    "startNodeId": "N_SH27_WEST",
+    "endNodeId": "N_SH27_GREENFIELD",
+    "geometry": [
+      {
+        "x": -56,
+        "y": 1.69,
+        "z": 18
+      },
+      {
+        "x": -53.833,
+        "y": 1.777,
+        "z": 17.333
+      },
+      {
+        "x": -51.667,
+        "y": 1.867,
+        "z": 16.667
+      },
+      {
+        "x": -49.5,
+        "y": 1.952,
+        "z": 16
+      },
+      {
+        "x": -47.333,
+        "y": 2.012,
+        "z": 15.333
+      },
+      {
+        "x": -45.167,
+        "y": 2.114,
+        "z": 14.667
+      },
+      {
+        "x": -43,
+        "y": 2.224,
+        "z": 14
+      },
+      {
+        "x": -40.833,
+        "y": 2.319,
+        "z": 13.333
+      },
+      {
+        "x": -38.667,
+        "y": 2.436,
+        "z": 12.667
+      },
+      {
+        "x": -36.5,
+        "y": 2.612,
+        "z": 12
+      },
+      {
+        "x": -34.333,
+        "y": 2.768,
+        "z": 11.333
+      },
+      {
+        "x": -32.167,
+        "y": 2.862,
+        "z": 10.667
+      },
+      {
+        "x": -30,
+        "y": 2.867,
+        "z": 10
+      }
+    ],
+    "roadClass": "STATE_HIGHWAY",
+    "laneCount": 4,
+    "widthMeters": 1.25,
+    "distanceMeters": 12241,
+    "baseSpeedKmh": 65,
+    "surfaceType": "ASPHALT",
+    "gradient": 0.005,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z3"
+  },
+  {
+    "id": "E_SH27_2",
+    "name": "SH-27 Greenfield-Varunapur",
+    "startNodeId": "N_SH27_GREENFIELD",
+    "endNodeId": "N_SH27_VARUNAPUR_W",
+    "geometry": [
+      {
+        "x": -30,
+        "y": 2.867,
+        "z": 10
+      },
+      {
+        "x": -28.333,
+        "y": 2.867,
+        "z": 9.667
+      },
+      {
+        "x": -26.667,
+        "y": 2.897,
+        "z": 9.333
+      },
+      {
+        "x": -25,
+        "y": 2.876,
+        "z": 9
+      },
+      {
+        "x": -23.333,
+        "y": 2.908,
+        "z": 8.667
+      },
+      {
+        "x": -21.667,
+        "y": 2.918,
+        "z": 8.333
+      },
+      {
+        "x": -20,
+        "y": 2.927,
+        "z": 8
+      },
+      {
+        "x": -18.333,
+        "y": 2.774,
+        "z": 7.667
+      },
+      {
+        "x": -16.667,
+        "y": 1.965,
+        "z": 7.333
+      },
+      {
+        "x": -15,
+        "y": 1.9,
+        "z": 7
+      },
+      {
+        "x": -13.333,
+        "y": 1.9,
+        "z": 6.667
+      },
+      {
+        "x": -11.667,
+        "y": 1.9,
+        "z": 6.333
+      },
+      {
+        "x": -10,
+        "y": 2.495,
+        "z": 6
+      }
+    ],
+    "roadClass": "STATE_HIGHWAY",
+    "laneCount": 4,
+    "widthMeters": 1.25,
+    "distanceMeters": 9178,
+    "baseSpeedKmh": 65,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.002,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z3"
+  },
+  {
+    "id": "E_SH27_3",
+    "name": "SH-27 Varunapur Arterial",
+    "startNodeId": "N_SH27_VARUNAPUR_W",
+    "endNodeId": "N_SH27_VARUNAPUR_C",
+    "geometry": [
+      {
+        "x": -10,
+        "y": 2.495,
+        "z": 6
+      },
+      {
+        "x": -9.167,
+        "y": 2.974,
+        "z": 5.833
+      },
+      {
+        "x": -8.333,
+        "y": 3.083,
+        "z": 5.667
+      },
+      {
+        "x": -7.5,
+        "y": 3.116,
+        "z": 5.5
+      },
+      {
+        "x": -6.667,
+        "y": 3.13,
+        "z": 5.333
+      },
+      {
+        "x": -5.833,
+        "y": 3.101,
+        "z": 5.167
+      },
+      {
+        "x": -5,
+        "y": 3.076,
+        "z": 5
+      },
+      {
+        "x": -4.167,
+        "y": 2.916,
+        "z": 4.833
+      },
+      {
+        "x": -3.333,
+        "y": 2.895,
+        "z": 4.667
+      },
+      {
+        "x": -2.5,
+        "y": 2.931,
+        "z": 4.5
+      },
+      {
+        "x": -1.667,
+        "y": 2.918,
+        "z": 4.333
+      },
+      {
+        "x": -0.833,
+        "y": 2.915,
+        "z": 4.167
+      },
+      {
+        "x": 0,
+        "y": 2.977,
+        "z": 4
+      }
+    ],
+    "roadClass": "STATE_HIGHWAY",
+    "laneCount": 4,
+    "widthMeters": 1.25,
+    "distanceMeters": 4589,
+    "baseSpeedKmh": 65,
+    "surfaceType": "ASPHALT",
+    "gradient": 0.005,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_SH27_4",
+    "name": "SH-27 B2 West Approach",
+    "startNodeId": "N_SH27_VARUNAPUR_C",
+    "endNodeId": "N_SH27_VARUNAPUR_E",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 2.977,
+        "z": 4
+      },
+      {
+        "x": 0.333,
+        "y": 2.988,
+        "z": 4.417
+      },
+      {
+        "x": 0.667,
+        "y": 3,
+        "z": 4.833
+      },
+      {
+        "x": 1,
+        "y": 3.075,
+        "z": 5.25
+      },
+      {
+        "x": 1.333,
+        "y": 3.04,
+        "z": 5.667
+      },
+      {
+        "x": 1.667,
+        "y": 3.001,
+        "z": 6.083
+      },
+      {
+        "x": 2,
+        "y": 2.954,
+        "z": 6.5
+      },
+      {
+        "x": 2.333,
+        "y": 2.894,
+        "z": 6.917
+      },
+      {
+        "x": 2.667,
+        "y": 2.823,
+        "z": 7.333
+      },
+      {
+        "x": 3,
+        "y": 2.754,
+        "z": 7.75
+      },
+      {
+        "x": 3.333,
+        "y": 2.693,
+        "z": 8.167
+      },
+      {
+        "x": 3.667,
+        "y": 2.638,
+        "z": 8.583
+      },
+      {
+        "x": 4,
+        "y": 2.583,
+        "z": 9
+      }
+    ],
+    "roadClass": "STATE_HIGHWAY",
+    "laneCount": 4,
+    "widthMeters": 1.25,
+    "distanceMeters": 2881,
+    "baseSpeedKmh": 65,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.007,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_SH27_B2",
+    "name": "Bridge B2 Crossing",
+    "startNodeId": "N_SH27_VARUNAPUR_E",
+    "endNodeId": "N_SH27_EAST_B2",
+    "geometry": [
+      {
+        "x": 4,
+        "y": 2.583,
+        "z": 9
+      },
+      {
+        "x": 4.833,
+        "y": 2.51,
+        "z": 9.417
+      },
+      {
+        "x": 5.667,
+        "y": 2.269,
+        "z": 9.833
+      },
+      {
+        "x": 6.5,
+        "y": 1.836,
+        "z": 10.25
+      },
+      {
+        "x": 7.333,
+        "y": 1.8,
+        "z": 10.667
+      },
+      {
+        "x": 8.167,
+        "y": 1.8,
+        "z": 11.083
+      },
+      {
+        "x": 9,
+        "y": 1.8,
+        "z": 11.5
+      },
+      {
+        "x": 9.833,
+        "y": 1.8,
+        "z": 11.917
+      },
+      {
+        "x": 10.667,
+        "y": 1.8,
+        "z": 12.333
+      },
+      {
+        "x": 11.5,
+        "y": 1.8,
+        "z": 12.75
+      },
+      {
+        "x": 12.333,
+        "y": 1.825,
+        "z": 13.167
+      },
+      {
+        "x": 13.167,
+        "y": 2.016,
+        "z": 13.583
+      },
+      {
+        "x": 14,
+        "y": 2.057,
+        "z": 14
+      }
+    ],
+    "roadClass": "STATE_HIGHWAY",
+    "laneCount": 4,
+    "widthMeters": 1.25,
+    "distanceMeters": 5031,
+    "baseSpeedKmh": 65,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.005,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "bridgeId": "B2",
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_SH27_5",
+    "name": "SH-27 East Urban Link",
+    "startNodeId": "N_SH27_EAST_B2",
+    "endNodeId": "N_NH48_EAST_URBAN",
+    "geometry": [
+      {
+        "x": 14,
+        "y": 2.057,
+        "z": 14
+      },
+      {
+        "x": 14.667,
+        "y": 2.09,
+        "z": 13.833
+      },
+      {
+        "x": 15.333,
+        "y": 2.113,
+        "z": 13.667
+      },
+      {
+        "x": 16,
+        "y": 2.133,
+        "z": 13.5
+      },
+      {
+        "x": 16.667,
+        "y": 2.155,
+        "z": 13.333
+      },
+      {
+        "x": 17.333,
+        "y": 2.179,
+        "z": 13.167
+      },
+      {
+        "x": 18,
+        "y": 2.206,
+        "z": 13
+      },
+      {
+        "x": 18.667,
+        "y": 2.24,
+        "z": 12.833
+      },
+      {
+        "x": 19.333,
+        "y": 2.276,
+        "z": 12.667
+      },
+      {
+        "x": 20,
+        "y": 2.291,
+        "z": 12.5
+      },
+      {
+        "x": 20.667,
+        "y": 2.282,
+        "z": 12.333
+      },
+      {
+        "x": 21.333,
+        "y": 2.28,
+        "z": 12.167
+      },
+      {
+        "x": 22,
+        "y": 2.284,
+        "z": 12
+      }
+    ],
+    "roadClass": "STATE_HIGHWAY",
+    "laneCount": 4,
+    "widthMeters": 1.25,
+    "distanceMeters": 3711,
+    "baseSpeedKmh": 65,
+    "surfaceType": "ASPHALT",
+    "gradient": 0.003,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_SH27_6",
+    "name": "SH-27 Coastal Extension",
+    "startNodeId": "N_NH48_MADHAVPUR",
+    "endNodeId": "N_SH27_COAST",
+    "geometry": [
+      {
+        "x": 30,
+        "y": 1.455,
+        "z": 22
+      },
+      {
+        "x": 31.167,
+        "y": 1.422,
+        "z": 22.167
+      },
+      {
+        "x": 32.333,
+        "y": 1.367,
+        "z": 22.333
+      },
+      {
+        "x": 33.5,
+        "y": 1.312,
+        "z": 22.5
+      },
+      {
+        "x": 34.667,
+        "y": 1.304,
+        "z": 22.667
+      },
+      {
+        "x": 35.833,
+        "y": 1.304,
+        "z": 22.833
+      },
+      {
+        "x": 37,
+        "y": 1.296,
+        "z": 23
+      },
+      {
+        "x": 38.167,
+        "y": 1.292,
+        "z": 23.167
+      },
+      {
+        "x": 39.333,
+        "y": 1.319,
+        "z": 23.333
+      },
+      {
+        "x": 40.5,
+        "y": 1.331,
+        "z": 23.5
+      },
+      {
+        "x": 41.667,
+        "y": 1.345,
+        "z": 23.667
+      },
+      {
+        "x": 42.833,
+        "y": 1.368,
+        "z": 23.833
+      },
+      {
+        "x": 44,
+        "y": 1.357,
+        "z": 24
+      }
+    ],
+    "roadClass": "STATE_HIGHWAY",
+    "laneCount": 4,
+    "widthMeters": 1.25,
+    "distanceMeters": 6364,
+    "baseSpeedKmh": 65,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.001,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z5"
+  },
+  {
+    "id": "E_Z4_H_0_0",
+    "name": "Varunapur Ave 0",
+    "startNodeId": "N_Z4_G_0_0",
+    "endNodeId": "N_Z4_G_1_0",
+    "geometry": [
+      {
+        "x": -10,
+        "y": 3.453,
+        "z": 0
+      },
+      {
+        "x": -9.167,
+        "y": 3.475,
+        "z": 0
+      },
+      {
+        "x": -8.333,
+        "y": 3.501,
+        "z": 0
+      },
+      {
+        "x": -7.5,
+        "y": 3.487,
+        "z": 0
+      },
+      {
+        "x": -6.667,
+        "y": 3.48,
+        "z": 0
+      },
+      {
+        "x": -5.833,
+        "y": 3.525,
+        "z": 0
+      },
+      {
+        "x": -5,
+        "y": 3.569,
+        "z": 0
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 2250,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": 0.003,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_V_0_0",
+    "name": "Varunapur Rd 0",
+    "startNodeId": "N_Z4_G_0_0",
+    "endNodeId": "N_Z4_G_0_1",
+    "geometry": [
+      {
+        "x": -10,
+        "y": 3.453,
+        "z": 0
+      },
+      {
+        "x": -10,
+        "y": 3.414,
+        "z": 0.667
+      },
+      {
+        "x": -10,
+        "y": 3.38,
+        "z": 1.333
+      },
+      {
+        "x": -10,
+        "y": 3.342,
+        "z": 2
+      },
+      {
+        "x": -10,
+        "y": 3.291,
+        "z": 2.667
+      },
+      {
+        "x": -10,
+        "y": 3.243,
+        "z": 3.333
+      },
+      {
+        "x": -10,
+        "y": 3.224,
+        "z": 4
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.006,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_H_0_1",
+    "name": "Varunapur Ave 1",
+    "startNodeId": "N_Z4_G_0_1",
+    "endNodeId": "N_Z4_G_1_1",
+    "geometry": [
+      {
+        "x": -10,
+        "y": 3.224,
+        "z": 4
+      },
+      {
+        "x": -9.167,
+        "y": 3.305,
+        "z": 4
+      },
+      {
+        "x": -8.333,
+        "y": 3.37,
+        "z": 4
+      },
+      {
+        "x": -7.5,
+        "y": 3.36,
+        "z": 4
+      },
+      {
+        "x": -6.667,
+        "y": 3.296,
+        "z": 4
+      },
+      {
+        "x": -5.833,
+        "y": 3.191,
+        "z": 4
+      },
+      {
+        "x": -5,
+        "y": 3.095,
+        "z": 4
+      }
+    ],
+    "roadClass": "ARTERIAL",
+    "laneCount": 2,
+    "widthMeters": 1,
+    "distanceMeters": 2250,
+    "baseSpeedKmh": 50,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.003,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_V_0_1",
+    "name": "Varunapur Rd 0",
+    "startNodeId": "N_Z4_G_0_1",
+    "endNodeId": "N_Z4_G_0_2",
+    "geometry": [
+      {
+        "x": -10,
+        "y": 3.224,
+        "z": 4
+      },
+      {
+        "x": -10,
+        "y": 3.207,
+        "z": 4.667
+      },
+      {
+        "x": -10,
+        "y": 3.065,
+        "z": 5.333
+      },
+      {
+        "x": -10,
+        "y": 2.495,
+        "z": 6
+      },
+      {
+        "x": -10,
+        "y": 1.999,
+        "z": 6.667
+      },
+      {
+        "x": -10,
+        "y": 1.9,
+        "z": 7.333
+      },
+      {
+        "x": -10,
+        "y": 1.9,
+        "z": 8
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.037,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_H_0_2",
+    "name": "Varunapur Ave 2",
+    "startNodeId": "N_Z4_G_0_2",
+    "endNodeId": "N_Z4_G_1_2",
+    "geometry": [
+      {
+        "x": -10,
+        "y": 1.9,
+        "z": 8
+      },
+      {
+        "x": -9.167,
+        "y": 1.903,
+        "z": 8
+      },
+      {
+        "x": -8.333,
+        "y": 2.211,
+        "z": 8
+      },
+      {
+        "x": -7.5,
+        "y": 2.667,
+        "z": 8
+      },
+      {
+        "x": -6.667,
+        "y": 2.792,
+        "z": 8
+      },
+      {
+        "x": -5.833,
+        "y": 2.785,
+        "z": 8
+      },
+      {
+        "x": -5,
+        "y": 2.773,
+        "z": 8
+      }
+    ],
+    "roadClass": "SECONDARY",
+    "laneCount": 2,
+    "widthMeters": 0.78,
+    "distanceMeters": 2250,
+    "baseSpeedKmh": 40,
+    "surfaceType": "ASPHALT",
+    "gradient": 0.019,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_V_0_2",
+    "name": "Varunapur Rd 0",
+    "startNodeId": "N_Z4_G_0_2",
+    "endNodeId": "N_Z4_G_0_3",
+    "geometry": [
+      {
+        "x": -10,
+        "y": 1.9,
+        "z": 8
+      },
+      {
+        "x": -10,
+        "y": 1.9,
+        "z": 8.667
+      },
+      {
+        "x": -10,
+        "y": 1.9,
+        "z": 9.333
+      },
+      {
+        "x": -10,
+        "y": 1.9,
+        "z": 10
+      },
+      {
+        "x": -10,
+        "y": 1.9,
+        "z": 10.667
+      },
+      {
+        "x": -10,
+        "y": 1.951,
+        "z": 11.333
+      },
+      {
+        "x": -10,
+        "y": 2.165,
+        "z": 12
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": 0.007,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_H_0_3",
+    "name": "Varunapur Ave 3",
+    "startNodeId": "N_Z4_G_0_3",
+    "endNodeId": "N_Z4_G_1_3",
+    "geometry": [
+      {
+        "x": -10,
+        "y": 2.165,
+        "z": 12
+      },
+      {
+        "x": -9.167,
+        "y": 2.301,
+        "z": 12
+      },
+      {
+        "x": -8.333,
+        "y": 2.351,
+        "z": 12
+      },
+      {
+        "x": -7.5,
+        "y": 2.33,
+        "z": 12
+      },
+      {
+        "x": -6.667,
+        "y": 2.315,
+        "z": 12
+      },
+      {
+        "x": -5.833,
+        "y": 2.316,
+        "z": 12
+      },
+      {
+        "x": -5,
+        "y": 2.312,
+        "z": 12
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 2250,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": 0.003,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_H_1_0",
+    "name": "Varunapur Ave 0",
+    "startNodeId": "N_Z4_G_1_0",
+    "endNodeId": "N_Z4_G_2_0",
+    "geometry": [
+      {
+        "x": -5,
+        "y": 3.569,
+        "z": 0
+      },
+      {
+        "x": -4.167,
+        "y": 3.598,
+        "z": 0
+      },
+      {
+        "x": -3.333,
+        "y": 3.624,
+        "z": 0
+      },
+      {
+        "x": -2.5,
+        "y": 3.619,
+        "z": 0
+      },
+      {
+        "x": -1.667,
+        "y": 3.624,
+        "z": 0
+      },
+      {
+        "x": -0.833,
+        "y": 3.613,
+        "z": 0
+      },
+      {
+        "x": 0,
+        "y": 3.612,
+        "z": 0
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 2250,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": 0.001,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_V_1_0",
+    "name": "Varunapur Rd 1",
+    "startNodeId": "N_Z4_G_1_0",
+    "endNodeId": "N_Z4_G_1_1",
+    "geometry": [
+      {
+        "x": -5,
+        "y": 3.569,
+        "z": 0
+      },
+      {
+        "x": -5,
+        "y": 3.494,
+        "z": 0.667
+      },
+      {
+        "x": -5,
+        "y": 3.405,
+        "z": 1.333
+      },
+      {
+        "x": -5,
+        "y": 3.324,
+        "z": 2
+      },
+      {
+        "x": -5,
+        "y": 3.246,
+        "z": 2.667
+      },
+      {
+        "x": -5,
+        "y": 3.177,
+        "z": 3.333
+      },
+      {
+        "x": -5,
+        "y": 3.095,
+        "z": 4
+      }
+    ],
+    "roadClass": "ARTERIAL",
+    "laneCount": 2,
+    "widthMeters": 1,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 50,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.013,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_H_1_1",
+    "name": "Varunapur Ave 1",
+    "startNodeId": "N_Z4_G_1_1",
+    "endNodeId": "N_SH27_VARUNAPUR_C",
+    "geometry": [
+      {
+        "x": -5,
+        "y": 3.095,
+        "z": 4
+      },
+      {
+        "x": -4.167,
+        "y": 3.035,
+        "z": 4
+      },
+      {
+        "x": -3.333,
+        "y": 2.981,
+        "z": 4
+      },
+      {
+        "x": -2.5,
+        "y": 2.96,
+        "z": 4
+      },
+      {
+        "x": -1.667,
+        "y": 2.932,
+        "z": 4
+      },
+      {
+        "x": -0.833,
+        "y": 2.925,
+        "z": 4
+      },
+      {
+        "x": 0,
+        "y": 2.977,
+        "z": 4
+      }
+    ],
+    "roadClass": "ARTERIAL",
+    "laneCount": 2,
+    "widthMeters": 1,
+    "distanceMeters": 2250,
+    "baseSpeedKmh": 50,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.003,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_V_1_1",
+    "name": "Varunapur Rd 1",
+    "startNodeId": "N_Z4_G_1_1",
+    "endNodeId": "N_Z4_G_1_2",
+    "geometry": [
+      {
+        "x": -5,
+        "y": 3.095,
+        "z": 4
+      },
+      {
+        "x": -5,
+        "y": 3.005,
+        "z": 4.667
+      },
+      {
+        "x": -5,
+        "y": 3.038,
+        "z": 5.333
+      },
+      {
+        "x": -5,
+        "y": 2.962,
+        "z": 6
+      },
+      {
+        "x": -5,
+        "y": 2.888,
+        "z": 6.667
+      },
+      {
+        "x": -5,
+        "y": 2.835,
+        "z": 7.333
+      },
+      {
+        "x": -5,
+        "y": 2.773,
+        "z": 8
+      }
+    ],
+    "roadClass": "ARTERIAL",
+    "laneCount": 2,
+    "widthMeters": 1,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 50,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.009,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_H_1_2",
+    "name": "Varunapur Ave 2",
+    "startNodeId": "N_Z4_G_1_2",
+    "endNodeId": "N_Z4_G_2_2",
+    "geometry": [
+      {
+        "x": -5,
+        "y": 2.773,
+        "z": 8
+      },
+      {
+        "x": -4.167,
+        "y": 2.753,
+        "z": 8
+      },
+      {
+        "x": -3.333,
+        "y": 2.735,
+        "z": 8
+      },
+      {
+        "x": -2.5,
+        "y": 2.701,
+        "z": 8
+      },
+      {
+        "x": -1.667,
+        "y": 2.691,
+        "z": 8
+      },
+      {
+        "x": -0.833,
+        "y": 2.703,
+        "z": 8
+      },
+      {
+        "x": 0,
+        "y": 2.717,
+        "z": 8
+      }
+    ],
+    "roadClass": "SECONDARY",
+    "laneCount": 2,
+    "widthMeters": 0.78,
+    "distanceMeters": 2250,
+    "baseSpeedKmh": 40,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.001,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_V_1_2",
+    "name": "Varunapur Rd 1",
+    "startNodeId": "N_Z4_G_1_2",
+    "endNodeId": "N_Z4_G_1_3",
+    "geometry": [
+      {
+        "x": -5,
+        "y": 2.773,
+        "z": 8
+      },
+      {
+        "x": -5,
+        "y": 2.701,
+        "z": 8.667
+      },
+      {
+        "x": -5,
+        "y": 2.627,
+        "z": 9.333
+      },
+      {
+        "x": -5,
+        "y": 2.548,
+        "z": 10
+      },
+      {
+        "x": -5,
+        "y": 2.462,
+        "z": 10.667
+      },
+      {
+        "x": -5,
+        "y": 2.382,
+        "z": 11.333
+      },
+      {
+        "x": -5,
+        "y": 2.312,
+        "z": 12
+      }
+    ],
+    "roadClass": "ARTERIAL",
+    "laneCount": 2,
+    "widthMeters": 1,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 50,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.013,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_H_1_3",
+    "name": "Varunapur Ave 3",
+    "startNodeId": "N_Z4_G_1_3",
+    "endNodeId": "N_Z4_G_2_3",
+    "geometry": [
+      {
+        "x": -5,
+        "y": 2.312,
+        "z": 12
+      },
+      {
+        "x": -4.167,
+        "y": 2.277,
+        "z": 12
+      },
+      {
+        "x": -3.333,
+        "y": 2.268,
+        "z": 12
+      },
+      {
+        "x": -2.5,
+        "y": 2.28,
+        "z": 12
+      },
+      {
+        "x": -1.667,
+        "y": 2.281,
+        "z": 12
+      },
+      {
+        "x": -0.833,
+        "y": 2.277,
+        "z": 12
+      },
+      {
+        "x": 0,
+        "y": 2.274,
+        "z": 12
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 2250,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.001,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_H_2_0",
+    "name": "Varunapur Ave 0",
+    "startNodeId": "N_Z4_G_2_0",
+    "endNodeId": "N_Z4_G_3_0",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 3.612,
+        "z": 0
+      },
+      {
+        "x": 0.667,
+        "y": 3.612,
+        "z": 0
+      },
+      {
+        "x": 1.333,
+        "y": 3.594,
+        "z": 0
+      },
+      {
+        "x": 2,
+        "y": 3.565,
+        "z": 0
+      },
+      {
+        "x": 2.667,
+        "y": 3.555,
+        "z": 0
+      },
+      {
+        "x": 3.333,
+        "y": 3.594,
+        "z": 0
+      },
+      {
+        "x": 4,
+        "y": 3.633,
+        "z": 0
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": 0.001,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_V_2_0",
+    "name": "Varunapur Rd 2",
+    "startNodeId": "N_Z4_G_2_0",
+    "endNodeId": "N_SH27_VARUNAPUR_C",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 3.612,
+        "z": 0
+      },
+      {
+        "x": 0,
+        "y": 3.507,
+        "z": 0.667
+      },
+      {
+        "x": 0,
+        "y": 3.417,
+        "z": 1.333
+      },
+      {
+        "x": 0,
+        "y": 3.289,
+        "z": 2
+      },
+      {
+        "x": 0,
+        "y": 3.151,
+        "z": 2.667
+      },
+      {
+        "x": 0,
+        "y": 3.04,
+        "z": 3.333
+      },
+      {
+        "x": 0,
+        "y": 2.977,
+        "z": 4
+      }
+    ],
+    "roadClass": "ARTERIAL",
+    "laneCount": 2,
+    "widthMeters": 1,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 50,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.018,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_H_2_1",
+    "name": "Varunapur Ave 1",
+    "startNodeId": "N_SH27_VARUNAPUR_C",
+    "endNodeId": "N_Z4_G_3_1",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 2.977,
+        "z": 4
+      },
+      {
+        "x": 0.667,
+        "y": 3.049,
+        "z": 4
+      },
+      {
+        "x": 1.333,
+        "y": 3.099,
+        "z": 4
+      },
+      {
+        "x": 2,
+        "y": 3.114,
+        "z": 4
+      },
+      {
+        "x": 2.667,
+        "y": 3.142,
+        "z": 4
+      },
+      {
+        "x": 3.333,
+        "y": 3.178,
+        "z": 4
+      },
+      {
+        "x": 4,
+        "y": 3.208,
+        "z": 4
+      }
+    ],
+    "roadClass": "ARTERIAL",
+    "laneCount": 2,
+    "widthMeters": 1,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 50,
+    "surfaceType": "ASPHALT",
+    "gradient": 0.006,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_V_2_1",
+    "name": "Varunapur Rd 2",
+    "startNodeId": "N_SH27_VARUNAPUR_C",
+    "endNodeId": "N_Z4_G_2_2",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 2.977,
+        "z": 4
+      },
+      {
+        "x": 0,
+        "y": 2.942,
+        "z": 4.667
+      },
+      {
+        "x": 0,
+        "y": 3.023,
+        "z": 5.333
+      },
+      {
+        "x": 0,
+        "y": 2.945,
+        "z": 6
+      },
+      {
+        "x": 0,
+        "y": 2.87,
+        "z": 6.667
+      },
+      {
+        "x": 0,
+        "y": 2.796,
+        "z": 7.333
+      },
+      {
+        "x": 0,
+        "y": 2.717,
+        "z": 8
+      }
+    ],
+    "roadClass": "ARTERIAL",
+    "laneCount": 2,
+    "widthMeters": 1,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 50,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.007,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_H_2_2",
+    "name": "Varunapur Ave 2",
+    "startNodeId": "N_Z4_G_2_2",
+    "endNodeId": "N_Z4_G_3_2",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 2.717,
+        "z": 8
+      },
+      {
+        "x": 0.667,
+        "y": 2.729,
+        "z": 8
+      },
+      {
+        "x": 1.333,
+        "y": 2.738,
+        "z": 8
+      },
+      {
+        "x": 2,
+        "y": 2.735,
+        "z": 8
+      },
+      {
+        "x": 2.667,
+        "y": 2.724,
+        "z": 8
+      },
+      {
+        "x": 3.333,
+        "y": 2.715,
+        "z": 8
+      },
+      {
+        "x": 4,
+        "y": 2.706,
+        "z": 8
+      }
+    ],
+    "roadClass": "SECONDARY",
+    "laneCount": 2,
+    "widthMeters": 0.78,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 40,
+    "surfaceType": "ASPHALT",
+    "gradient": 0,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_V_2_2",
+    "name": "Varunapur Rd 2",
+    "startNodeId": "N_Z4_G_2_2",
+    "endNodeId": "N_Z4_G_2_3",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 2.717,
+        "z": 8
+      },
+      {
+        "x": 0,
+        "y": 2.636,
+        "z": 8.667
+      },
+      {
+        "x": 0,
+        "y": 2.562,
+        "z": 9.333
+      },
+      {
+        "x": 0,
+        "y": 2.496,
+        "z": 10
+      },
+      {
+        "x": 0,
+        "y": 2.431,
+        "z": 10.667
+      },
+      {
+        "x": 0,
+        "y": 2.357,
+        "z": 11.333
+      },
+      {
+        "x": 0,
+        "y": 2.274,
+        "z": 12
+      }
+    ],
+    "roadClass": "ARTERIAL",
+    "laneCount": 2,
+    "widthMeters": 1,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 50,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.012,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_H_2_3",
+    "name": "Varunapur Ave 3",
+    "startNodeId": "N_Z4_G_2_3",
+    "endNodeId": "N_Z4_G_3_3",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 2.274,
+        "z": 12
+      },
+      {
+        "x": 0.667,
+        "y": 2.276,
+        "z": 12
+      },
+      {
+        "x": 1.333,
+        "y": 2.269,
+        "z": 12
+      },
+      {
+        "x": 2,
+        "y": 2.26,
+        "z": 12
+      },
+      {
+        "x": 2.667,
+        "y": 2.253,
+        "z": 12
+      },
+      {
+        "x": 3.333,
+        "y": 2.254,
+        "z": 12
+      },
+      {
+        "x": 4,
+        "y": 2.257,
+        "z": 12
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": 0,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_V_3_0",
+    "name": "Varunapur Rd 3",
+    "startNodeId": "N_Z4_G_3_0",
+    "endNodeId": "N_Z4_G_3_1",
+    "geometry": [
+      {
+        "x": 4,
+        "y": 3.633,
+        "z": 0
+      },
+      {
+        "x": 4,
+        "y": 3.57,
+        "z": 0.667
+      },
+      {
+        "x": 4,
+        "y": 3.487,
+        "z": 1.333
+      },
+      {
+        "x": 4,
+        "y": 3.411,
+        "z": 2
+      },
+      {
+        "x": 4,
+        "y": 3.319,
+        "z": 2.667
+      },
+      {
+        "x": 4,
+        "y": 3.244,
+        "z": 3.333
+      },
+      {
+        "x": 4,
+        "y": 3.208,
+        "z": 4
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.012,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_V_3_1",
+    "name": "Varunapur Rd 3",
+    "startNodeId": "N_Z4_G_3_1",
+    "endNodeId": "N_Z4_G_3_2",
+    "geometry": [
+      {
+        "x": 4,
+        "y": 3.208,
+        "z": 4
+      },
+      {
+        "x": 4,
+        "y": 3.157,
+        "z": 4.667
+      },
+      {
+        "x": 4,
+        "y": 3.087,
+        "z": 5.333
+      },
+      {
+        "x": 4,
+        "y": 2.99,
+        "z": 6
+      },
+      {
+        "x": 4,
+        "y": 2.899,
+        "z": 6.667
+      },
+      {
+        "x": 4,
+        "y": 2.802,
+        "z": 7.333
+      },
+      {
+        "x": 4,
+        "y": 2.706,
+        "z": 8
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.014,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_V_3_2",
+    "name": "Varunapur Rd 3",
+    "startNodeId": "N_Z4_G_3_2",
+    "endNodeId": "N_Z4_G_3_3",
+    "geometry": [
+      {
+        "x": 4,
+        "y": 2.706,
+        "z": 8
+      },
+      {
+        "x": 4,
+        "y": 2.622,
+        "z": 8.667
+      },
+      {
+        "x": 4,
+        "y": 2.544,
+        "z": 9.333
+      },
+      {
+        "x": 4,
+        "y": 2.46,
+        "z": 10
+      },
+      {
+        "x": 4,
+        "y": 2.377,
+        "z": 10.667
+      },
+      {
+        "x": 4,
+        "y": 2.31,
+        "z": 11.333
+      },
+      {
+        "x": 4,
+        "y": 2.257,
+        "z": 12
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.012,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_LINK_W",
+    "name": "Varunapur West Connector",
+    "startNodeId": "N_SH27_VARUNAPUR_W",
+    "endNodeId": "N_Z4_G_0_1",
+    "geometry": [
+      {
+        "x": -10,
+        "y": 2.495,
+        "z": 6
+      },
+      {
+        "x": -10,
+        "y": 2.807,
+        "z": 5.667
+      },
+      {
+        "x": -10,
+        "y": 3.065,
+        "z": 5.333
+      },
+      {
+        "x": -10,
+        "y": 3.172,
+        "z": 5
+      },
+      {
+        "x": -10,
+        "y": 3.207,
+        "z": 4.667
+      },
+      {
+        "x": -10,
+        "y": 3.219,
+        "z": 4.333
+      },
+      {
+        "x": -10,
+        "y": 3.224,
+        "z": 4
+      }
+    ],
+    "roadClass": "ARTERIAL",
+    "laneCount": 2,
+    "widthMeters": 1,
+    "distanceMeters": 900,
+    "baseSpeedKmh": 50,
+    "surfaceType": "ASPHALT",
+    "gradient": 0.041,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_LINK_B2",
+    "name": "Varunapur B2 Connector",
+    "startNodeId": "N_Z4_G_3_2",
+    "endNodeId": "N_SH27_VARUNAPUR_E",
+    "geometry": [
+      {
+        "x": 4,
+        "y": 2.706,
+        "z": 8
+      },
+      {
+        "x": 4,
+        "y": 2.684,
+        "z": 8.167
+      },
+      {
+        "x": 4,
+        "y": 2.663,
+        "z": 8.333
+      },
+      {
+        "x": 4,
+        "y": 2.642,
+        "z": 8.5
+      },
+      {
+        "x": 4,
+        "y": 2.622,
+        "z": 8.667
+      },
+      {
+        "x": 4,
+        "y": 2.602,
+        "z": 8.833
+      },
+      {
+        "x": 4,
+        "y": 2.583,
+        "z": 9
+      }
+    ],
+    "roadClass": "ARTERIAL",
+    "laneCount": 2,
+    "widthMeters": 1,
+    "distanceMeters": 450,
+    "baseSpeedKmh": 50,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.014,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z3_H_0_0",
+    "name": "Greenfield Ave 0",
+    "startNodeId": "N_Z3_G_0_0",
+    "endNodeId": "N_Z3_G_1_0",
+    "geometry": [
+      {
+        "x": -34,
+        "y": 3.243,
+        "z": 6
+      },
+      {
+        "x": -33.333,
+        "y": 3.24,
+        "z": 6
+      },
+      {
+        "x": -32.667,
+        "y": 3.239,
+        "z": 6
+      },
+      {
+        "x": -32,
+        "y": 3.231,
+        "z": 6
+      },
+      {
+        "x": -31.333,
+        "y": 3.225,
+        "z": 6
+      },
+      {
+        "x": -30.667,
+        "y": 3.243,
+        "z": 6
+      },
+      {
+        "x": -30,
+        "y": 3.261,
+        "z": 6
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": 0.001,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z3"
+  },
+  {
+    "id": "E_Z3_V_0_0",
+    "name": "Greenfield Rd 0",
+    "startNodeId": "N_Z3_G_0_0",
+    "endNodeId": "N_Z3_G_0_1",
+    "geometry": [
+      {
+        "x": -34,
+        "y": 3.243,
+        "z": 6
+      },
+      {
+        "x": -34,
+        "y": 3.186,
+        "z": 6.667
+      },
+      {
+        "x": -34,
+        "y": 3.145,
+        "z": 7.333
+      },
+      {
+        "x": -34,
+        "y": 3.103,
+        "z": 8
+      },
+      {
+        "x": -34,
+        "y": 3.05,
+        "z": 8.667
+      },
+      {
+        "x": -34,
+        "y": 2.989,
+        "z": 9.333
+      },
+      {
+        "x": -34,
+        "y": 2.924,
+        "z": 10
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.009,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z3"
+  },
+  {
+    "id": "E_Z3_H_0_1",
+    "name": "Greenfield Ave 1",
+    "startNodeId": "N_Z3_G_0_1",
+    "endNodeId": "N_SH27_GREENFIELD",
+    "geometry": [
+      {
+        "x": -34,
+        "y": 2.924,
+        "z": 10
+      },
+      {
+        "x": -33.333,
+        "y": 2.948,
+        "z": 10
+      },
+      {
+        "x": -32.667,
+        "y": 2.943,
+        "z": 10
+      },
+      {
+        "x": -32,
+        "y": 2.92,
+        "z": 10
+      },
+      {
+        "x": -31.333,
+        "y": 2.896,
+        "z": 10
+      },
+      {
+        "x": -30.667,
+        "y": 2.88,
+        "z": 10
+      },
+      {
+        "x": -30,
+        "y": 2.867,
+        "z": 10
+      }
+    ],
+    "roadClass": "ARTERIAL",
+    "laneCount": 2,
+    "widthMeters": 1,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 50,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.002,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z3"
+  },
+  {
+    "id": "E_Z3_V_0_1",
+    "name": "Greenfield Rd 0",
+    "startNodeId": "N_Z3_G_0_1",
+    "endNodeId": "N_Z3_G_0_2",
+    "geometry": [
+      {
+        "x": -34,
+        "y": 2.924,
+        "z": 10
+      },
+      {
+        "x": -34,
+        "y": 2.856,
+        "z": 10.667
+      },
+      {
+        "x": -34,
+        "y": 2.78,
+        "z": 11.333
+      },
+      {
+        "x": -34,
+        "y": 2.694,
+        "z": 12
+      },
+      {
+        "x": -34,
+        "y": 2.609,
+        "z": 12.667
+      },
+      {
+        "x": -34,
+        "y": 2.52,
+        "z": 13.333
+      },
+      {
+        "x": -34,
+        "y": 2.423,
+        "z": 14
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.014,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z3"
+  },
+  {
+    "id": "E_Z3_H_0_2",
+    "name": "Greenfield Ave 2",
+    "startNodeId": "N_Z3_G_0_2",
+    "endNodeId": "N_Z3_G_1_2",
+    "geometry": [
+      {
+        "x": -34,
+        "y": 2.423,
+        "z": 14
+      },
+      {
+        "x": -33.333,
+        "y": 2.4,
+        "z": 14
+      },
+      {
+        "x": -32.667,
+        "y": 2.402,
+        "z": 14
+      },
+      {
+        "x": -32,
+        "y": 2.416,
+        "z": 14
+      },
+      {
+        "x": -31.333,
+        "y": 2.422,
+        "z": 14
+      },
+      {
+        "x": -30.667,
+        "y": 2.424,
+        "z": 14
+      },
+      {
+        "x": -30,
+        "y": 2.418,
+        "z": 14
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": 0,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z3"
+  },
+  {
+    "id": "E_Z3_H_1_0",
+    "name": "Greenfield Ave 0",
+    "startNodeId": "N_Z3_G_1_0",
+    "endNodeId": "N_Z3_G_2_0",
+    "geometry": [
+      {
+        "x": -30,
+        "y": 3.261,
+        "z": 6
+      },
+      {
+        "x": -29.333,
+        "y": 3.266,
+        "z": 6
+      },
+      {
+        "x": -28.667,
+        "y": 3.277,
+        "z": 6
+      },
+      {
+        "x": -28,
+        "y": 3.293,
+        "z": 6
+      },
+      {
+        "x": -27.333,
+        "y": 3.302,
+        "z": 6
+      },
+      {
+        "x": -26.667,
+        "y": 3.296,
+        "z": 6
+      },
+      {
+        "x": -26,
+        "y": 3.276,
+        "z": 6
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": 0,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z3"
+  },
+  {
+    "id": "E_Z3_V_1_0",
+    "name": "Greenfield Rd 1",
+    "startNodeId": "N_Z3_G_1_0",
+    "endNodeId": "N_SH27_GREENFIELD",
+    "geometry": [
+      {
+        "x": -30,
+        "y": 3.261,
+        "z": 6
+      },
+      {
+        "x": -30,
+        "y": 3.194,
+        "z": 6.667
+      },
+      {
+        "x": -30,
+        "y": 3.134,
+        "z": 7.333
+      },
+      {
+        "x": -30,
+        "y": 3.074,
+        "z": 8
+      },
+      {
+        "x": -30,
+        "y": 3.011,
+        "z": 8.667
+      },
+      {
+        "x": -30,
+        "y": 2.942,
+        "z": 9.333
+      },
+      {
+        "x": -30,
+        "y": 2.867,
+        "z": 10
+      }
+    ],
+    "roadClass": "SECONDARY",
+    "laneCount": 2,
+    "widthMeters": 0.78,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 40,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.011,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z3"
+  },
+  {
+    "id": "E_Z3_H_1_1",
+    "name": "Greenfield Ave 1",
+    "startNodeId": "N_SH27_GREENFIELD",
+    "endNodeId": "N_Z3_G_2_1",
+    "geometry": [
+      {
+        "x": -30,
+        "y": 2.867,
+        "z": 10
+      },
+      {
+        "x": -29.333,
+        "y": 2.847,
+        "z": 10
+      },
+      {
+        "x": -28.667,
+        "y": 2.826,
+        "z": 10
+      },
+      {
+        "x": -28,
+        "y": 2.816,
+        "z": 10
+      },
+      {
+        "x": -27.333,
+        "y": 2.809,
+        "z": 10
+      },
+      {
+        "x": -26.667,
+        "y": 2.802,
+        "z": 10
+      },
+      {
+        "x": -26,
+        "y": 2.783,
+        "z": 10
+      }
+    ],
+    "roadClass": "ARTERIAL",
+    "laneCount": 2,
+    "widthMeters": 1,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 50,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.002,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z3"
+  },
+  {
+    "id": "E_Z3_V_1_1",
+    "name": "Greenfield Rd 1",
+    "startNodeId": "N_SH27_GREENFIELD",
+    "endNodeId": "N_Z3_G_1_2",
+    "geometry": [
+      {
+        "x": -30,
+        "y": 2.867,
+        "z": 10
+      },
+      {
+        "x": -30,
+        "y": 2.791,
+        "z": 10.667
+      },
+      {
+        "x": -30,
+        "y": 2.72,
+        "z": 11.333
+      },
+      {
+        "x": -30,
+        "y": 2.647,
+        "z": 12
+      },
+      {
+        "x": -30,
+        "y": 2.571,
+        "z": 12.667
+      },
+      {
+        "x": -30,
+        "y": 2.493,
+        "z": 13.333
+      },
+      {
+        "x": -30,
+        "y": 2.418,
+        "z": 14
+      }
+    ],
+    "roadClass": "SECONDARY",
+    "laneCount": 2,
+    "widthMeters": 0.78,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 40,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.012,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z3"
+  },
+  {
+    "id": "E_Z3_H_1_2",
+    "name": "Greenfield Ave 2",
+    "startNodeId": "N_Z3_G_1_2",
+    "endNodeId": "N_Z3_G_2_2",
+    "geometry": [
+      {
+        "x": -30,
+        "y": 2.418,
+        "z": 14
+      },
+      {
+        "x": -29.333,
+        "y": 2.39,
+        "z": 14
+      },
+      {
+        "x": -28.667,
+        "y": 2.349,
+        "z": 14
+      },
+      {
+        "x": -28,
+        "y": 2.326,
+        "z": 14
+      },
+      {
+        "x": -27.333,
+        "y": 2.326,
+        "z": 14
+      },
+      {
+        "x": -26.667,
+        "y": 2.325,
+        "z": 14
+      },
+      {
+        "x": -26,
+        "y": 2.324,
+        "z": 14
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.003,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z3"
+  },
+  {
+    "id": "E_Z3_V_2_0",
+    "name": "Greenfield Rd 2",
+    "startNodeId": "N_Z3_G_2_0",
+    "endNodeId": "N_Z3_G_2_1",
+    "geometry": [
+      {
+        "x": -26,
+        "y": 3.276,
+        "z": 6
+      },
+      {
+        "x": -26,
+        "y": 3.2,
+        "z": 6.667
+      },
+      {
+        "x": -26,
+        "y": 3.118,
+        "z": 7.333
+      },
+      {
+        "x": -26,
+        "y": 3.032,
+        "z": 8
+      },
+      {
+        "x": -26,
+        "y": 2.949,
+        "z": 8.667
+      },
+      {
+        "x": -26,
+        "y": 2.87,
+        "z": 9.333
+      },
+      {
+        "x": -26,
+        "y": 2.783,
+        "z": 10
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.014,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z3"
+  },
+  {
+    "id": "E_Z3_V_2_1",
+    "name": "Greenfield Rd 2",
+    "startNodeId": "N_Z3_G_2_1",
+    "endNodeId": "N_Z3_G_2_2",
+    "geometry": [
+      {
+        "x": -26,
+        "y": 2.783,
+        "z": 10
+      },
+      {
+        "x": -26,
+        "y": 2.686,
+        "z": 10.667
+      },
+      {
+        "x": -26,
+        "y": 2.599,
+        "z": 11.333
+      },
+      {
+        "x": -26,
+        "y": 2.522,
+        "z": 12
+      },
+      {
+        "x": -26,
+        "y": 2.45,
+        "z": 12.667
+      },
+      {
+        "x": -26,
+        "y": 2.386,
+        "z": 13.333
+      },
+      {
+        "x": -26,
+        "y": 2.324,
+        "z": 14
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.013,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z3"
+  },
+  {
+    "id": "E_Z5_H_0_0",
+    "name": "East Urban Ave 0",
+    "startNodeId": "N_Z5_G_0_0",
+    "endNodeId": "N_Z5_G_1_0",
+    "geometry": [
+      {
+        "x": 18,
+        "y": 2.904,
+        "z": 6
+      },
+      {
+        "x": 18.667,
+        "y": 2.901,
+        "z": 6
+      },
+      {
+        "x": 19.333,
+        "y": 2.894,
+        "z": 6
+      },
+      {
+        "x": 20,
+        "y": 2.889,
+        "z": 6
+      },
+      {
+        "x": 20.667,
+        "y": 2.891,
+        "z": 6
+      },
+      {
+        "x": 21.333,
+        "y": 2.891,
+        "z": 6
+      },
+      {
+        "x": 22,
+        "y": 2.893,
+        "z": 6
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": 0,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z5"
+  },
+  {
+    "id": "E_Z5_V_0_0",
+    "name": "East Urban Rd 0",
+    "startNodeId": "N_Z5_G_0_0",
+    "endNodeId": "N_Z5_G_0_1",
+    "geometry": [
+      {
+        "x": 18,
+        "y": 2.904,
+        "z": 6
+      },
+      {
+        "x": 18,
+        "y": 2.809,
+        "z": 7
+      },
+      {
+        "x": 18,
+        "y": 2.734,
+        "z": 8
+      },
+      {
+        "x": 18,
+        "y": 2.653,
+        "z": 9
+      },
+      {
+        "x": 18,
+        "y": 2.553,
+        "z": 10
+      },
+      {
+        "x": 18,
+        "y": 2.425,
+        "z": 11
+      },
+      {
+        "x": 18,
+        "y": 2.323,
+        "z": 12
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 2700,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.011,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z5"
+  },
+  {
+    "id": "E_Z5_H_0_1",
+    "name": "East Urban Ave 1",
+    "startNodeId": "N_Z5_G_0_1",
+    "endNodeId": "N_NH48_EAST_URBAN",
+    "geometry": [
+      {
+        "x": 18,
+        "y": 2.323,
+        "z": 12
+      },
+      {
+        "x": 18.667,
+        "y": 2.336,
+        "z": 12
+      },
+      {
+        "x": 19.333,
+        "y": 2.351,
+        "z": 12
+      },
+      {
+        "x": 20,
+        "y": 2.344,
+        "z": 12
+      },
+      {
+        "x": 20.667,
+        "y": 2.316,
+        "z": 12
+      },
+      {
+        "x": 21.333,
+        "y": 2.297,
+        "z": 12
+      },
+      {
+        "x": 22,
+        "y": 2.284,
+        "z": 12
+      }
+    ],
+    "roadClass": "ARTERIAL",
+    "laneCount": 2,
+    "widthMeters": 1,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 50,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.001,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z5"
+  },
+  {
+    "id": "E_Z5_V_0_1",
+    "name": "East Urban Rd 0",
+    "startNodeId": "N_Z5_G_0_1",
+    "endNodeId": "N_Z5_G_0_2",
+    "geometry": [
+      {
+        "x": 18,
+        "y": 2.323,
+        "z": 12
+      },
+      {
+        "x": 18,
+        "y": 2.227,
+        "z": 12.833
+      },
+      {
+        "x": 18,
+        "y": 2.124,
+        "z": 13.667
+      },
+      {
+        "x": 18,
+        "y": 2.044,
+        "z": 14.5
+      },
+      {
+        "x": 18,
+        "y": 1.984,
+        "z": 15.333
+      },
+      {
+        "x": 18,
+        "y": 1.837,
+        "z": 16.167
+      },
+      {
+        "x": 18,
+        "y": 1.692,
+        "z": 17
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 2250,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.014,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z5"
+  },
+  {
+    "id": "E_Z5_H_0_2",
+    "name": "East Urban Ave 2",
+    "startNodeId": "N_Z5_G_0_2",
+    "endNodeId": "N_Z5_G_1_2",
+    "geometry": [
+      {
+        "x": 18,
+        "y": 1.692,
+        "z": 17
+      },
+      {
+        "x": 18.667,
+        "y": 1.531,
+        "z": 17
+      },
+      {
+        "x": 19.333,
+        "y": 1.359,
+        "z": 17
+      },
+      {
+        "x": 20,
+        "y": 1.3,
+        "z": 17
+      },
+      {
+        "x": 20.667,
+        "y": 1.3,
+        "z": 17
+      },
+      {
+        "x": 21.333,
+        "y": 1.3,
+        "z": 17
+      },
+      {
+        "x": 22,
+        "y": 1.3,
+        "z": 17
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.011,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z5"
+  },
+  {
+    "id": "E_Z5_H_1_0",
+    "name": "East Urban Ave 0",
+    "startNodeId": "N_Z5_G_1_0",
+    "endNodeId": "N_Z5_G_2_0",
+    "geometry": [
+      {
+        "x": 22,
+        "y": 2.893,
+        "z": 6
+      },
+      {
+        "x": 22.667,
+        "y": 2.897,
+        "z": 6
+      },
+      {
+        "x": 23.333,
+        "y": 2.902,
+        "z": 6
+      },
+      {
+        "x": 24,
+        "y": 2.904,
+        "z": 6
+      },
+      {
+        "x": 24.667,
+        "y": 2.903,
+        "z": 6
+      },
+      {
+        "x": 25.333,
+        "y": 2.898,
+        "z": 6
+      },
+      {
+        "x": 26,
+        "y": 2.909,
+        "z": 6
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": 0,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z5"
+  },
+  {
+    "id": "E_Z5_V_1_0",
+    "name": "East Urban Rd 1",
+    "startNodeId": "N_Z5_G_1_0",
+    "endNodeId": "N_NH48_EAST_URBAN",
+    "geometry": [
+      {
+        "x": 22,
+        "y": 2.893,
+        "z": 6
+      },
+      {
+        "x": 22,
+        "y": 2.783,
+        "z": 7
+      },
+      {
+        "x": 22,
+        "y": 2.685,
+        "z": 8
+      },
+      {
+        "x": 22,
+        "y": 2.579,
+        "z": 9
+      },
+      {
+        "x": 22,
+        "y": 2.479,
+        "z": 10
+      },
+      {
+        "x": 22,
+        "y": 2.376,
+        "z": 11
+      },
+      {
+        "x": 22,
+        "y": 2.284,
+        "z": 12
+      }
+    ],
+    "roadClass": "SECONDARY",
+    "laneCount": 2,
+    "widthMeters": 0.78,
+    "distanceMeters": 2700,
+    "baseSpeedKmh": 40,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.011,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z5"
+  },
+  {
+    "id": "E_Z5_H_1_1",
+    "name": "East Urban Ave 1",
+    "startNodeId": "N_NH48_EAST_URBAN",
+    "endNodeId": "N_Z5_G_2_1",
+    "geometry": [
+      {
+        "x": 22,
+        "y": 2.284,
+        "z": 12
+      },
+      {
+        "x": 22.667,
+        "y": 2.274,
+        "z": 12
+      },
+      {
+        "x": 23.333,
+        "y": 2.269,
+        "z": 12
+      },
+      {
+        "x": 24,
+        "y": 2.271,
+        "z": 12
+      },
+      {
+        "x": 24.667,
+        "y": 2.28,
+        "z": 12
+      },
+      {
+        "x": 25.333,
+        "y": 2.298,
+        "z": 12
+      },
+      {
+        "x": 26,
+        "y": 2.319,
+        "z": 12
+      }
+    ],
+    "roadClass": "ARTERIAL",
+    "laneCount": 2,
+    "widthMeters": 1,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 50,
+    "surfaceType": "ASPHALT",
+    "gradient": 0.001,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z5"
+  },
+  {
+    "id": "E_Z5_V_1_1",
+    "name": "East Urban Rd 1",
+    "startNodeId": "N_NH48_EAST_URBAN",
+    "endNodeId": "N_Z5_G_1_2",
+    "geometry": [
+      {
+        "x": 22,
+        "y": 2.284,
+        "z": 12
+      },
+      {
+        "x": 22,
+        "y": 2.114,
+        "z": 12.833
+      },
+      {
+        "x": 22,
+        "y": 1.534,
+        "z": 13.667
+      },
+      {
+        "x": 22,
+        "y": 1.3,
+        "z": 14.5
+      },
+      {
+        "x": 22,
+        "y": 1.3,
+        "z": 15.333
+      },
+      {
+        "x": 22,
+        "y": 1.3,
+        "z": 16.167
+      },
+      {
+        "x": 22,
+        "y": 1.3,
+        "z": 17
+      }
+    ],
+    "roadClass": "SECONDARY",
+    "laneCount": 2,
+    "widthMeters": 0.78,
+    "distanceMeters": 2250,
+    "baseSpeedKmh": 40,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.022,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z5"
+  },
+  {
+    "id": "E_Z5_H_1_2",
+    "name": "East Urban Ave 2",
+    "startNodeId": "N_Z5_G_1_2",
+    "endNodeId": "N_Z5_G_2_2",
+    "geometry": [
+      {
+        "x": 22,
+        "y": 1.3,
+        "z": 17
+      },
+      {
+        "x": 22.667,
+        "y": 1.3,
+        "z": 17
+      },
+      {
+        "x": 23.333,
+        "y": 1.3,
+        "z": 17
+      },
+      {
+        "x": 24,
+        "y": 1.3,
+        "z": 17
+      },
+      {
+        "x": 24.667,
+        "y": 1.3,
+        "z": 17
+      },
+      {
+        "x": 25.333,
+        "y": 1.3,
+        "z": 17
+      },
+      {
+        "x": 26,
+        "y": 1.3,
+        "z": 17
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 1800,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": 0,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z5"
+  },
+  {
+    "id": "E_Z5_V_2_0",
+    "name": "East Urban Rd 2",
+    "startNodeId": "N_Z5_G_2_0",
+    "endNodeId": "N_Z5_G_2_1",
+    "geometry": [
+      {
+        "x": 26,
+        "y": 2.909,
+        "z": 6
+      },
+      {
+        "x": 26,
+        "y": 2.802,
+        "z": 7
+      },
+      {
+        "x": 26,
+        "y": 2.704,
+        "z": 8
+      },
+      {
+        "x": 26,
+        "y": 2.591,
+        "z": 9
+      },
+      {
+        "x": 26,
+        "y": 2.488,
+        "z": 10
+      },
+      {
+        "x": 26,
+        "y": 2.388,
+        "z": 11
+      },
+      {
+        "x": 26,
+        "y": 2.319,
+        "z": 12
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 2700,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.011,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z5"
+  },
+  {
+    "id": "E_Z5_V_2_1",
+    "name": "East Urban Rd 2",
+    "startNodeId": "N_Z5_G_2_1",
+    "endNodeId": "N_Z5_G_2_2",
+    "geometry": [
+      {
+        "x": 26,
+        "y": 2.319,
+        "z": 12
+      },
+      {
+        "x": 26,
+        "y": 2.155,
+        "z": 12.833
+      },
+      {
+        "x": 26,
+        "y": 1.544,
+        "z": 13.667
+      },
+      {
+        "x": 26,
+        "y": 1.3,
+        "z": 14.5
+      },
+      {
+        "x": 26,
+        "y": 1.3,
+        "z": 15.333
+      },
+      {
+        "x": 26,
+        "y": 1.3,
+        "z": 16.167
+      },
+      {
+        "x": 26,
+        "y": 1.3,
+        "z": 17
+      }
+    ],
+    "roadClass": "TERTIARY",
+    "laneCount": 2,
+    "widthMeters": 0.56,
+    "distanceMeters": 2250,
+    "baseSpeedKmh": 30,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.023,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z5"
+  },
+  {
+    "id": "E_Z5_LINK_JCT",
+    "name": "East Logistics Link",
+    "startNodeId": "N_NH48_EAST_JCT",
+    "endNodeId": "N_Z5_G_1_0",
+    "geometry": [
+      {
+        "x": 20,
+        "y": 3.351,
+        "z": 2
+      },
+      {
+        "x": 20.333,
+        "y": 3.258,
+        "z": 2.667
+      },
+      {
+        "x": 20.667,
+        "y": 3.134,
+        "z": 3.333
+      },
+      {
+        "x": 21,
+        "y": 3.005,
+        "z": 4
+      },
+      {
+        "x": 21.333,
+        "y": 2.883,
+        "z": 4.667
+      },
+      {
+        "x": 21.667,
+        "y": 2.976,
+        "z": 5.333
+      },
+      {
+        "x": 22,
+        "y": 2.893,
+        "z": 6
+      }
+    ],
+    "roadClass": "SECONDARY",
+    "laneCount": 2,
+    "widthMeters": 0.78,
+    "distanceMeters": 2012,
+    "baseSpeedKmh": 40,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.011,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z5"
+  },
+  {
+    "id": "E_Z1_1",
+    "name": "Pine Valley Mountain Rd",
+    "startNodeId": "N_Z1_PINE",
+    "endNodeId": "N_Z1_RIDGE",
+    "geometry": [
+      {
+        "x": -48,
+        "y": 14.283,
+        "z": -34
+      },
+      {
+        "x": -46.333,
+        "y": 13.331,
+        "z": -31.833
+      },
+      {
+        "x": -44.667,
+        "y": 12.631,
+        "z": -29.667
+      },
+      {
+        "x": -43,
+        "y": 11.914,
+        "z": -27.5
+      },
+      {
+        "x": -41.333,
+        "y": 10.94,
+        "z": -25.333
+      },
+      {
+        "x": -39.667,
+        "y": 10.201,
+        "z": -23.167
+      },
+      {
+        "x": -38,
+        "y": 9.409,
+        "z": -21
+      }
+    ],
+    "roadClass": "RURAL",
+    "laneCount": 1,
+    "widthMeters": 0.48,
+    "distanceMeters": 7381,
+    "baseSpeedKmh": 30,
+    "surfaceType": "GRAVEL",
+    "gradient": -0.033,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z1"
+  },
+  {
+    "id": "E_Z1_2",
+    "name": "Ridgeview-Mallei Rd",
+    "startNodeId": "N_Z1_RIDGE",
+    "endNodeId": "N_Z1_MALLEI",
+    "geometry": [
+      {
+        "x": -38,
+        "y": 9.409,
+        "z": -21
+      },
+      {
+        "x": -39.333,
+        "y": 9.022,
+        "z": -19.833
+      },
+      {
+        "x": -40.667,
+        "y": 8.97,
+        "z": -18.667
+      },
+      {
+        "x": -42,
+        "y": 8.865,
+        "z": -17.5
+      },
+      {
+        "x": -43.333,
+        "y": 8.744,
+        "z": -16.333
+      },
+      {
+        "x": -44.667,
+        "y": 8.405,
+        "z": -15.167
+      },
+      {
+        "x": -46,
+        "y": 8.044,
+        "z": -14
+      }
+    ],
+    "roadClass": "RURAL",
+    "laneCount": 1,
+    "widthMeters": 0.48,
+    "distanceMeters": 4784,
+    "baseSpeedKmh": 30,
+    "surfaceType": "GRAVEL",
+    "gradient": -0.014,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z1"
+  },
+  {
+    "id": "E_Z1_3",
+    "name": "Mallei-Greenfield Descent",
+    "startNodeId": "N_Z1_MALLEI",
+    "endNodeId": "N_Z3_G_0_0",
+    "geometry": [
+      {
+        "x": -46,
+        "y": 8.044,
+        "z": -14
+      },
+      {
+        "x": -44,
+        "y": 6.72,
+        "z": -10.667
+      },
+      {
+        "x": -42,
+        "y": 5.671,
+        "z": -7.333
+      },
+      {
+        "x": -40,
+        "y": 4.58,
+        "z": -4
+      },
+      {
+        "x": -38,
+        "y": 4.198,
+        "z": -0.667
+      },
+      {
+        "x": -36,
+        "y": 3.743,
+        "z": 2.667
+      },
+      {
+        "x": -34,
+        "y": 3.243,
+        "z": 6
+      }
+    ],
+    "roadClass": "SECONDARY",
+    "laneCount": 2,
+    "widthMeters": 0.78,
+    "distanceMeters": 10496,
+    "baseSpeedKmh": 40,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.023,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z1"
+  },
+  {
+    "id": "E_Z1_4",
+    "name": "Ridgeview-Ramanahalli Ridge",
+    "startNodeId": "N_Z1_RIDGE",
+    "endNodeId": "N_Z2_RAMANAHALLI",
+    "geometry": [
+      {
+        "x": -38,
+        "y": 9.409,
+        "z": -21
+      },
+      {
+        "x": -33.333,
+        "y": 8.217,
+        "z": -20.333
+      },
+      {
+        "x": -28.667,
+        "y": 8.12,
+        "z": -19.667
+      },
+      {
+        "x": -24,
+        "y": 7.434,
+        "z": -19
+      },
+      {
+        "x": -19.333,
+        "y": 6.644,
+        "z": -18.333
+      },
+      {
+        "x": -14.667,
+        "y": 6.983,
+        "z": -17.667
+      },
+      {
+        "x": -10,
+        "y": 6.771,
+        "z": -17
+      }
+    ],
+    "roadClass": "RURAL",
+    "laneCount": 1,
+    "widthMeters": 0.48,
+    "distanceMeters": 12728,
+    "baseSpeedKmh": 30,
+    "surfaceType": "GRAVEL",
+    "gradient": -0.01,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z1"
+  },
+  {
+    "id": "E_Z1_5",
+    "name": "Dam Access Road",
+    "startNodeId": "N_Z2_RAMANAHALLI",
+    "endNodeId": "N_Z1_DAM",
+    "geometry": [
+      {
+        "x": -10,
+        "y": 6.771,
+        "z": -17
+      },
+      {
+        "x": -8,
+        "y": 6.236,
+        "z": -18.5
+      },
+      {
+        "x": -6,
+        "y": 6.389,
+        "z": -20
+      },
+      {
+        "x": -4,
+        "y": 7.332,
+        "z": -21.5
+      },
+      {
+        "x": -2,
+        "y": 7.644,
+        "z": -23
+      },
+      {
+        "x": 0,
+        "y": 8.393,
+        "z": -24.5
+      },
+      {
+        "x": 2,
+        "y": 7.797,
+        "z": -26
+      }
+    ],
+    "roadClass": "SECONDARY",
+    "laneCount": 2,
+    "widthMeters": 0.78,
+    "distanceMeters": 6750,
+    "baseSpeedKmh": 40,
+    "surfaceType": "ASPHALT",
+    "gradient": 0.008,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z2"
+  },
+  {
+    "id": "E_Z1_6",
+    "name": "Dam-Yasavale Crest",
+    "startNodeId": "N_Z1_DAM",
+    "endNodeId": "N_Z2_YASAVALE",
+    "geometry": [
+      {
+        "x": 2,
+        "y": 7.797,
+        "z": -26
+      },
+      {
+        "x": 3.667,
+        "y": 8.762,
+        "z": -26.833
+      },
+      {
+        "x": 5.333,
+        "y": 10.326,
+        "z": -27.667
+      },
+      {
+        "x": 7,
+        "y": 10.384,
+        "z": -28.5
+      },
+      {
+        "x": 8.667,
+        "y": 10.56,
+        "z": -29.333
+      },
+      {
+        "x": 10.333,
+        "y": 10.712,
+        "z": -30.167
+      },
+      {
+        "x": 12,
+        "y": 10.747,
+        "z": -31
+      }
+    ],
+    "roadClass": "RURAL",
+    "laneCount": 1,
+    "widthMeters": 0.48,
+    "distanceMeters": 5031,
+    "baseSpeedKmh": 30,
+    "surfaceType": "GRAVEL",
+    "gradient": 0.029,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z2"
+  },
+  {
+    "id": "E_Z2_1",
+    "name": "Yasavale-NH48 Link",
+    "startNodeId": "N_Z2_YASAVALE",
+    "endNodeId": "N_NH48_YASAVALE",
+    "geometry": [
+      {
+        "x": 12,
+        "y": 10.747,
+        "z": -31
+      },
+      {
+        "x": 13.333,
+        "y": 11.139,
+        "z": -30.833
+      },
+      {
+        "x": 14.667,
+        "y": 11.059,
+        "z": -30.667
+      },
+      {
+        "x": 16,
+        "y": 11.179,
+        "z": -30.5
+      },
+      {
+        "x": 17.333,
+        "y": 11.218,
+        "z": -30.333
+      },
+      {
+        "x": 18.667,
+        "y": 11.116,
+        "z": -30.167
+      },
+      {
+        "x": 20,
+        "y": 10.887,
+        "z": -30
+      }
+    ],
+    "roadClass": "RURAL",
+    "laneCount": 1,
+    "widthMeters": 0.48,
+    "distanceMeters": 3628,
+    "baseSpeedKmh": 30,
+    "surfaceType": "GRAVEL",
+    "gradient": 0.002,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z2"
+  },
+  {
+    "id": "E_UPPER_B1",
+    "name": "Bridge B1 Crossing",
+    "startNodeId": "N_Z2_RAMANAHALLI",
+    "endNodeId": "N_NH48_SRIRAMPUR",
+    "geometry": [
+      {
+        "x": -10,
+        "y": 6.771,
+        "z": -17
+      },
+      {
+        "x": -5.333,
+        "y": 6.411,
+        "z": -16.5
+      },
+      {
+        "x": -0.667,
+        "y": 6.568,
+        "z": -16
+      },
+      {
+        "x": 4,
+        "y": 6.287,
+        "z": -15.5
+      },
+      {
+        "x": 8.667,
+        "y": 6.377,
+        "z": -15
+      },
+      {
+        "x": 13.333,
+        "y": 6.501,
+        "z": -14.5
+      },
+      {
+        "x": 18,
+        "y": 6.634,
+        "z": -14
+      }
+    ],
+    "roadClass": "SECONDARY",
+    "laneCount": 2,
+    "widthMeters": 0.78,
+    "distanceMeters": 12672,
+    "baseSpeedKmh": 40,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.001,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "bridgeId": "B1",
+    "zoneId": "Z2"
+  },
+  {
+    "id": "E_Z2_2",
+    "name": "Ramanahalli-Varunapur Rd",
+    "startNodeId": "N_Z2_RAMANAHALLI",
+    "endNodeId": "N_Z4_G_0_0",
+    "geometry": [
+      {
+        "x": -10,
+        "y": 6.771,
+        "z": -17
+      },
+      {
+        "x": -10,
+        "y": 6.042,
+        "z": -14.167
+      },
+      {
+        "x": -10,
+        "y": 5.572,
+        "z": -11.333
+      },
+      {
+        "x": -10,
+        "y": 5.018,
+        "z": -8.5
+      },
+      {
+        "x": -10,
+        "y": 4.186,
+        "z": -5.667
+      },
+      {
+        "x": -10,
+        "y": 3.777,
+        "z": -2.833
+      },
+      {
+        "x": -10,
+        "y": 3.453,
+        "z": 0
+      }
+    ],
+    "roadClass": "SECONDARY",
+    "laneCount": 2,
+    "widthMeters": 0.78,
+    "distanceMeters": 7650,
+    "baseSpeedKmh": 40,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.022,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z2"
+  },
+  {
+    "id": "E_Z3_1",
+    "name": "Greenfield-Pattipalli Rd",
+    "startNodeId": "N_Z3_G_1_2",
+    "endNodeId": "N_Z3_PATTIPALLI",
+    "geometry": [
+      {
+        "x": -30,
+        "y": 2.418,
+        "z": 14
+      },
+      {
+        "x": -29,
+        "y": 2.232,
+        "z": 15.333
+      },
+      {
+        "x": -28,
+        "y": 2.075,
+        "z": 16.667
+      },
+      {
+        "x": -27,
+        "y": 1.938,
+        "z": 18
+      },
+      {
+        "x": -26,
+        "y": 1.797,
+        "z": 19.333
+      },
+      {
+        "x": -25,
+        "y": 1.654,
+        "z": 20.667
+      },
+      {
+        "x": -24,
+        "y": 1.571,
+        "z": 22
+      }
+    ],
+    "roadClass": "RURAL",
+    "laneCount": 1,
+    "widthMeters": 0.48,
+    "distanceMeters": 4500,
+    "baseSpeedKmh": 30,
+    "surfaceType": "GRAVEL",
+    "gradient": -0.009,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z3"
+  },
+  {
+    "id": "E_Z3_2",
+    "name": "Pattipalli-Ananthapur Bund",
+    "startNodeId": "N_Z3_PATTIPALLI",
+    "endNodeId": "N_Z4_ANANTHAPUR",
+    "geometry": [
+      {
+        "x": -24,
+        "y": 1.571,
+        "z": 22
+      },
+      {
+        "x": -22,
+        "y": 1.555,
+        "z": 23
+      },
+      {
+        "x": -20,
+        "y": 1.434,
+        "z": 24
+      },
+      {
+        "x": -18,
+        "y": 1.293,
+        "z": 25
+      },
+      {
+        "x": -16,
+        "y": 1.218,
+        "z": 26
+      },
+      {
+        "x": -14,
+        "y": 1.159,
+        "z": 27
+      },
+      {
+        "x": -12,
+        "y": 1.062,
+        "z": 28
+      }
+    ],
+    "roadClass": "RURAL",
+    "laneCount": 1,
+    "widthMeters": 0.48,
+    "distanceMeters": 6037,
+    "baseSpeedKmh": 30,
+    "surfaceType": "GRAVEL",
+    "gradient": -0.004,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z3"
+  },
+  {
+    "id": "E_Z4_1",
+    "name": "Varunapur-Ananthapur Rd",
+    "startNodeId": "N_Z4_G_0_3",
+    "endNodeId": "N_Z4_ANANTHAPUR",
+    "geometry": [
+      {
+        "x": -10,
+        "y": 2.165,
+        "z": 12
+      },
+      {
+        "x": -10.333,
+        "y": 2.194,
+        "z": 14.667
+      },
+      {
+        "x": -10.667,
+        "y": 1.955,
+        "z": 17.333
+      },
+      {
+        "x": -11,
+        "y": 1.652,
+        "z": 20
+      },
+      {
+        "x": -11.333,
+        "y": 1.424,
+        "z": 22.667
+      },
+      {
+        "x": -11.667,
+        "y": 1.253,
+        "z": 25.333
+      },
+      {
+        "x": -12,
+        "y": 1.062,
+        "z": 28
+      }
+    ],
+    "roadClass": "SECONDARY",
+    "laneCount": 2,
+    "widthMeters": 0.78,
+    "distanceMeters": 7256,
+    "baseSpeedKmh": 40,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.008,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z4_2",
+    "name": "Ananthapur-Depot Link",
+    "startNodeId": "N_Z4_ANANTHAPUR",
+    "endNodeId": "N_Z4_SOUTH_DEPOT",
+    "geometry": [
+      {
+        "x": -12,
+        "y": 1.062,
+        "z": 28
+      },
+      {
+        "x": -10.333,
+        "y": 0.996,
+        "z": 28.5
+      },
+      {
+        "x": -8.667,
+        "y": 0.912,
+        "z": 29
+      },
+      {
+        "x": -7,
+        "y": 0.871,
+        "z": 29.5
+      },
+      {
+        "x": -5.333,
+        "y": 0.863,
+        "z": 30
+      },
+      {
+        "x": -3.667,
+        "y": 0.844,
+        "z": 30.5
+      },
+      {
+        "x": -2,
+        "y": 0.817,
+        "z": 31
+      }
+    ],
+    "roadClass": "RURAL",
+    "laneCount": 1,
+    "widthMeters": 0.48,
+    "distanceMeters": 4698,
+    "baseSpeedKmh": 30,
+    "surfaceType": "GRAVEL",
+    "gradient": -0.003,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_SOUTH_B3",
+    "name": "Bridge B3 Crossing",
+    "startNodeId": "N_Z4_SOUTH_DEPOT",
+    "endNodeId": "N_NH48_SOUTH_DELTA",
+    "geometry": [
+      {
+        "x": -2,
+        "y": 0.817,
+        "z": 31
+      },
+      {
+        "x": 1,
+        "y": 0.73,
+        "z": 31.833
+      },
+      {
+        "x": 4,
+        "y": 0.607,
+        "z": 32.667
+      },
+      {
+        "x": 7,
+        "y": 0.53,
+        "z": 33.5
+      },
+      {
+        "x": 10,
+        "y": 0.476,
+        "z": 34.333
+      },
+      {
+        "x": 13,
+        "y": 0.417,
+        "z": 35.167
+      },
+      {
+        "x": 16,
+        "y": 0.369,
+        "z": 36
+      }
+    ],
+    "roadClass": "SECONDARY",
+    "laneCount": 2,
+    "widthMeters": 0.78,
+    "distanceMeters": 8407,
+    "baseSpeedKmh": 40,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.003,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "bridgeId": "B3",
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_Z5_1",
+    "name": "Sundarpur Coastal Spur",
+    "startNodeId": "N_NH48_SOUTH_DELTA",
+    "endNodeId": "N_Z5_SUNDARPUR",
+    "geometry": [
+      {
+        "x": 16,
+        "y": 0.369,
+        "z": 36
+      },
+      {
+        "x": 15.833,
+        "y": 0.309,
+        "z": 36.833
+      },
+      {
+        "x": 15.667,
+        "y": 0.257,
+        "z": 37.667
+      },
+      {
+        "x": 15.5,
+        "y": 0.239,
+        "z": 38.5
+      },
+      {
+        "x": 15.333,
+        "y": 0.232,
+        "z": 39.333
+      },
+      {
+        "x": 15.167,
+        "y": 0.214,
+        "z": 40.167
+      },
+      {
+        "x": 15,
+        "y": 0.215,
+        "z": 41
+      }
+    ],
+    "roadClass": "RURAL",
+    "laneCount": 1,
+    "widthMeters": 0.48,
+    "distanceMeters": 2295,
+    "baseSpeedKmh": 30,
+    "surfaceType": "GRAVEL",
+    "gradient": -0.003,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z5"
+  },
+  {
+    "id": "E_SVC_H1",
+    "name": "H1 Service Road",
+    "startNodeId": "N_Z4_G_1_1",
+    "endNodeId": "N_ACC_H1",
+    "geometry": [
+      {
+        "x": -5,
+        "y": 3.095,
+        "z": 4
+      },
+      {
+        "x": -5.167,
+        "y": 3.087,
+        "z": 4.167
+      },
+      {
+        "x": -5.333,
+        "y": 3.082,
+        "z": 4.333
+      },
+      {
+        "x": -5.5,
+        "y": 3.081,
+        "z": 4.5
+      },
+      {
+        "x": -5.667,
+        "y": 3.084,
+        "z": 4.667
+      },
+      {
+        "x": -5.833,
+        "y": 3.09,
+        "z": 4.833
+      },
+      {
+        "x": -6,
+        "y": 3.132,
+        "z": 5
+      }
+    ],
+    "roadClass": "SERVICE",
+    "laneCount": 1,
+    "widthMeters": 0.42,
+    "distanceMeters": 636,
+    "baseSpeedKmh": 20,
+    "surfaceType": "ASPHALT",
+    "gradient": 0.003,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_SVC_H2",
+    "name": "H2 Service Road",
+    "startNodeId": "N_Z3_G_2_1",
+    "endNodeId": "N_ACC_H2",
+    "geometry": [
+      {
+        "x": -26,
+        "y": 2.783,
+        "z": 10
+      },
+      {
+        "x": -26.167,
+        "y": 2.813,
+        "z": 9.833
+      },
+      {
+        "x": -26.333,
+        "y": 2.843,
+        "z": 9.667
+      },
+      {
+        "x": -26.5,
+        "y": 2.872,
+        "z": 9.5
+      },
+      {
+        "x": -26.667,
+        "y": 2.897,
+        "z": 9.333
+      },
+      {
+        "x": -26.833,
+        "y": 2.92,
+        "z": 9.167
+      },
+      {
+        "x": -27,
+        "y": 2.942,
+        "z": 9
+      }
+    ],
+    "roadClass": "SERVICE",
+    "laneCount": 1,
+    "widthMeters": 0.42,
+    "distanceMeters": 636,
+    "baseSpeedKmh": 20,
+    "surfaceType": "ASPHALT",
+    "gradient": 0.013,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z3"
+  },
+  {
+    "id": "E_SVC_H3",
+    "name": "H3 Service Road",
+    "startNodeId": "N_NH48_SRIRAMPUR",
+    "endNodeId": "N_ACC_H3",
+    "geometry": [
+      {
+        "x": 18,
+        "y": 6.634,
+        "z": -14
+      },
+      {
+        "x": 17.667,
+        "y": 6.575,
+        "z": -13.833
+      },
+      {
+        "x": 17.333,
+        "y": 6.515,
+        "z": -13.667
+      },
+      {
+        "x": 17,
+        "y": 6.456,
+        "z": -13.5
+      },
+      {
+        "x": 16.667,
+        "y": 6.398,
+        "z": -13.333
+      },
+      {
+        "x": 16.333,
+        "y": 6.342,
+        "z": -13.167
+      },
+      {
+        "x": 16,
+        "y": 6.279,
+        "z": -13
+      }
+    ],
+    "roadClass": "SERVICE",
+    "laneCount": 1,
+    "widthMeters": 0.42,
+    "distanceMeters": 1006,
+    "baseSpeedKmh": 20,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.018,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z2"
+  },
+  {
+    "id": "E_SVC_H4",
+    "name": "H4 Service Road",
+    "startNodeId": "N_Z5_G_2_2",
+    "endNodeId": "N_ACC_H4",
+    "geometry": [
+      {
+        "x": 26,
+        "y": 1.3,
+        "z": 17
+      },
+      {
+        "x": 26.167,
+        "y": 1.3,
+        "z": 17.5
+      },
+      {
+        "x": 26.333,
+        "y": 1.3,
+        "z": 18
+      },
+      {
+        "x": 26.5,
+        "y": 1.3,
+        "z": 18.5
+      },
+      {
+        "x": 26.667,
+        "y": 1.3,
+        "z": 19
+      },
+      {
+        "x": 26.833,
+        "y": 1.312,
+        "z": 19.5
+      },
+      {
+        "x": 27,
+        "y": 1.388,
+        "z": 20
+      }
+    ],
+    "roadClass": "SERVICE",
+    "laneCount": 1,
+    "widthMeters": 0.42,
+    "distanceMeters": 1423,
+    "baseSpeedKmh": 20,
+    "surfaceType": "ASPHALT",
+    "gradient": 0.003,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z5"
+  },
+  {
+    "id": "E_SVC_H5",
+    "name": "H5 Service Road",
+    "startNodeId": "N_NH48_MADHAVPUR",
+    "endNodeId": "N_ACC_H5",
+    "geometry": [
+      {
+        "x": 30,
+        "y": 1.455,
+        "z": 22
+      },
+      {
+        "x": 30.667,
+        "y": 1.431,
+        "z": 22.167
+      },
+      {
+        "x": 31.333,
+        "y": 1.408,
+        "z": 22.333
+      },
+      {
+        "x": 32,
+        "y": 1.373,
+        "z": 22.5
+      },
+      {
+        "x": 32.667,
+        "y": 1.326,
+        "z": 22.667
+      },
+      {
+        "x": 33.333,
+        "y": 1.291,
+        "z": 22.833
+      },
+      {
+        "x": 34,
+        "y": 1.278,
+        "z": 23
+      }
+    ],
+    "roadClass": "SERVICE",
+    "laneCount": 1,
+    "widthMeters": 0.42,
+    "distanceMeters": 1855,
+    "baseSpeedKmh": 20,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.005,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z5"
+  },
+  {
+    "id": "E_SVC_S1",
+    "name": "S1 Service Road",
+    "startNodeId": "N_Z1_PINE",
+    "endNodeId": "N_ACC_S1",
+    "geometry": [
+      {
+        "x": -48,
+        "y": 14.283,
+        "z": -34
+      },
+      {
+        "x": -48.167,
+        "y": 14.451,
+        "z": -34.333
+      },
+      {
+        "x": -48.333,
+        "y": 14.663,
+        "z": -34.667
+      },
+      {
+        "x": -48.5,
+        "y": 14.888,
+        "z": -35
+      },
+      {
+        "x": -48.667,
+        "y": 15.09,
+        "z": -35.333
+      },
+      {
+        "x": -48.833,
+        "y": 15.256,
+        "z": -35.667
+      },
+      {
+        "x": -49,
+        "y": 15.417,
+        "z": -36
+      }
+    ],
+    "roadClass": "SERVICE",
+    "laneCount": 1,
+    "widthMeters": 0.42,
+    "distanceMeters": 1006,
+    "baseSpeedKmh": 20,
+    "surfaceType": "ASPHALT",
+    "gradient": 0.056,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z1"
+  },
+  {
+    "id": "E_SVC_S2",
+    "name": "S2 Service Road",
+    "startNodeId": "N_Z2_YASAVALE",
+    "endNodeId": "N_ACC_S2",
+    "geometry": [
+      {
+        "x": 12,
+        "y": 10.747,
+        "z": -31
+      },
+      {
+        "x": 11.667,
+        "y": 10.945,
+        "z": -29.833
+      },
+      {
+        "x": 11.333,
+        "y": 10.865,
+        "z": -28.667
+      },
+      {
+        "x": 11,
+        "y": 10.337,
+        "z": -27.5
+      },
+      {
+        "x": 10.667,
+        "y": 9.671,
+        "z": -26.333
+      },
+      {
+        "x": 10.333,
+        "y": 9.042,
+        "z": -25.167
+      },
+      {
+        "x": 10,
+        "y": 8.346,
+        "z": -24
+      }
+    ],
+    "roadClass": "SERVICE",
+    "laneCount": 1,
+    "widthMeters": 0.42,
+    "distanceMeters": 3276,
+    "baseSpeedKmh": 20,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.037,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z2"
+  },
+  {
+    "id": "E_SVC_S3",
+    "name": "S3 Service Road",
+    "startNodeId": "N_Z2_RAMANAHALLI",
+    "endNodeId": "N_ACC_S3",
+    "geometry": [
+      {
+        "x": -10,
+        "y": 6.771,
+        "z": -17
+      },
+      {
+        "x": -10.167,
+        "y": 6.873,
+        "z": -17.333
+      },
+      {
+        "x": -10.333,
+        "y": 6.971,
+        "z": -17.667
+      },
+      {
+        "x": -10.5,
+        "y": 7.064,
+        "z": -18
+      },
+      {
+        "x": -10.667,
+        "y": 6.602,
+        "z": -18.333
+      },
+      {
+        "x": -10.833,
+        "y": 6.692,
+        "z": -18.667
+      },
+      {
+        "x": -11,
+        "y": 6.793,
+        "z": -19
+      }
+    ],
+    "roadClass": "SERVICE",
+    "laneCount": 1,
+    "widthMeters": 0.42,
+    "distanceMeters": 1006,
+    "baseSpeedKmh": 20,
+    "surfaceType": "ASPHALT",
+    "gradient": 0.001,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z2"
+  },
+  {
+    "id": "E_SVC_S4",
+    "name": "S4 Service Road",
+    "startNodeId": "N_SH27_VARUNAPUR_C",
+    "endNodeId": "N_ACC_S4",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 2.977,
+        "z": 4
+      },
+      {
+        "x": 0.167,
+        "y": 2.975,
+        "z": 4.333
+      },
+      {
+        "x": 0.333,
+        "y": 2.975,
+        "z": 4.667
+      },
+      {
+        "x": 0.5,
+        "y": 3.079,
+        "z": 5
+      },
+      {
+        "x": 0.667,
+        "y": 3.054,
+        "z": 5.333
+      },
+      {
+        "x": 0.833,
+        "y": 3.025,
+        "z": 5.667
+      },
+      {
+        "x": 1,
+        "y": 2.993,
+        "z": 6
+      }
+    ],
+    "roadClass": "SERVICE",
+    "laneCount": 1,
+    "widthMeters": 0.42,
+    "distanceMeters": 1006,
+    "baseSpeedKmh": 20,
+    "surfaceType": "ASPHALT",
+    "gradient": 0.001,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_SVC_S5",
+    "name": "S5 Service Road",
+    "startNodeId": "N_SH27_GREENFIELD",
+    "endNodeId": "N_ACC_S5",
+    "geometry": [
+      {
+        "x": -30,
+        "y": 2.867,
+        "z": 10
+      },
+      {
+        "x": -30.333,
+        "y": 2.837,
+        "z": 10.333
+      },
+      {
+        "x": -30.667,
+        "y": 2.811,
+        "z": 10.667
+      },
+      {
+        "x": -31,
+        "y": 2.789,
+        "z": 11
+      },
+      {
+        "x": -31.333,
+        "y": 2.761,
+        "z": 11.333
+      },
+      {
+        "x": -31.667,
+        "y": 2.725,
+        "z": 11.667
+      },
+      {
+        "x": -32,
+        "y": 2.684,
+        "z": 12
+      }
+    ],
+    "roadClass": "SERVICE",
+    "laneCount": 1,
+    "widthMeters": 0.42,
+    "distanceMeters": 1273,
+    "baseSpeedKmh": 20,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.007,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z3"
+  },
+  {
+    "id": "E_SVC_S6",
+    "name": "S6 Service Road",
+    "startNodeId": "N_NH48_EAST_URBAN",
+    "endNodeId": "N_ACC_S6",
+    "geometry": [
+      {
+        "x": 22,
+        "y": 2.284,
+        "z": 12
+      },
+      {
+        "x": 22.167,
+        "y": 2.311,
+        "z": 11.667
+      },
+      {
+        "x": 22.333,
+        "y": 2.338,
+        "z": 11.333
+      },
+      {
+        "x": 22.5,
+        "y": 2.368,
+        "z": 11
+      },
+      {
+        "x": 22.667,
+        "y": 2.402,
+        "z": 10.667
+      },
+      {
+        "x": 22.833,
+        "y": 2.437,
+        "z": 10.333
+      },
+      {
+        "x": 23,
+        "y": 2.474,
+        "z": 10
+      }
+    ],
+    "roadClass": "SERVICE",
+    "laneCount": 1,
+    "widthMeters": 0.42,
+    "distanceMeters": 1006,
+    "baseSpeedKmh": 20,
+    "surfaceType": "ASPHALT",
+    "gradient": 0.009,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z5"
+  },
+  {
+    "id": "E_SVC_S7",
+    "name": "S7 Service Road",
+    "startNodeId": "N_NH48_MADHAVPUR",
+    "endNodeId": "N_ACC_S7",
+    "geometry": [
+      {
+        "x": 30,
+        "y": 1.455,
+        "z": 22
+      },
+      {
+        "x": 30.333,
+        "y": 1.41,
+        "z": 22.667
+      },
+      {
+        "x": 30.667,
+        "y": 1.352,
+        "z": 23.333
+      },
+      {
+        "x": 31,
+        "y": 1.278,
+        "z": 24
+      },
+      {
+        "x": 31.333,
+        "y": 1.212,
+        "z": 24.667
+      },
+      {
+        "x": 31.667,
+        "y": 1.202,
+        "z": 25.333
+      },
+      {
+        "x": 32,
+        "y": 1.154,
+        "z": 26
+      }
+    ],
+    "roadClass": "SERVICE",
+    "laneCount": 1,
+    "widthMeters": 0.42,
+    "distanceMeters": 2012,
+    "baseSpeedKmh": 20,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.007,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z5"
+  },
+  {
+    "id": "E_SVC_W1",
+    "name": "W1 Service Road",
+    "startNodeId": "N_SH27_GREENFIELD",
+    "endNodeId": "N_ACC_W1",
+    "geometry": [
+      {
+        "x": -30,
+        "y": 2.867,
+        "z": 10
+      },
+      {
+        "x": -29.833,
+        "y": 2.824,
+        "z": 10.333
+      },
+      {
+        "x": -29.667,
+        "y": 2.779,
+        "z": 10.667
+      },
+      {
+        "x": -29.5,
+        "y": 2.734,
+        "z": 11
+      },
+      {
+        "x": -29.333,
+        "y": 2.688,
+        "z": 11.333
+      },
+      {
+        "x": -29.167,
+        "y": 2.639,
+        "z": 11.667
+      },
+      {
+        "x": -29,
+        "y": 2.589,
+        "z": 12
+      }
+    ],
+    "roadClass": "SERVICE",
+    "laneCount": 1,
+    "widthMeters": 0.42,
+    "distanceMeters": 1006,
+    "baseSpeedKmh": 20,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.014,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z3"
+  },
+  {
+    "id": "E_SVC_W2",
+    "name": "W2 Service Road",
+    "startNodeId": "N_Z4_SOUTH_DEPOT",
+    "endNodeId": "N_ACC_W2",
+    "geometry": [
+      {
+        "x": -2,
+        "y": 0.817,
+        "z": 31
+      },
+      {
+        "x": -2,
+        "y": 0.83,
+        "z": 30.833
+      },
+      {
+        "x": -2,
+        "y": 0.842,
+        "z": 30.667
+      },
+      {
+        "x": -2,
+        "y": 0.855,
+        "z": 30.5
+      },
+      {
+        "x": -2,
+        "y": 0.867,
+        "z": 30.333
+      },
+      {
+        "x": -2,
+        "y": 0.869,
+        "z": 30.167
+      },
+      {
+        "x": -2,
+        "y": 0.869,
+        "z": 30
+      }
+    ],
+    "roadClass": "SERVICE",
+    "laneCount": 1,
+    "widthMeters": 0.42,
+    "distanceMeters": 450,
+    "baseSpeedKmh": 20,
+    "surfaceType": "ASPHALT",
+    "gradient": 0.006,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_SVC_W3",
+    "name": "W3 Service Road",
+    "startNodeId": "N_NH48_EAST_JCT",
+    "endNodeId": "N_ACC_W3",
+    "geometry": [
+      {
+        "x": 20,
+        "y": 3.351,
+        "z": 2
+      },
+      {
+        "x": 20.167,
+        "y": 3.326,
+        "z": 2.167
+      },
+      {
+        "x": 20.333,
+        "y": 3.299,
+        "z": 2.333
+      },
+      {
+        "x": 20.5,
+        "y": 3.27,
+        "z": 2.5
+      },
+      {
+        "x": 20.667,
+        "y": 3.239,
+        "z": 2.667
+      },
+      {
+        "x": 20.833,
+        "y": 3.208,
+        "z": 2.833
+      },
+      {
+        "x": 21,
+        "y": 3.177,
+        "z": 3
+      }
+    ],
+    "roadClass": "SERVICE",
+    "laneCount": 1,
+    "widthMeters": 0.42,
+    "distanceMeters": 636,
+    "baseSpeedKmh": 20,
+    "surfaceType": "ASPHALT",
+    "gradient": -0.014,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z5"
+  },
+  {
+    "id": "E_SVC_EOC_1",
+    "name": "EOC_1 Service Road",
+    "startNodeId": "N_Z4_G_1_1",
+    "endNodeId": "N_ACC_EOC_1",
+    "geometry": [
+      {
+        "x": -5,
+        "y": 3.095,
+        "z": 4
+      },
+      {
+        "x": -5,
+        "y": 3.117,
+        "z": 3.833
+      },
+      {
+        "x": -5,
+        "y": 3.138,
+        "z": 3.667
+      },
+      {
+        "x": -5,
+        "y": 3.158,
+        "z": 3.5
+      },
+      {
+        "x": -5,
+        "y": 3.177,
+        "z": 3.333
+      },
+      {
+        "x": -5,
+        "y": 3.194,
+        "z": 3.167
+      },
+      {
+        "x": -5,
+        "y": 3.211,
+        "z": 3
+      }
+    ],
+    "roadClass": "SERVICE",
+    "laneCount": 1,
+    "widthMeters": 0.42,
+    "distanceMeters": 450,
+    "baseSpeedKmh": 20,
+    "surfaceType": "ASPHALT",
+    "gradient": 0.013,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_SVC_FRS_1",
+    "name": "FRS_1 Service Road",
+    "startNodeId": "N_SH27_VARUNAPUR_C",
+    "endNodeId": "N_ACC_FRS_1",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 2.977,
+        "z": 4
+      },
+      {
+        "x": 0.333,
+        "y": 3.013,
+        "z": 4
+      },
+      {
+        "x": 0.667,
+        "y": 3.049,
+        "z": 4
+      },
+      {
+        "x": 1,
+        "y": 3.08,
+        "z": 4
+      },
+      {
+        "x": 1.333,
+        "y": 3.099,
+        "z": 4
+      },
+      {
+        "x": 1.667,
+        "y": 3.108,
+        "z": 4
+      },
+      {
+        "x": 2,
+        "y": 3.114,
+        "z": 4
+      }
+    ],
+    "roadClass": "SERVICE",
+    "laneCount": 1,
+    "widthMeters": 0.42,
+    "distanceMeters": 900,
+    "baseSpeedKmh": 20,
+    "surfaceType": "ASPHALT",
+    "gradient": 0.008,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z4"
+  },
+  {
+    "id": "E_SVC_DAM_1",
+    "name": "DAM_1 Service Road",
+    "startNodeId": "N_Z1_DAM",
+    "endNodeId": "N_ACC_DAM_1",
+    "geometry": [
+      {
+        "x": 2,
+        "y": 7.797,
+        "z": -26
+      },
+      {
+        "x": 2,
+        "y": 7.849,
+        "z": -26.333
+      },
+      {
+        "x": 2,
+        "y": 7.902,
+        "z": -26.667
+      },
+      {
+        "x": 2,
+        "y": 7.958,
+        "z": -27
+      },
+      {
+        "x": 2,
+        "y": 8.016,
+        "z": -27.333
+      },
+      {
+        "x": 2,
+        "y": 8.081,
+        "z": -27.667
+      },
+      {
+        "x": 2,
+        "y": 8.2,
+        "z": -28
+      }
+    ],
+    "roadClass": "SERVICE",
+    "laneCount": 1,
+    "widthMeters": 0.42,
+    "distanceMeters": 900,
+    "baseSpeedKmh": 20,
+    "surfaceType": "ASPHALT",
+    "gradient": 0.022,
+    "oneWay": false,
+    "status": "OPEN",
+    "floodDepth": 0,
+    "zoneId": "Z2"
+  }
+]

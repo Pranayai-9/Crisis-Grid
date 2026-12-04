@@ -1,0 +1,383 @@
+{
+  "facilities": [
+    {
+      "id": "H1",
+      "type": "HOSPITAL",
+      "name": "H1 Central Hospital (Varunapur)",
+      "zoneId": "Z4",
+      "subZoneId": "zone-c",
+      "position": [
+        -6,
+        3.132,
+        5
+      ],
+      "nearestRoadNodeId": "N_SH27_VARUNAPUR_W",
+      "capacity": 450,
+      "status": "OPERATIONAL",
+      "floodElevationThreshold": 4.532
+    },
+    {
+      "id": "H2",
+      "type": "HOSPITAL",
+      "name": "H2 West Urban Hospital (Greenfield)",
+      "zoneId": "Z3",
+      "subZoneId": "zone-b",
+      "position": [
+        -27,
+        2.942,
+        9
+      ],
+      "nearestRoadNodeId": "N_SH27_GREENFIELD",
+      "capacity": 280,
+      "status": "OPERATIONAL",
+      "floodElevationThreshold": 4.442
+    },
+    {
+      "id": "H3",
+      "type": "HOSPITAL",
+      "name": "H3 Srirampur Rural Health Center",
+      "zoneId": "Z2",
+      "subZoneId": "zone-h",
+      "position": [
+        16,
+        6.279,
+        -13
+      ],
+      "nearestRoadNodeId": "N_NH48_SRIRAMPUR",
+      "capacity": 120,
+      "status": "OPERATIONAL",
+      "floodElevationThreshold": 7.579
+    },
+    {
+      "id": "H4",
+      "type": "HOSPITAL",
+      "name": "H4 East-Coastal Clinic",
+      "zoneId": "Z5",
+      "subZoneId": "zone-e",
+      "position": [
+        27,
+        1.388,
+        20
+      ],
+      "nearestRoadNodeId": "N_NH48_MADHAVPUR",
+      "capacity": 140,
+      "status": "OPERATIONAL",
+      "floodElevationThreshold": 2.488
+    },
+    {
+      "id": "H5",
+      "type": "HOSPITAL",
+      "name": "H5 Madhavpur Coastal Hospital",
+      "zoneId": "Z5",
+      "subZoneId": "zone-e",
+      "position": [
+        34,
+        1.278,
+        23
+      ],
+      "nearestRoadNodeId": "N_NH48_MADHAVPUR",
+      "capacity": 220,
+      "status": "OPERATIONAL",
+      "floodElevationThreshold": 2.378
+    },
+    {
+      "id": "S1",
+      "type": "SHELTER",
+      "name": "S1 Pine Valley Highland Shelter",
+      "zoneId": "Z1",
+      "subZoneId": "zone-a",
+      "position": [
+        -49,
+        15.417,
+        -36
+      ],
+      "nearestRoadNodeId": "N_Z1_PINE",
+      "capacity": 600,
+      "status": "OPERATIONAL",
+      "floodElevationThreshold": 17.917
+    },
+    {
+      "id": "S2",
+      "type": "SHELTER",
+      "name": "S2 Upper Dam Foothills Shelter",
+      "zoneId": "Z2",
+      "subZoneId": "zone-h",
+      "position": [
+        10,
+        8.346,
+        -24
+      ],
+      "nearestRoadNodeId": "N_Z2_YASAVALE",
+      "capacity": 750,
+      "status": "OPERATIONAL",
+      "floodElevationThreshold": 10.346
+    },
+    {
+      "id": "S3",
+      "type": "SHELTER",
+      "name": "S3 Ramanahalli Community Shelter",
+      "zoneId": "Z2",
+      "subZoneId": "zone-h",
+      "position": [
+        -11,
+        6.793,
+        -19
+      ],
+      "nearestRoadNodeId": "N_Z2_RAMANAHALLI",
+      "capacity": 800,
+      "status": "OPERATIONAL",
+      "floodElevationThreshold": 8.393
+    },
+    {
+      "id": "S4",
+      "type": "SHELTER",
+      "name": "S4 Central Urban Shelter (Stadium)",
+      "zoneId": "Z4",
+      "subZoneId": "zone-c",
+      "position": [
+        1,
+        2.993,
+        6
+      ],
+      "nearestRoadNodeId": "N_SH27_VARUNAPUR_C",
+      "capacity": 1800,
+      "status": "OPERATIONAL",
+      "floodElevationThreshold": 4.193
+    },
+    {
+      "id": "S5",
+      "type": "SHELTER",
+      "name": "S5 West Urban Greenfield Shelter",
+      "zoneId": "Z3",
+      "subZoneId": "zone-b",
+      "position": [
+        -32,
+        2.684,
+        12
+      ],
+      "nearestRoadNodeId": "N_SH27_GREENFIELD",
+      "capacity": 1200,
+      "status": "OPERATIONAL",
+      "floodElevationThreshold": 4.084
+    },
+    {
+      "id": "S6",
+      "type": "SHELTER",
+      "name": "S6 East Urban Mid Shelter",
+      "zoneId": "Z5",
+      "subZoneId": "zone-e",
+      "position": [
+        23,
+        2.474,
+        10
+      ],
+      "nearestRoadNodeId": "N_NH48_EAST_URBAN",
+      "capacity": 1100,
+      "status": "OPERATIONAL",
+      "floodElevationThreshold": 3.674
+    },
+    {
+      "id": "S7",
+      "type": "SHELTER",
+      "name": "S7 Madhavpur South Shelter",
+      "zoneId": "Z5",
+      "subZoneId": "zone-e",
+      "position": [
+        32,
+        1.154,
+        26
+      ],
+      "nearestRoadNodeId": "N_NH48_MADHAVPUR",
+      "capacity": 950,
+      "status": "OPERATIONAL",
+      "floodElevationThreshold": 2.154
+    },
+    {
+      "id": "W1",
+      "type": "WAREHOUSE",
+      "name": "W1 West Supply Hub (Greenfield)",
+      "zoneId": "Z3",
+      "subZoneId": "zone-b",
+      "position": [
+        -29,
+        2.589,
+        12
+      ],
+      "nearestRoadNodeId": "N_SH27_GREENFIELD",
+      "capacity": 5000,
+      "status": "OPERATIONAL",
+      "floodElevationThreshold": 3.989
+    },
+    {
+      "id": "W2",
+      "type": "WAREHOUSE",
+      "name": "W2 South Floodplain Resource Depot",
+      "zoneId": "Z4",
+      "subZoneId": "zone-c",
+      "position": [
+        -2,
+        0.869,
+        30
+      ],
+      "nearestRoadNodeId": "N_Z4_SOUTH_DEPOT",
+      "capacity": 4500,
+      "status": "OPERATIONAL",
+      "floodElevationThreshold": 1.869
+    },
+    {
+      "id": "W3",
+      "type": "WAREHOUSE",
+      "name": "W3 East Logistics Hub (NH-48)",
+      "zoneId": "Z5",
+      "subZoneId": "zone-e",
+      "position": [
+        21,
+        3.177,
+        3
+      ],
+      "nearestRoadNodeId": "N_NH48_EAST_JCT",
+      "capacity": 5200,
+      "status": "OPERATIONAL",
+      "floodElevationThreshold": 4.477
+    },
+    {
+      "id": "EOC_1",
+      "type": "EOC",
+      "name": "District Emergency Operations Centre",
+      "zoneId": "Z4",
+      "subZoneId": "zone-c",
+      "position": [
+        -5,
+        3.211,
+        3
+      ],
+      "nearestRoadNodeId": "N_SH27_VARUNAPUR_C",
+      "capacity": 120,
+      "status": "OPERATIONAL",
+      "floodElevationThreshold": 5.011
+    },
+    {
+      "id": "FRS_1",
+      "type": "FIRE_STATION",
+      "name": "Central Fire & Rescue Station",
+      "zoneId": "Z4",
+      "subZoneId": "zone-c",
+      "position": [
+        2,
+        3.114,
+        4
+      ],
+      "nearestRoadNodeId": "N_SH27_VARUNAPUR_C",
+      "capacity": 85,
+      "status": "OPERATIONAL",
+      "floodElevationThreshold": 4.614
+    },
+    {
+      "id": "DAM_1",
+      "type": "DAM",
+      "name": "Varuna Dam",
+      "zoneId": "Z1",
+      "subZoneId": "zone-a",
+      "position": [
+        2,
+        8.2,
+        -28
+      ],
+      "nearestRoadNodeId": "N_Z1_DAM",
+      "capacity": 100,
+      "status": "OPERATIONAL",
+      "floodElevationThreshold": 12.7
+    },
+    {
+      "id": "RES_1",
+      "type": "RESERVOIR",
+      "name": "Varuna Reservoir",
+      "zoneId": "Z1",
+      "subZoneId": "zone-a",
+      "position": [
+        2,
+        10.2,
+        -38.5
+      ],
+      "nearestRoadNodeId": "N_Z1_DAM",
+      "capacity": 100,
+      "status": "OPERATIONAL",
+      "floodElevationThreshold": 13.7
+    },
+    {
+      "id": "WETLAND_COAST_1",
+      "type": "WETLAND_COAST",
+      "name": "Varuna Wetlands & Estuary",
+      "zoneId": "Z5",
+      "subZoneId": "zone-e",
+      "position": [
+        16,
+        0.214,
+        40
+      ],
+      "nearestRoadNodeId": "N_Z5_SUNDARPUR",
+      "capacity": 1,
+      "status": "OPERATIONAL",
+      "floodElevationThreshold": 0.514
+    }
+  ],
+  "bridges": [
+    {
+      "id": "B1",
+      "type": "BRIDGE",
+      "name": "Bridge B1 (Upper River Crossing)",
+      "edgeId": "E_UPPER_B1",
+      "zoneId": "Z2",
+      "subZoneId": "zone-h",
+      "position": [
+        4.96,
+        6.884,
+        -15.397
+      ],
+      "width": 3.89,
+      "angleRad": 0.1067,
+      "nearestRoadNodeId": "N_Z2_RAMANAHALLI",
+      "floodThresholdY": 7.834,
+      "isPassable": true,
+      "status": "OPERATIONAL"
+    },
+    {
+      "id": "B2",
+      "type": "BRIDGE",
+      "name": "Bridge B2 (Central-East SH-27 Crossing)",
+      "edgeId": "E_SH27_B2",
+      "zoneId": "Z4",
+      "subZoneId": "zone-c",
+      "position": [
+        6.869,
+        3.669,
+        10.434
+      ],
+      "width": 4.71,
+      "angleRad": 0.4636,
+      "nearestRoadNodeId": "N_SH27_VARUNAPUR_E",
+      "floodThresholdY": 4.369,
+      "isPassable": true,
+      "status": "OPERATIONAL"
+    },
+    {
+      "id": "B3",
+      "type": "BRIDGE",
+      "name": "Bridge B3 (Southern Floodplain Crossing)",
+      "edgeId": "E_SOUTH_B3",
+      "zoneId": "Z4",
+      "subZoneId": "zone-c",
+      "position": [
+        0.515,
+        1.391,
+        31.699
+      ],
+      "width": 5.64,
+      "angleRad": 0.2709,
+      "nearestRoadNodeId": "N_Z4_SOUTH_DEPOT",
+      "floodThresholdY": 1.891,
+      "isPassable": true,
+      "status": "OPERATIONAL"
+    }
+  ]
+}
