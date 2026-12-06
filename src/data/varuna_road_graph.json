@@ -12,7 +12,7 @@
     },
     {
       "id": "N_NH48_YASAVALE",
-      "name": "NH-48 Yasavale Junction",
+      "name": "NH-48 Talavadi Junction",
       "x": 20,
       "z": -30,
       "corridor": "NH-48",
@@ -182,7 +182,7 @@
     },
     {
       "id": "N_Z2_YASAVALE",
-      "name": "Yasavale Link",
+      "name": "Talavadi Link",
       "x": 12,
       "z": -31,
       "corridor": "FEEDER",

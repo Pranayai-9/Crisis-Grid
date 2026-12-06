@@ -8,10 +8,12 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.api import (
+    chennai_routes,
     dispatch_routes,
     experiment_routes,
     risk_routes,
     simulation_routes,
+    tactical_routes,
 )
 from backend.core.configuration import SETTINGS
 from backend.core.logging import configure_logging
@@ -37,6 +39,8 @@ app.include_router(simulation_routes.router)
 app.include_router(risk_routes.router)
 app.include_router(dispatch_routes.router)
 app.include_router(experiment_routes.router)
+app.include_router(tactical_routes.router)
+app.include_router(chennai_routes.router)
 
 
 @app.get("/health", tags=["System"])

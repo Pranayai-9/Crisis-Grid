@@ -18,7 +18,8 @@ import {
   Info,
   ChevronLeft,
   ChevronRight,
-  Globe
+  Globe,
+  MapPin
 } from 'lucide-react';
 
 interface NavItem {
@@ -57,6 +58,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   const navGroups: NavGroup[] = [
     {
+      category: 'REAL-WORLD CITY PILOTS',
+      items: [
+        {
+          id: 'chennai',
+          label: 'Chennai, India (Pilot)',
+          icon: MapPin,
+          badge: 'REAL',
+          badgeVariant: 'info'
+        }
+      ]
+    },
+    {
       category: 'OPERATIONAL',
       items: [
         { id: 'overview', label: 'Command Centre', icon: LayoutDashboard },
@@ -94,6 +107,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       category: 'GEOSPATIAL',
       items: [
         { id: 'twin', label: '3D Digital Twin', icon: Globe, badge: '3D', badgeVariant: 'info' },
+        { id: 'zonal', label: 'Zonal Maps & Brief Box', icon: Navigation, badge: 'HITL', badgeVariant: 'warn' },
         { id: 'architecture', label: 'Infrastructure Networks', icon: Cpu },
         {
           id: 'routes',

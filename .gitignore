@@ -15,3 +15,6 @@ __pycache__/
 .ruff_cache/
 .venv/
 venv/
+
+# Large raw GIS downloads (reproducible via scripts/extract_chennai_datasets.py)
+data/chennai/raw/

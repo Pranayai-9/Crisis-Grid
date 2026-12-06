@@ -6,6 +6,7 @@ import settlementsData from '../../data/varuna_settlements.json';
 import { BuildingAsset } from '../network/types';
 import { InspectedEntity } from '../../components/twin/twinTypes';
 import { ZoomLodLevel } from './DetailedRoadLayer';
+import { sampleHydroAt } from '../../spatial/hydroGrid';
 
 export const INFRA_BUILDINGS: BuildingAsset[] = buildingsRaw as BuildingAsset[];
 
@@ -14,16 +15,18 @@ interface BuildingFootprintsLayerProps {
   showLabels?: boolean;
   zoomLod: ZoomLodLevel;
   floodStageOffsetY: number;
+  hydroField?: Float32Array | null;
+  depthFilterRangeM?: [number, number];
   onSelectEntity: (entity: InspectedEntity) => void;
 }
 
 const TYPE_COLORS: Record<string, string> = {
-  RESIDENTIAL: '#CBD5E1',
-  COMMERCIAL: '#93C5FD',
-  INDUSTRIAL: '#FDBA74',
-  ADMINISTRATIVE: '#67E8F9',
-  HEALTHCARE: '#FCA5A5',
-  EDUCATIONAL: '#86EFAC'
+  RESIDENTIAL: '#64748B',
+  COMMERCIAL: '#475569',
+  INDUSTRIAL: '#9A6B42',
+  ADMINISTRATIVE: '#3B6E8C',
+  HEALTHCARE: '#944C5C',
+  EDUCATIONAL: '#3E6B5C'
 };
 
 export const BuildingFootprintsLayer: React.FC<BuildingFootprintsLayerProps> = ({
@@ -31,21 +34,38 @@ export const BuildingFootprintsLayer: React.FC<BuildingFootprintsLayerProps> = (
   showLabels = true,
   zoomLod,
   floodStageOffsetY,
+  hydroField = null,
+  depthFilterRangeM = [0, 3.0],
   onSelectEntity
 }) => {
   const meshRef = useRef<THREE.InstancedMesh>(null);
   const floodplainWaterY = Math.max(0.15, 0.28 + floodStageOffsetY * 0.85);
+  const isFilterActive = depthFilterRangeM[0] > 0.05 || depthFilterRangeM[1] < 2.95;
 
   const buildingRenderData = useMemo(() => {
     return INFRA_BUILDINGS.map((b) => {
       const h = Math.max(0.45, b.heightMeters * 0.22);
-      const isInundated = b.center[2] > 10 && b.center[1] <= floodplainWaterY + 0.2;
-      const color = new THREE.Color(
-        isInundated ? '#F43F5E' : TYPE_COLORS[b.buildingType] ?? '#CBD5E1'
-      );
-      return { b, h, isInundated, color };
+      const sample = hydroField ? sampleHydroAt(hydroField, b.center[0], b.center[2]) : null;
+      const depthM = sample
+        ? sample.depthM
+        : b.center[2] > 10 && b.center[1] <= floodplainWaterY + 0.2
+        ? 0.45
+        : 0;
+      const isInundated = depthM >= 0.15;
+
+      let hex = TYPE_COLORS[b.buildingType] ?? '#64748B';
+      if (depthM >= 0.60) hex = '#D946EF';
+      else if (depthM >= 0.30) hex = '#F43F5E';
+      else if (depthM >= 0.15) hex = '#F59E0B';
+
+      const color = new THREE.Color(hex);
+      if (isFilterActive && (depthM < depthFilterRangeM[0] || depthM > depthFilterRangeM[1])) {
+        color.multiplyScalar(0.22);
+      }
+
+      return { b, h, depthM, isInundated, color };
     });
-  }, [floodplainWaterY]);
+  }, [floodplainWaterY, hydroField, depthFilterRangeM, isFilterActive]);
 
   useLayoutEffect(() => {
     if (!meshRef.current) return;

@@ -105,14 +105,14 @@ export const DetailedRoadLayer: React.FC<DetailedRoadLayerProps> = ({
         if (showAccessibilityColors) {
           color =
             status === 'BLOCKED'
-              ? '#EF4444'
+              ? '#CD0D0D'
               : status === 'AT_RISK'
-              ? '#F59E0B'
+              ? '#92400E'
               : edge.roadClass === 'HIGHWAY'
-              ? '#475569'
+              ? '#1E5E3E'
               : edge.roadClass === 'STATE_HIGHWAY'
-              ? '#3B4A5E'
-              : '#22C55E';
+              ? '#1F6B47'
+              : '#24A850';
         } else {
           color =
             edge.roadClass === 'HIGHWAY'
@@ -125,8 +125,10 @@ export const DetailedRoadLayer: React.FC<DetailedRoadLayerProps> = ({
         const markingColor =
           status === 'BLOCKED'
             ? '#FCA5A5'
+            : status === 'AT_RISK'
+            ? '#F6B622'
             : edge.roadClass === 'HIGHWAY'
-            ? '#FBBF24'
+            ? '#86EFAC'
             : '#E2E8F0';
 
         const startNode = nodeMap.get(edge.startNodeId);
@@ -161,6 +163,9 @@ export const DetailedRoadLayer: React.FC<DetailedRoadLayerProps> = ({
                 roughness={0.85}
                 metalness={0.08}
                 side={THREE.DoubleSide}
+                polygonOffset
+                polygonOffsetFactor={-1}
+                polygonOffsetUnits={-4}
               />
             </mesh>
 

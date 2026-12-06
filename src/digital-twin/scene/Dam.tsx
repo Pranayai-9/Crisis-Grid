@@ -26,11 +26,38 @@ export const Dam: React.FC<DamProps> = ({
   onSelectEntity
 }) => {
   const plumeMatRef = useRef<THREE.MeshStandardMaterial>(null);
+  const sprayRef = useRef<THREE.InstancedMesh>(null);
+  const dummy = React.useMemo(() => new THREE.Object3D(), []);
+  const sprayCount = 48;
 
   useFrame(({ clock }) => {
+    const t = clock.getElapsedTime();
     if (plumeMatRef.current) {
       const flowSpeed = 2.0 + (damReleaseCusecs / 85000) * 6.0;
-      plumeMatRef.current.emissiveIntensity = 0.45 + Math.sin(clock.getElapsedTime() * flowSpeed) * 0.15;
+      plumeMatRef.current.emissiveIntensity = 0.45 + Math.sin(t * flowSpeed) * 0.15;
+    }
+    if (sprayRef.current && damReleaseCusecs > 0) {
+      const activeCount = Math.max(8, Math.round((damGatesOpen / 6) * sprayCount));
+      const speed = 1.6 + (damReleaseCusecs / 60000) * 2.4;
+      for (let i = 0; i < sprayCount; i++) {
+        if (i >= activeCount) {
+          dummy.scale.set(0, 0, 0);
+          dummy.updateMatrix();
+          sprayRef.current.setMatrixAt(i, dummy.matrix);
+          continue;
+        }
+        const phase = ((t * speed + i * 0.17) % 1.0);
+        const gateSpread = ((i % Math.max(1, damGatesOpen)) - (Math.max(1, damGatesOpen) - 1) * 0.5) * 1.15;
+        const px = gateSpread + Math.sin(i * 3.1 + t * 4.0) * 0.28;
+        const pz = 1.15 + phase * (3.2 + (damReleaseCusecs / 80000) * 2.5);
+        const py = 0.35 - phase * 1.35 + Math.sin(phase * Math.PI) * 0.45;
+        const s = (1.0 - phase * 0.45) * (0.18 + (damReleaseCusecs / 100000) * 0.16);
+        dummy.position.set(px, py, pz);
+        dummy.scale.set(s, s * 0.75, s * 1.4);
+        dummy.updateMatrix();
+        sprayRef.current.setMatrixAt(i, dummy.matrix);
+      }
+      sprayRef.current.instanceMatrix.needsUpdate = true;
     }
   });
 
@@ -95,19 +122,26 @@ export const Dam: React.FC<DamProps> = ({
         );
       })}
 
-      {/* Animated Spillway Water Plume */}
+      {/* Animated Spillway Water Plume & Spray Particles */}
       {damReleaseCusecs > 0 && (
-        <mesh position={[0, -0.55, 1.9 + spillwayRatio * 1.4]} rotation={[-0.38, 0, 0]}>
-          <boxGeometry args={[4.6 + spillwayRatio * 2.8, 0.4, 2.4 + spillwayRatio * 3.2]} />
-          <meshStandardMaterial
-            ref={plumeMatRef}
-            color="#BAE6FD"
-            emissive="#38BDF8"
-            emissiveIntensity={0.5}
-            transparent
-            opacity={0.78 + spillwayRatio * 0.18}
-          />
-        </mesh>
+        <group>
+          <mesh position={[0, -0.55, 1.9 + spillwayRatio * 1.2]} rotation={[-0.42, 0, 0]}>
+            <boxGeometry args={[4.2 + spillwayRatio * 2.6, 0.25, 2.2 + spillwayRatio * 2.8]} />
+            <meshStandardMaterial
+              ref={plumeMatRef}
+              color="#7dd3fc"
+              emissive="#0284c7"
+              emissiveIntensity={0.45}
+              transparent
+              opacity={0.72 + spillwayRatio * 0.2}
+              depthWrite={false}
+            />
+          </mesh>
+          <instancedMesh ref={sprayRef} args={[undefined, undefined, sprayCount]}>
+            <icosahedronGeometry args={[1, 0]} />
+            <meshBasicMaterial color="#e0f2fe" transparent opacity={0.78} depthWrite={false} />
+          </instancedMesh>
+        </group>
       )}
 
       {showLabels && (

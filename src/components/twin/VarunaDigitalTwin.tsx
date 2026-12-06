@@ -1,14 +1,33 @@
-import React, { useState, useRef, useEffect, useMemo } from 'react';
+import React, { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
-import { Layers, Camera, Maximize2, Minimize2, X, Route, MapPin, AlertOctagon } from 'lucide-react';
+import {
+  Layers,
+  Camera,
+  Maximize2,
+  Minimize2,
+  X,
+  Route,
+  MapPin,
+  AlertOctagon,
+  Eye,
+  GitBranch,
+  Waves,
+  Navigation,
+  Contrast
+} from 'lucide-react';
 import { useSimulation } from '../../context/SimulationContext';
 import { formatSimTime, TWIN_SCENARIOS } from '../../simulation/stepSimulation';
 import settlementsData from '../../data/varuna_settlements.json';
 import { DistrictScene } from '../../digital-twin/scene/DistrictScene';
 import { ZoomLodLevel } from '../../digital-twin/scene/DetailedRoadLayer';
+import { DeclutteredLabelOverlay, ProjectedLabel } from '../../digital-twin/scene/LabelManager';
+import { Minimap2D } from '../../digital-twin/scene/Minimap2D';
+import { computeHydroField, sampleHydroAt } from '../../spatial/hydroGrid';
+import { getElevation } from '../../spatial/elevation';
+import { WORLD_CONFIG } from '../../spatial/worldConfig';
 import {
   INFRA_ROAD_EDGES,
   INFRA_ROAD_NODES,
@@ -103,7 +122,8 @@ export const VarunaDigitalTwin: React.FC = () => {
     nh27Blocked,
     hydrologicalTelemetry,
     twinSimState,
-    updateRoadStatus
+    updateRoadStatus,
+    setActiveTab
   } = useSimulation();
 
   const [layers, setLayers] = useState<TwinLayerVisibility>({
@@ -140,6 +160,36 @@ export const VarunaDigitalTwin: React.FC = () => {
   >({});
   const [manualFailedBridges, setManualFailedBridges] = useState<Set<string>>(() => new Set());
 
+  // Advanced 4D GIS & Hydrodynamic State
+  const [xrayDrainageMode, setXrayDrainageMode] = useState(false);
+  const [showCascadeArcs, setShowCascadeArcs] = useState(false);
+  const [showArrivalIsochrones, setShowArrivalIsochrones] = useState(false);
+  const [showVelocityArrows, setShowVelocityArrows] = useState(true);
+  const [cvdSafeMode, setCvdSafeMode] = useState(false);
+  const [coastalTideSurgeM, setCoastalTideSurgeM] = useState(0.6);
+  const [depthFilterMinM, setDepthFilterMinM] = useState(0.0);
+  const [projectedLabels, setProjectedLabels] = useState<ProjectedLabel[]>([]);
+  const [hoverPoint, setHoverPoint] = useState<{ x: number; y: number; z: number } | null>(null);
+  const [cameraTarget, setCameraTarget] = useState<{ x: number; z: number }>({ x: 0, z: 2 });
+  const [hydroField, setHydroField] = useState<Float32Array | null>(() =>
+    computeHydroField({
+      damReleaseCusecs: 38000,
+      damGatesOpen: 2,
+      reservoirStoragePct: 91,
+      rainfallMmHr: 65,
+      coastalTideSurgeM: 0.6,
+      drainageEffectiveness: 60,
+      floodStageOffsetY: 0.4,
+      forecastStepMin: 45
+    })
+  );
+  const workerRef = useRef<Worker | null>(null);
+  const requestIdRef = useRef(0);
+
+  const handleProjectedLabels = useCallback((items: ProjectedLabel[]) => {
+    setProjectedLabels(items);
+  }, []);
+
   const toggleLayer = (key: keyof TwinLayerVisibility) =>
     setLayers((prev) => ({ ...prev, [key]: !prev[key] }));
 
@@ -175,6 +225,65 @@ export const VarunaDigitalTwin: React.FC = () => {
   const damReleaseCusecs = Math.round((twinSimState.damRelease / 100) * 85000);
   const activeScenario =
     TWIN_SCENARIOS.find((s) => s.id === twinSimState.scenarioId) ?? TWIN_SCENARIOS[0];
+
+  // Off-thread Web Worker hydrodynamic simulation
+  useEffect(() => {
+    try {
+      const w = new Worker(new URL('../../workers/hydroSim.worker.ts', import.meta.url), {
+        type: 'module'
+      });
+      w.onmessage = (e: MessageEvent<{ type: string; field: Float32Array }>) => {
+        if (e.data?.type === 'HYDRO_FRAME' && e.data.field) {
+          setHydroField(e.data.field);
+        }
+      };
+      workerRef.current = w;
+      return () => {
+        w.terminate();
+        workerRef.current = null;
+      };
+    } catch {
+      return undefined;
+    }
+  }, []);
+
+  useEffect(() => {
+    const params = {
+      damReleaseCusecs,
+      damGatesOpen: hydrologicalTelemetry.damGatesOpen,
+      reservoirStoragePct: twinSimState.reservoirLevel,
+      rainfallMmHr: twinSimState.rainfallIntensity,
+      coastalTideSurgeM,
+      drainageEffectiveness: twinSimState.drainageEffectiveness,
+      floodStageOffsetY,
+      forecastStepMin: Math.round((twinSimState.simulationTime ?? 0) * 60)
+    };
+    if (workerRef.current) {
+      requestIdRef.current += 1;
+      workerRef.current.postMessage({ type: 'STEP', params, requestId: requestIdRef.current });
+    } else {
+      setHydroField(computeHydroField(params));
+    }
+  }, [
+    damReleaseCusecs,
+    hydrologicalTelemetry.damGatesOpen,
+    twinSimState.reservoirLevel,
+    twinSimState.rainfallIntensity,
+    coastalTideSurgeM,
+    twinSimState.drainageEffectiveness,
+    floodStageOffsetY,
+    twinSimState.simulationTime
+  ]);
+
+  // Hover probe readout
+  const hoverProbe = useMemo(() => {
+    if (!hoverPoint) return null;
+    const elevM = Math.round(getElevation(hoverPoint.x, hoverPoint.z) * WORLD_CONFIG.METERS_PER_Y_UNIT);
+    const hydro = sampleHydroAt(hydroField, hoverPoint.x, hoverPoint.z);
+    const rfil =
+      hydro.depthM >= 0.50 ? 'RFIL 4 (BLOCKED)' : hydro.depthM >= 0.30 ? 'RFIL 3 (CAUTION)' : hydro.depthM >= 0.15 ? 'RFIL 2 (SLOW)' : 'RFIL 1 (OPEN)';
+    return { elevM, depthM: hydro.depthM, speedMs: hydro.speedMs, rfil };
+  }, [hoverPoint, hydroField]);
 
   const zoneResources = resources.filter(
     (r) => r.assignedZoneId === selectedZone.id || r.currentZoneId === selectedZone.id
@@ -357,12 +466,134 @@ export const VarunaDigitalTwin: React.FC = () => {
 
           <button
             type="button"
+            onClick={() => setActiveTab('zonal')}
+            className="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/60 text-[11px] font-mono text-amber-200 hover:bg-amber-500/25 cursor-pointer"
+          >
+            Zonal Maps &amp; Brief Box
+          </button>
+
+          <button
+            type="button"
             onClick={() => setFullscreen((v) => !v)}
             className="p-1.5 rounded-lg bg-[#171A21] border border-[#2A2F3A] text-zinc-300 hover:text-white cursor-pointer"
             title={fullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
           >
             {fullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
           </button>
+        </div>
+      </div>
+
+      {/* FEMA 8-Lifelines Strip & 4D GIS Mode Controls */}
+      <div className="px-3 py-1.5 bg-[#011926] border-b border-[#1e3a5f] flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {[
+            { label: 'Safety', status: 'info', detail: 'EOC_1 Live' },
+            { label: 'Water', status: damReleaseCusecs >= 35000 ? 'danger' : 'caution', detail: `${hydrologicalTelemetry.damGatesOpen}/6 Gates` },
+            { label: 'Health', status: 'danger', detail: 'H1 Stressed' },
+            { label: 'Transport', status: failedBridges.size > 0 || nh27Blocked ? 'danger' : 'caution', detail: `${failedBridges.size} Brdg Out` },
+            { label: 'Shelter', status: 'safe', detail: 'S1-S7 Ready' },
+            { label: 'Energy', status: twinSimState.drainageEffectiveness < 55 ? 'caution' : 'safe', detail: `${twinSimState.drainageEffectiveness}% Pump` },
+            { label: 'Hazmat', status: 'caution', detail: 'Z3 Monitored' },
+            { label: 'Comms', status: 'unknown', detail: 'No Field Feed' }
+          ].map((lf) => {
+            const pillCls =
+              lf.status === 'danger'
+                ? 'bg-[#cd0d0d]/25 border-[#cd0d0d] text-rose-200'
+                : lf.status === 'caution'
+                ? 'bg-[#f6b622]/15 border-[#f6b622]/70 text-amber-200'
+                : lf.status === 'safe'
+                ? 'bg-[#24a850]/15 border-[#24a850]/70 text-emerald-200'
+                : lf.status === 'unknown'
+                ? 'bg-slate-800/80 border-slate-500 text-slate-300'
+                : 'bg-sky-950/70 border-sky-500/70 text-sky-200';
+            return (
+              <span
+                key={lf.label}
+                className={`px-1.5 py-0.5 rounded border inline-flex items-center gap-1 ${pillCls}`}
+                title={`FEMA Lifeline: ${lf.label} (${lf.detail})`}
+              >
+                <span className="font-bold">{lf.label}</span>
+                <span className="opacity-80">· {lf.detail}</span>
+              </span>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setXrayDrainageMode((v) => !v)}
+            className={`px-2 py-0.5 rounded border inline-flex items-center gap-1 cursor-pointer ${
+              xrayDrainageMode ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200' : 'bg-[#04283d] border-[#1e3a5f] text-[#92e6e4]'
+            }`}
+            title="LoD4 Subsurface Drainage X-Ray"
+          >
+            <Eye className="w-3 h-3" /> X-Ray
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowCascadeArcs((v) => !v)}
+            className={`px-2 py-0.5 rounded border inline-flex items-center gap-1 cursor-pointer ${
+              showCascadeArcs ? 'bg-rose-500/20 border-rose-400 text-rose-200' : 'bg-[#04283d] border-[#1e3a5f] text-[#92e6e4]'
+            }`}
+            title="Cascading Infrastructure Dependency Arcs"
+          >
+            <GitBranch className="w-3 h-3" /> Cascade
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowArrivalIsochrones((v) => !v)}
+            className={`px-2 py-0.5 rounded border inline-flex items-center gap-1 cursor-pointer ${
+              showArrivalIsochrones ? 'bg-amber-500/20 border-amber-400 text-amber-200' : 'bg-[#04283d] border-[#1e3a5f] text-[#92e6e4]'
+            }`}
+            title="Flood-Wave Arrival Isochrones (30m/1h/2h/4h)"
+          >
+            <Waves className="w-3 h-3" /> Isochrones
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowVelocityArrows((v) => !v)}
+            className={`px-2 py-0.5 rounded border inline-flex items-center gap-1 cursor-pointer ${
+              showVelocityArrows ? 'bg-sky-500/20 border-sky-400 text-sky-200' : 'bg-[#04283d] border-[#1e3a5f] text-[#92e6e4]'
+            }`}
+            title="Flow Velocity Vectors"
+          >
+            <Navigation className="w-3 h-3" /> Vectors
+          </button>
+          <button
+            type="button"
+            onClick={() => setCvdSafeMode((v) => !v)}
+            className={`px-2 py-0.5 rounded border inline-flex items-center gap-1 cursor-pointer ${
+              cvdSafeMode ? 'bg-amber-500/25 border-amber-400 text-amber-200' : 'bg-[#04283d] border-[#1e3a5f] text-[#92e6e4]'
+            }`}
+            title="Color-Vision-Deficiency High-Contrast Mode"
+          >
+            <Contrast className="w-3 h-3" /> CVD
+          </button>
+          <label className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#04283d] border border-[#1e3a5f] text-[#e7eef4]">
+            <span>Tide +{coastalTideSurgeM.toFixed(1)}m</span>
+            <input
+              type="range"
+              min={0}
+              max={3}
+              step={0.2}
+              value={coastalTideSurgeM}
+              onChange={(e) => setCoastalTideSurgeM(Number(e.target.value))}
+              className="w-14 accent-cyan-400 cursor-pointer"
+            />
+          </label>
+          <label className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#04283d] border border-[#1e3a5f] text-[#e7eef4]">
+            <span>Depth ≥{depthFilterMinM.toFixed(1)}m</span>
+            <input
+              type="range"
+              min={0}
+              max={1.5}
+              step={0.15}
+              value={depthFilterMinM}
+              onChange={(e) => setDepthFilterMinM(Number(e.target.value))}
+              className="w-14 accent-fuchsia-400 cursor-pointer"
+            />
+          </label>
         </div>
       </div>
 
@@ -377,15 +608,16 @@ export const VarunaDigitalTwin: React.FC = () => {
         </div>
 
         {/* Center Column: 3D Varuna District */}
-        <div className="relative flex-1 min-h-[340px] bg-[#0B0D10]">
+        <div className="relative flex-1 min-h-[340px] bg-[#04283d]">
           <Canvas
             shadows
             dpr={[1, 2]}
-            camera={{ position: [0, 62, 74], fov: 45, near: 0.5, far: 350 }}
+            gl={{ antialias: true, powerPreference: 'high-performance' }}
+            camera={{ position: [0, 62, 74], fov: 45, near: 1.5, far: 450 }}
             onPointerMissed={() => setInspected(null)}
           >
-            <color attach="background" args={['#0B0D10']} />
-            <fog attach="fog" args={['#0B0D10', 110, 230]} />
+            <color attach="background" args={['#04283d']} />
+            <fog attach="fog" args={['#04283d', 120, 260]} />
 
             <ambientLight intensity={0.62} />
             <directionalLight
@@ -422,6 +654,16 @@ export const VarunaDigitalTwin: React.FC = () => {
               failedBridges={failedBridges}
               alarms={twinSimState.activeAlarms ?? []}
               nh27Blocked={nh27Blocked}
+              hydroField={hydroField}
+              xrayDrainageMode={xrayDrainageMode}
+              showCascadeArcs={showCascadeArcs}
+              showArrivalIsochrones={showArrivalIsochrones}
+              showVelocityArrows={showVelocityArrows}
+              cvdSafeMode={cvdSafeMode}
+              depthFilterRangeM={[depthFilterMinM, 3.0]}
+              useDeclutteredLabels
+              onProjectedLabels={handleProjectedLabels}
+              onHoverTerrain={setHoverPoint}
               onSelectZone={(legacyId, entity) => {
                 selectZone(legacyId);
                 setInspected(entity);
@@ -430,14 +672,62 @@ export const VarunaDigitalTwin: React.FC = () => {
             />
           </Canvas>
 
-          {/* Legend Chip */}
-          <div className="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-[#0B1624]/85 border border-[#2A2F3A] text-[10px] font-mono text-slate-300 flex flex-wrap items-center gap-3 pointer-events-none">
-            <span>N ↑ Z(-50)</span>
-            <span className="text-emerald-400">━ Open</span>
-            <span className="text-amber-400">━ At Risk</span>
-            <span className="text-rose-400">━ Blocked</span>
-            <span className="text-amber-300">━ Live Route</span>
-            <span className="text-slate-400">Zoom in for Urban/Street detail</span>
+          {/* Zero-Collision Screen-Space Label Overlay */}
+          <DeclutteredLabelOverlay
+            visible={layers.labels}
+            items={projectedLabels}
+            zoomLod={zoomLod}
+            onSelectLabel={(item) => {
+              const targetY = item.worldPos[1];
+              setCameraTarget({ x: item.worldPos[0], z: item.worldPos[2] });
+              setFocusTarget({
+                position: [item.worldPos[0] - 8, targetY + 18, item.worldPos[2] + 20],
+                target: [item.worldPos[0], targetY, item.worldPos[2]]
+              });
+            }}
+          />
+
+          {/* Live Terrain / Water Telemetry Probe */}
+          {hoverProbe && (
+            <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded bg-[#011926]/92 border border-[#1e3a5f] text-[10px] font-mono text-[#e7eef4] flex items-center gap-3 pointer-events-none z-20 shadow">
+              <span>Elev: {hoverProbe.elevM}m</span>
+              <span className={hoverProbe.depthM >= 0.3 ? 'text-cyan-300 font-bold' : 'text-slate-300'}>
+                Depth: {hoverProbe.depthM.toFixed(2)}m
+              </span>
+              <span>Vel: {hoverProbe.speedMs.toFixed(2)}m/s</span>
+              <span className="text-amber-300">{hoverProbe.rfil}</span>
+            </div>
+          )}
+
+          {/* Bottom-Right Synchronized 2D Tactical Minimap */}
+          <div className="absolute bottom-3 right-3 z-20 hidden sm:block">
+            <Minimap2D
+              hydroField={hydroField}
+              cameraTarget={cameraTarget}
+              onTeleport={(wx, wz) => {
+                const wy = getElevation(wx, wz);
+                setCameraTarget({ x: wx, z: wz });
+                setFocusTarget({
+                  position: [wx - 10, wy + 24, wz + 26],
+                  target: [wx, wy, wz]
+                });
+              }}
+            />
+          </div>
+
+          {/* Unambiguous Dual-Encoded Legend Chip */}
+          <div className="absolute bottom-3 left-3 px-2.5 py-1.5 rounded-lg bg-[#011926]/92 border border-[#1e3a5f] text-[10px] font-mono text-[#e7eef4] flex flex-wrap items-center gap-3 pointer-events-none z-20 shadow">
+            <span className="text-[#92e6e4] font-bold">N ↑</span>
+            <span className="text-[#24a850]">━━ Open (&lt;0.15m)</span>
+            <span className="text-[#f6b622]">╍╍ At Risk (0.15-0.30m)</span>
+            <span className="text-[#cd0d0d]">━━ Blocked (≥0.50m)</span>
+            <span className="text-[#38bdf8] font-bold">┄┄ Live Route</span>
+            <span className="border-l border-[#1e3a5f] pl-2 flex items-center gap-1.5">
+              <span className="inline-block w-2 h-2 rounded-sm bg-[#1e6f9f]" />0.05m
+              <span className="inline-block w-2 h-2 rounded-sm bg-[#06b6d4]" />0.30m
+              <span className="inline-block w-2 h-2 rounded-sm bg-[#67e8f9]" />0.60m
+              <span className="inline-block w-2 h-2 rounded-sm bg-[#d946ef]" />1.20m+
+            </span>
           </div>
         </div>
 

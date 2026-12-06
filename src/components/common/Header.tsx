@@ -34,6 +34,7 @@ export const Header: React.FC<HeaderProps> = ({
     currentScenarioName,
     currentMode,
     setSimulationMode,
+    activeTab,
     setActiveTab,
     backendConnected,
     backendHealth,
@@ -69,16 +70,39 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Persistent understated simulation disclaimer */}
       <div className="bg-[#080E18] border-b border-[#26374B]/80 px-4 py-1 flex items-center justify-between gap-3 text-[11px] font-mono text-[#A3B2C5]">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#FBBF24] shrink-0" />
-          <span className="font-semibold tracking-wider text-[#FBBF24] truncate">
-            SYNTHETIC SIMULATION ENVIRONMENT — VARUNA DISTRICT
+          <span
+            className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+              activeTab === 'chennai' ? 'bg-sky-400' : 'bg-[#FBBF24]'
+            }`}
+          />
+          <span
+            className={`font-semibold tracking-wider truncate ${
+              activeTab === 'chennai' ? 'text-sky-300' : 'text-[#FBBF24]'
+            }`}
+          >
+            {activeTab === 'chennai'
+              ? 'REAL-WORLD PILOT — CHENNAI, TAMIL NADU (ADYAR–VELACHERY CORRIDOR)'
+              : 'SYNTHETIC SIMULATION ENVIRONMENT — VARUNA DISTRICT'}
           </span>
           <span className="hidden md:inline text-[#71839A]">|</span>
           <span className="hidden md:inline text-[#71839A] truncate">
-            5 Canonical Zones (Z1–Z5) · Model horizon T+30 min simulated time
+            {activeTab === 'chennai'
+              ? '6 Pilot Zones · Real GCC/Census Baseline + Hypothetical Operational State'
+              : '5 Canonical Zones (Z1–Z5) · Model horizon T+30 min simulated time'}
           </span>
         </div>
         <div className="flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={() => setActiveTab(activeTab === 'chennai' ? 'overview' : 'chennai')}
+            className={`px-2 py-0.5 rounded border text-[10px] font-mono cursor-pointer transition-colors ${
+              activeTab === 'chennai'
+                ? 'border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20'
+                : 'border-sky-500/40 bg-sky-500/10 text-sky-300 hover:bg-sky-500/20'
+            }`}
+          >
+            {activeTab === 'chennai' ? 'Switch to Varuna Lab' : 'Switch to Chennai Pilot'}
+          </button>
           {nh27Blocked && (
             <span className="text-[#F43F5E] font-semibold hidden sm:inline">
               NH-27 CLOSED (≥110 cm) · RING ROAD EAST ACTIVE

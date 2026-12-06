@@ -1,6 +1,4 @@
-import React, { useRef } from 'react';
-import * as THREE from 'three';
-import { useFrame } from '@react-three/fiber';
+import React from 'react';
 import { Html } from '@react-three/drei';
 import { useSimulation } from '../../context/SimulationContext';
 import { getElevation } from '../../spatial/elevation';
@@ -19,88 +17,15 @@ const GAUGE_STATIONS = [
 
 export const FloodVisualization: React.FC<FloodVisualizationProps> = ({
   visible = true,
-  showLabels = true,
-  floodStageOffsetY
+  showLabels = true
 }) => {
-  const { hydrologicalTelemetry, floodInputs } = useSimulation();
-  const ringRef1 = useRef<THREE.Mesh>(null);
-  const ringRef2 = useRef<THREE.Mesh>(null);
-
-  useFrame(({ clock }) => {
-    const t = clock.getElapsedTime();
-    if (ringRef1.current) {
-      const s = 1 + (Math.sin(t * 2.2) * 0.08 + 0.08);
-      ringRef1.current.scale.set(s, s, 1);
-    }
-    if (ringRef2.current) {
-      const s = 1 + (Math.cos(t * 2.0) * 0.08 + 0.08);
-      ringRef2.current.scale.set(s, s, 1);
-    }
-  });
+  const { hydrologicalTelemetry } = useSimulation();
 
   if (!visible) return null;
 
-  const urbanDrainageFloodY =
-    getElevation(-2, 8) + Math.max(0.05, (floodInputs.drainageLeakPercent / 100) * 0.85 + floodStageOffsetY * 0.25);
-  const showUrbanBackflow =
-    floodInputs.drainageLeakPercent >= 25 || hydrologicalTelemetry.riverStageMeters >= 4.2;
-
-  const downstreamFloodY =
-    getElevation(-12, 28) + Math.max(0.1, floodStageOffsetY * 0.65);
-
   return (
     <group>
-      {/* Simulated Urban Drainage Backflow Surface (Z4 Varunapur Lowland) */}
-      {showUrbanBackflow && (
-        <mesh position={[-2, urbanDrainageFloodY, 8]} rotation={[-Math.PI / 2, 0, 0]}>
-          <circleGeometry args={[7.5 + (floodInputs.drainageLeakPercent / 100) * 5.5, 32]} />
-          <meshStandardMaterial
-            color="#38BDF8"
-            emissive="#0284C7"
-            emissiveIntensity={0.35}
-            transparent
-            opacity={0.42}
-          />
-        </mesh>
-      )}
-
-      {/* Simulated Downstream Floodplain Surge Surface (Z3/Z4 Ananthapur & Pattipalli) */}
-      {floodStageOffsetY > 0.35 && (
-        <mesh position={[-16, downstreamFloodY, 26]} rotation={[-Math.PI / 2, 0, 0]}>
-          <circleGeometry args={[10 + floodStageOffsetY * 5.5, 36]} />
-          <meshStandardMaterial
-            color="#0EA5E9"
-            emissive="#0369A1"
-            emissiveIntensity={0.3}
-            transparent
-            opacity={0.45}
-          />
-        </mesh>
-      )}
-
-      {/* Animated Flooded-Area Boundary Rings */}
-      {floodStageOffsetY > 0.45 && (
-        <mesh
-          ref={ringRef1}
-          position={[-12, getElevation(-12, 28) + 0.35, 28]}
-          rotation={[-Math.PI / 2, 0, 0]}
-        >
-          <ringGeometry args={[5.5, 6.2, 36]} />
-          <meshBasicMaterial color="#38BDF8" transparent opacity={0.65} side={THREE.DoubleSide} />
-        </mesh>
-      )}
-      {showUrbanBackflow && (
-        <mesh
-          ref={ringRef2}
-          position={[-2, getElevation(-2, 8) + 0.35, 8]}
-          rotation={[-Math.PI / 2, 0, 0]}
-        >
-          <ringGeometry args={[6.0, 6.6, 36]} />
-          <meshBasicMaterial color="#F43F5E" transparent opacity={0.55} side={THREE.DoubleSide} />
-        </mesh>
-      )}
-
-      {/* Water-Level Gauge Indicators */}
+      {/* Water-Level Gauge Indicators (flood surface is rendered by HydroWaterSurface) */}
       {GAUGE_STATIONS.map((g, idx) => {
         const gy = getElevation(g.x, g.z);
         const stage = (hydrologicalTelemetry.riverStageMeters - idx * 0.35).toFixed(1);

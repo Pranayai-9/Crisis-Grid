@@ -32,6 +32,8 @@ import { IncidentsView } from './components/views/IncidentsView';
 import { DataSourcesView } from './components/views/DataSourcesView';
 import { AboutView } from './components/views/AboutView';
 import { VarunaDigitalTwin } from './components/twin/VarunaDigitalTwin';
+import { ZonalTacticalGrid } from './components/zonal/ZonalTacticalGrid';
+import { ChennaiPilotView } from './components/chennai/ChennaiPilotView';
 
 const AppShell: React.FC = () => {
   const { activeTab } = useSimulation();
@@ -73,6 +75,7 @@ const AppShell: React.FC = () => {
               <VarunaDigitalTwin />
             </div>
           )}
+          {activeTab === 'zonal' && <ZonalTacticalGrid />}
           {activeTab === 'replay' && <MissionReplayView />}
           {activeTab === 'technical' && <TechnicalView />}
           {activeTab === 'situation' && <LiveSituationView />}
@@ -88,6 +91,7 @@ const AppShell: React.FC = () => {
           {activeTab === 'architecture' && <ArchitectureView />}
           {activeTab === 'datasources' && <DataSourcesView />}
           {activeTab === 'about' && <AboutView />}
+          {activeTab === 'chennai' && <ChennaiPilotView />}
         </main>
       </div>
 
