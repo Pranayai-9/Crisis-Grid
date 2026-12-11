@@ -100,7 +100,7 @@ export const OverviewView: React.FC = () => {
         <ErrorBanner
           title="Backend Synchronization Warning"
           message={backendError}
-          onRetry={() => stepBackendSimulation(0)}
+          onRetry={() => backendState ? stepBackendSimulation(0) : startBackendScenario({scenario_id:'E3'})}
         />
       )}
 
@@ -205,7 +205,7 @@ export const OverviewView: React.FC = () => {
           <Panel>
             <SectionHeader
               title="Priority Zones (Z1–Z5)"
-              subtitle={backendConnected ? 'ML T+30m Hybrid Rank' : 'Fallback Heuristic'}
+              subtitle={backendConnected ? 'ML T+30m impact rank' : 'Static scenario preview · decision service offline'}
               className="mb-3"
             />
             <div className="space-y-1.5" role="listbox" aria-label="Priority zones">
@@ -324,7 +324,7 @@ export const OverviewView: React.FC = () => {
         <Panel>
           <SectionHeader
             title="Zone Risk Comparison (T+30m)"
-            subtitle="Current hybrid score vs ML predicted impact"
+            subtitle="Priority from the predicted composite impact"
             className="mb-3"
           />
           <div className="space-y-2.5">
@@ -337,7 +337,7 @@ export const OverviewView: React.FC = () => {
                       {z.code} · {z.name.split(' ')[0]}
                     </span>
                     <span className="text-[#A3B2C5]">
-                      Risk {z.priorityScore} / Pred{' '}
+                      Impact 
                       {rk ? rk.predicted_future_impact.toFixed(1) : '—'}
                     </span>
                   </div>

@@ -10,7 +10,8 @@ import {
   CheckCircle2
 } from 'lucide-react';
 import { useSimulation } from '../../context/SimulationContext';
-import { createInitialSkus, evaluateTacticalNetwork, computeZonalUrgency, runOptimizedAllocationAndRouting, AdversityConfig, BackupPlan, HitlAuditEntry } from '../../engine/tacticalOperationsEngine';
+import { useDecision } from '../../services/useDecision';
+import { createInitialSkus, TacticalEdgeTelemetry, computeZonalUrgency, runOptimizedAllocationAndRouting, AdversityConfig, BackupPlan, HitlAuditEntry } from '../../engine/tacticalOperationsEngine';
 import { VarunaZoneCode, ResourceSKU } from '../../data/varunaResourceInventory';
 import { ZonalDetailMap } from './ZonalDetailMap';
 import { HitlBriefBox } from '../hud/HitlBriefBox';
@@ -51,34 +52,14 @@ export const ZonalTacticalGrid: React.FC = () => {
     [rainfallMmHr, damReleasePct, coastalTideSurgeM, blockedBridges, landslideNh48North, evacuationCongestionMult, z4SignalOutage]
   );
 
-  const { edgeTelemetry, liveEdgeStates } = useMemo(
-    () => evaluateTacticalNetwork(adversity),
-    [adversity]
-  );
-
-  const urgencyReports = useMemo(
-    () => computeZonalUrgency(adversity, edgeTelemetry),
-    [adversity, edgeTelemetry]
-  );
-
-  const { routes, alerts, backupPlans } = useMemo(
-    () => runOptimizedAllocationAndRouting(skus, urgencyReports, liveEdgeStates, blockedBridges, adversity),
-    [skus, urgencyReports, liveEdgeStates, blockedBridges, adversity]
-  );
-
-  const hydratedPlans = useMemo(
-    () =>
-      backupPlans.map((p) => ({
-        ...p,
-        status: planOverrides[p.planId] ?? p.status
-      })),
-    [backupPlans, planOverrides]
-  );
-
-  const previewEdgeIds = useMemo(() => {
-    if (!previewPlanId) return [];
-    return hydratedPlans.find((p) => p.planId === previewPlanId)?.previewEdgeIds ?? [];
-  }, [previewPlanId, hydratedPlans]);
+  const {data, error} = useDecision<ReturnType<typeof runOptimizedAllocationAndRouting> & {
+    urgencyReports:ReturnType<typeof computeZonalUrgency>; edgeTelemetry:[string, TacticalEdgeTelemetry][]
+  }>('/cities/varuna/tactical', {adversity:{...adversity, blockedBridges:[...blockedBridges]}, skus});
+  if (!data) return <p role="status">{error ?? 'Calculating Varuna tactical routes…'}</p>;
+  const {routes, alerts, backupPlans, urgencyReports} = data;
+  const edgeTelemetry = new Map(data.edgeTelemetry);
+  const hydratedPlans = backupPlans.map(p => ({...p, status:planOverrides[p.planId] ?? p.status}));
+  const previewEdgeIds = hydratedPlans.find(p => p.planId === previewPlanId)?.previewEdgeIds ?? [];
 
   const toggleBridge = (b: string) => {
     setBlockedBridges((prev) => {
@@ -303,7 +284,7 @@ export const ZonalTacticalGrid: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
             <div className="rounded-xl border border-[#1e3a5f] bg-[#011926] p-3">
               <div className="text-xs font-mono font-bold text-[#38bdf8] mb-2 flex items-center gap-1.5">
-                <Route className="w-4 h-4" /> DYNAMIC OPTIMIZED DISPATCH ROUTES (A* + MILP)
+                <Route className="w-4 h-4" /> TACTICAL DISPATCH ROUTES
               </div>
               <div className="space-y-1.5 text-[11px] font-mono">
                 {routes.map((r) => (

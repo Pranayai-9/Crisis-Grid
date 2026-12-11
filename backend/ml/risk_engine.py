@@ -1,4 +1,4 @@
-"""Layer 2 Hybrid Risk Prioritization Engine (Phase 1)."""
+"""Forecast-based district risk classification and deterministic prioritization."""
 
 from __future__ import annotations
 
@@ -48,48 +48,18 @@ def classify_risk_score(
     return cfg.thresholds[-1][1]
 
 
+def composite_risk_score(predicted_future_impact: float) -> float:
+    """Rank by the bounded composite forecast. Its target already includes exposure and capacity."""
+    if not np.isfinite(predicted_future_impact):
+        raise ValueError("Non-finite impact prediction")
+    return round(float(np.clip(predicted_future_impact, 0, 100)), 2)
+
+
 def compute_hybrid_risk_score(
-    predicted_future_impact: float,
-    features: Dict[str, float],
-    cfg: HybridRiskConfig = DEFAULT_HYBRID_RISK_CONFIG,
+    predicted_future_impact: float, features: Dict[str, float], cfg: HybridRiskConfig = DEFAULT_HYBRID_RISK_CONFIG
 ) -> float:
-    """
-    Combine Layer 1 ML PredictedFutureImpact with Layer 2 CurrentVulnerability
-    and CriticalInfrastructureStress on a normalized 0..100 scale.
-    """
-    pred_term = max(0.0, min(100.0, predicted_future_impact))
-
-    # CurrentVulnerability: demographic vulnerability (0..100) blended with current population exposure (0..100)
-    current_vulnerability = max(
-        0.0,
-        min(
-            100.0,
-            0.55 * features["vulnerable_population_pct"] + 0.45 * features["population_exposure_pct"],
-        ),
-    )
-
-    # CriticalInfrastructureStress: road inaccessibility + hospital & shelter stress
-    infra_stress = max(
-        0.0,
-        min(
-            100.0,
-            0.40 * (100.0 - features["road_accessibility_pct"])
-            + 0.35 * (100.0 - features["hospital_capacity_remaining_pct"])
-            + 0.25 * (100.0 - features["shelter_capacity_remaining_pct"]),
-        ),
-    )
-
-    total_w = (
-        cfg.alpha_predicted_future_impact
-        + cfg.beta_current_vulnerability
-        + cfg.gamma_critical_infra_stress
-    )
-    raw = (
-        cfg.alpha_predicted_future_impact * pred_term
-        + cfg.beta_current_vulnerability * current_vulnerability
-        + cfg.gamma_critical_infra_stress * infra_stress
-    ) / total_w
-    return round(max(0.0, min(100.0, raw)), 2)
+    """Compatibility entry point for callers using the original Layer 2 signature."""
+    return composite_risk_score(predicted_future_impact)
 
 
 def extract_contributing_factors(
@@ -149,7 +119,7 @@ def rank_zone_predictions(
     timestamp_iso: Optional[str] = None,
 ) -> List[ZoneRiskResult]:
     """
-    Compute Layer 2 hybrid risk scores, classify, and rank all five zones
+    Compute composite forecast scores, classify, and rank all five zones
     with deterministic tie-breaking: (-risk_score, -predicted_future_impact, zone_id).
     """
     ts = timestamp_iso or datetime.now(timezone.utc).isoformat()
@@ -157,8 +127,7 @@ def rank_zone_predictions(
     unsorted: List[ZoneRiskResult] = []
 
     for zid, pred_impact in predictions_by_zone.items():
-        feats = features_by_zone[zid]
-        score = compute_hybrid_risk_score(pred_impact, feats, cfg=cfg)
+        score = composite_risk_score(pred_impact)
         label = classify_risk_score(score, cfg=cfg)
         delta = round(score - prev.get(zid, score), 2)
         meta = VARUNA_ZONE_METADATA[zid]

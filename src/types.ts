@@ -149,7 +149,7 @@ export interface Recommendation {
   action: string;
   priorityScore: number;
   reasoning: string[];
-  expectedImpact: {
+  expectedImpact?: {
     unmetDemandReduction: number; // e.g., -18%
     responseTimeReduction: number; // e.g., -14%
     coverageImprovement: number;   // e.g., +22%
@@ -166,8 +166,8 @@ export interface RouteOption {
   destinationName: string;
   etaMinutes: number;
   distanceKm: number;
-  accessibilityPercent: number;
-  riskLevel: 'LOW' | 'MODERATE' | 'HIGH' | 'CRITICAL';
+  accessibilityPercent: number | null;
+  riskLevel: null | 'LOW' | 'MODERATE' | 'HIGH' | 'CRITICAL';
   blockedSegmentsCount: number;
   isRecommended: boolean;
   waypoints: [number, number][];

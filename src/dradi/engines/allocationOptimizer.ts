@@ -36,6 +36,7 @@ export function solveDradiAllocation(params: {
   warehouses: WarehouseInventory[];
   edgeStates: Map<string, LiveEdgeState>;
   failedBridgeIds: Set<string>;
+  policy?: 'dradi' | 'nearest' | 'priority-greedy';
   previousAssignments?: DradiAssignment[];
 }): DradiPlan {
   const {
@@ -68,6 +69,7 @@ export function solveDradiAllocation(params: {
 
   // Sort demands lexicographically: Critical priority first, then highest outstanding demand
   const sortedDemands = [...demands].sort((a, b) => {
+    if (params.policy === 'nearest') return a.zoneCode.localeCompare(b.zoneCode);
     const tierDiff = PRIORITY_TIER[b.priority] - PRIORITY_TIER[a.priority];
     if (tierDiff !== 0) return tierDiff;
     return b.outstandingQuantity - a.outstandingQuantity;
@@ -99,7 +101,7 @@ export function solveDradiAllocation(params: {
     });
 
     let served = 0;
-    const maxUnitsForDemand = Math.min(2, dem.outstandingQuantity);
+    const maxUnitsForDemand = params.policy === 'priority-greedy' ? dem.outstandingQuantity : Math.min(2, dem.outstandingQuantity);
 
     for (const cand of candidates) {
       if (served >= maxUnitsForDemand) break;
@@ -107,6 +109,7 @@ export function solveDradiAllocation(params: {
       served += 1;
 
       assignments.push({
+        demandId: dem.demandId,
         assignmentId: `ASN_${dem.zoneCode}_${cand.resource.resourceId}`,
         kind: 'UNIT_DISPATCH',
         resourceId: cand.resource.resourceId,
@@ -173,7 +176,7 @@ export function solveDradiAllocation(params: {
 
     let remaining = dem.outstandingQuantity;
     // Cap per-zone shipment to 80% in shortage to preserve equity across zones
-    const equityCap = Math.round(dem.requestedQuantity * 0.85);
+    const equityCap = params.policy === 'priority-greedy' ? dem.requestedQuantity : Math.round(dem.requestedQuantity * 0.85);
     let fulfilled = 0;
 
     for (const opt of whOptions) {
@@ -194,6 +197,7 @@ export function solveDradiAllocation(params: {
         ) ?? resources.find((r) => r.resourceType === 'SUPPLY_VEHICLE')!;
 
       assignments.push({
+        demandId: dem.demandId,
         assignmentId: `FLOW_${dem.zoneCode}_${opt.warehouse.warehouseId}_${commId}`,
         kind: 'COMMODITY_FLOW',
         resourceId: truck.resourceId,
@@ -213,7 +217,7 @@ export function solveDradiAllocation(params: {
         pathEdgeIds: opt.route.pathEdgeIds,
         status: 'PROPOSED',
         explanation: [
-          `Min-Cost Flow from ${opt.warehouse.warehouseId} to ${dem.zoneCode} (${dem.priority})`,
+          `Nearest feasible shipment from ${opt.warehouse.warehouseId} to ${dem.zoneCode} (${dem.priority})`,
           `Dispatched ${sendQty.toLocaleString()} ${unitLabel} via ${truck.callsign}`,
           `Shortest feasible path: ${opt.route.estimatedMinutes} min (${(opt.route.totalDistanceMeters / 1000).toFixed(1)} km)`
         ]

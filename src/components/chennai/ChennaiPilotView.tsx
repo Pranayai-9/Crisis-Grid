@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   MapPin,
   Globe,
@@ -23,15 +23,14 @@ import {
   ChennaiRiskResponse,
   ChennaiScenarioSummary,
   ChennaiSourceRecord,
-  evaluateChennaiRiskApi,
+  analyzeChennaiApi,
   fetchChennaiDatabaseSources,
   fetchChennaiDatabaseSummary,
   fetchChennaiMapLayers,
   fetchChennaiOverview,
   fetchChennaiScenarios,
-  optimizeChennaiDispatchApi,
-  runChennaiBenchmarkApi,
 } from '../../services/chennaiApi';
+import { snapshotOf, type PlanSnapshot, type ReplanEvent } from '../../services/cityPlan';
 import { ChennaiOperationalMap } from './ChennaiOperationalMap';
 import { Chennai3DDigitalTwin } from './Chennai3DDigitalTwin';
 
@@ -75,6 +74,9 @@ export const ChennaiPilotView: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
+  const previousPlan = useRef<PlanSnapshot | undefined>(undefined);
+  const [replan, setReplan] = useState<ReplanEvent | null>(null);
+  const sequence = useRef(0);
   const runAnalysis = useCallback(
     async (
       scenId: string,
@@ -82,55 +84,35 @@ export const ChennaiPilotView: React.FC = () => {
       closed: string[],
       disabledDepots: string[]
     ) => {
+      const version = ++sequence.current;
       setLoading(true);
+      setRiskData(null);
+      setDispatchData(null);
+      setBenchmarkData(null);
+      setReplan(null);
       setError(null);
       try {
-        if (!overview || !mapLayers) {
-          const [ov, sc, dbSum, dbSrc, layersRes] = await Promise.all([
-            fetchChennaiOverview(),
-            fetchChennaiScenarios(),
-            fetchChennaiDatabaseSummary(),
-            fetchChennaiDatabaseSources(),
-            fetchChennaiMapLayers(),
-          ]);
-          setOverview(ov);
-          setScenarios(sc.scenarios);
-          setDbSummary(dbSum);
-          setDbSources(dbSrc.sources);
-          setMapLayers(layersRes);
-        }
-        const [riskRes, dispRes, benchRes] = await Promise.all([
-          evaluateChennaiRiskApi({
-            scenario_id: scenId,
-            rainfall_scale: scale,
-            closed_roads: closed,
-          }),
-          optimizeChennaiDispatchApi({
-            scenario_id: scenId,
-            rainfall_scale: scale,
-            demand_multiplier: 1.0,
-            closed_roads: closed,
-            unavailable_depots: disabledDepots,
-          }),
-          runChennaiBenchmarkApi({
-            scenario_id: scenId,
-            closed_roads: closed,
-          }),
-        ]);
-        setRiskData(riskRes);
-        setDispatchData(dispRes);
-        setBenchmarkData(benchRes);
+        const result = await analyzeChennaiApi({scenario_id:scenId, rainfall_scale:scale, demand_multiplier:1,
+          previous:previousPlan.current?.context_id === scenId ? previousPlan.current : undefined,
+          closed_roads:closed, unavailable_depots:disabledDepots});
+        if (version !== sequence.current) return;
+        previousPlan.current = snapshotOf(result);
+        setReplan(result.replan_event);
+        setRiskData(result.risk);
+        setDispatchData(result.dispatch);
+        setBenchmarkData(result.benchmark);
       } catch (err) {
+        if (version !== sequence.current) return;
         setError(
           err instanceof Error
             ? `${err.message}. Ensure FastAPI backend is running on port 8000.`
             : 'Failed to connect to CrisisGrid Chennai Pilot API.'
         );
       } finally {
-        setLoading(false);
+        if (version === sequence.current) setLoading(false);
       }
     },
-    [overview, mapLayers]
+    []
   );
 
   useEffect(() => {
@@ -168,6 +150,7 @@ export const ChennaiPilotView: React.FC = () => {
     })();
     return () => {
       mounted = false;
+      sequence.current++;
     };
   }, [runAnalysis]);
 
@@ -270,6 +253,7 @@ export const ChennaiPilotView: React.FC = () => {
         </span>
       </div>
 
+      {replan && <p className="text-xs text-sky-300">{replan.invalidated_assignment_ids.length} prior assignments invalidated · {replan.rerouted_assignment_ids.length} routes changed</p>}
       {error && (
         <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-200 flex items-center gap-2">
           <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
@@ -444,7 +428,7 @@ export const ChennaiPilotView: React.FC = () => {
                 Chennai 6-Zone Priority Risk Ranking ({riskData.scenario_name})
               </h2>
               <p className="text-[11px] text-[#8FA2B8]">
-                Model: RandomForest (v{riskData.model_version}) + Layer-2 Hybrid Vulnerability & Infrastructure Stress · Latency: {riskData.inference_latency_ms} ms
+                Model: RandomForest (v{riskData.model_version}) · Composite impact forecast · Latency: {riskData.inference_latency_ms} ms
               </p>
             </div>
           </div>
@@ -459,7 +443,7 @@ export const ChennaiPilotView: React.FC = () => {
                   <th className="py-2 px-2">Exposed %</th>
                   <th className="py-2 px-2">Road Access</th>
                   <th className="py-2 px-2">ML Forecast (t+30)</th>
-                  <th className="py-2 px-2">Hybrid Score</th>
+                  <th className="py-2 px-2">Priority score</th>
                   <th className="py-2 px-2">Class</th>
                   <th className="py-2 px-2">Top Drivers</th>
                 </tr>
@@ -663,7 +647,7 @@ export const ChennaiPilotView: React.FC = () => {
                 <div className="bg-[#0B111A] p-2.5 rounded-lg">
                   <div className="text-[10px] text-[#8FA2B8]">Blocked Failures</div>
                   <div className="text-base font-bold text-amber-300">
-                    {benchmarkData.baseline.blocked_dispatch_failures} corridors
+                    {benchmarkData.baseline.blocked_dispatch_failures} shipments
                   </div>
                 </div>
                 <div className="bg-[#0B111A] p-2.5 rounded-lg">

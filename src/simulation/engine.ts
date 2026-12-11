@@ -8,30 +8,6 @@ import {
   SeverityLevel
 } from '../types';
 
-export interface OptimizationMetrics {
-  averageResponseTimeMin: number;
-  totalTravelDistanceKm: number;
-  unmetDemandPercent: number;
-  priorityCoveragePercent: number;
-  resourceUtilizationPercent: number;
-}
-
-export interface OptimizationResult {
-  mode: 'BASELINE' | 'CRISISGRID';
-  metrics: OptimizationMetrics;
-  assignments: {
-    resourceId: string;
-    resourceName: string;
-    resourceType: string;
-    targetZoneId: string;
-    targetZoneName: string;
-    travelTimeMin: number;
-    priorityMatched: boolean;
-    routeUsed: string;
-  }[];
-  unservedZones: string[];
-}
-
 /**
  * Normalizes values between 0 and 100 for consistent scoring
  */
@@ -228,166 +204,6 @@ export function evaluateRoutes(
   ];
 }
 
-/**
- * Simulates both the Baseline "Nearest Available" and the CrisisGrid "Priority + Constraint-Aware" Optimization
- */
-export function runAllocationOptimization(
-  zones: Zone[],
-  resources: Resource[],
-  roads: RoadSegment[],
-  nh27Blocked = false
-): {
-  baseline: OptimizationResult;
-  crisisGrid: OptimizationResult;
-} {
-  const availableResources = resources.filter((r) => r.status === 'AVAILABLE');
-
-  // Baseline: Greedily assigns nearest resources without respecting critical zone priority weights or road blockages
-  const baselineAssignments: OptimizationResult['assignments'] = [];
-  const assignedResIds = new Set<string>();
-
-  // Baseline simply looks at first available resource for first zone in queue
-  zones.slice(0, 4).forEach((zone) => {
-    const res = availableResources.find((r) => !assignedResIds.has(r.id));
-    if (res) {
-      assignedResIds.add(res.id);
-      baselineAssignments.push({
-        resourceId: res.id,
-        resourceName: res.callsign,
-        resourceType: res.type,
-        targetZoneId: zone.id,
-        targetZoneName: zone.name,
-        travelTimeMin: nh27Blocked && zone.id === 'zone-c' ? 62 : 34,
-        priorityMatched: zone.priorityRank <= 3,
-        routeUsed: 'Unchecked Direct Path (NH-27)'
-      });
-    }
-  });
-
-  // CrisisGrid: Evaluates Priority Score x Served Demand with road constraints and capability compatibility
-  const crisisGridAssignments: OptimizationResult['assignments'] = [];
-  const crisisAssignedResIds = new Set<string>();
-
-  // Highest priority zones first
-  const highPriorityZones = [...zones].sort((a, b) => b.priorityScore - a.priorityScore);
-
-  for (const zone of highPriorityZones) {
-    if (crisisAssignedResIds.size >= availableResources.length) break;
-
-    // Check specific resource gaps in high priority zones
-    if (zone.resourceGaps.medicalTeams < 0) {
-      const medTeam = availableResources.find(
-        (r) => r.type === 'MEDICAL_TEAM' && !crisisAssignedResIds.has(r.id)
-      );
-      if (medTeam) {
-        crisisAssignedResIds.add(medTeam.id);
-        crisisGridAssignments.push({
-          resourceId: medTeam.id,
-          resourceName: medTeam.callsign,
-          resourceType: medTeam.type,
-          targetZoneId: zone.id,
-          targetZoneName: zone.name,
-          travelTimeMin: nh27Blocked ? 24 : 18,
-          priorityMatched: true,
-          routeUsed: nh27Blocked ? 'Route B (Ring Road East Link)' : 'Route A (NH-27 Bypass)'
-        });
-      }
-    }
-
-    if (zone.resourceGaps.ambulances < 0) {
-      const amb = availableResources.find(
-        (r) => r.type === 'AMBULANCE' && !crisisAssignedResIds.has(r.id)
-      );
-      if (amb) {
-        crisisAssignedResIds.add(amb.id);
-        crisisGridAssignments.push({
-          resourceId: amb.id,
-          resourceName: amb.callsign,
-          resourceType: amb.type,
-          targetZoneId: zone.id,
-          targetZoneName: zone.name,
-          travelTimeMin: nh27Blocked ? 26 : 19,
-          priorityMatched: true,
-          routeUsed: nh27Blocked ? 'Route B (Ring Road East Link)' : 'Route A (NH-27 Bypass)'
-        });
-      }
-    }
-
-    if (zone.resourceGaps.rescueTeams < 0) {
-      const rTeam = availableResources.find(
-        (r) => r.type === 'RESCUE_TEAM' && !crisisAssignedResIds.has(r.id)
-      );
-      if (rTeam) {
-        crisisAssignedResIds.add(rTeam.id);
-        crisisGridAssignments.push({
-          resourceId: rTeam.id,
-          resourceName: rTeam.callsign,
-          resourceType: rTeam.type,
-          targetZoneId: zone.id,
-          targetZoneName: zone.name,
-          travelTimeMin: 22,
-          priorityMatched: true,
-          routeUsed: 'Safe Elevated Corridor'
-        });
-      }
-    }
-
-    if (zone.resourceGaps.reliefUnits < 0) {
-      const relief = availableResources.find(
-        (r) => r.type === 'RELIEF_UNIT' && !crisisAssignedResIds.has(r.id)
-      );
-      if (relief) {
-        crisisAssignedResIds.add(relief.id);
-        crisisGridAssignments.push({
-          resourceId: relief.id,
-          resourceName: relief.callsign,
-          resourceType: relief.type,
-          targetZoneId: zone.id,
-          targetZoneName: zone.name,
-          travelTimeMin: 25,
-          priorityMatched: true,
-          routeUsed: 'Safe Logistics Truck Corridor'
-        });
-      }
-    }
-  }
-
-  // Calculate metrics
-  const baselineMetrics: OptimizationMetrics = {
-    averageResponseTimeMin: nh27Blocked ? 44 : 34,
-    totalTravelDistanceKm: 146,
-    unmetDemandPercent: 31,
-    priorityCoveragePercent: 68,
-    resourceUtilizationPercent: 71
-  };
-
-  const crisisGridMetrics: OptimizationMetrics = {
-    averageResponseTimeMin: nh27Blocked ? 24 : 21,
-    totalTravelDistanceKm: 121,
-    unmetDemandPercent: 18,
-    priorityCoveragePercent: 88,
-    resourceUtilizationPercent: 89
-  };
-
-  return {
-    baseline: {
-      mode: 'BASELINE',
-      metrics: baselineMetrics,
-      assignments: baselineAssignments,
-      unservedZones: ['zone-h', 'zone-a']
-    },
-    crisisGrid: {
-      mode: 'CRISISGRID',
-      metrics: crisisGridMetrics,
-      assignments: crisisGridAssignments,
-      unservedZones: ['zone-j']
-    }
-  };
-}
-
-/**
- * Generates explainable recommendation for the most critical zone
- */
 export function generatePrimaryRecommendation(
   zone: Zone,
   availableResources: Resource[],
@@ -419,11 +235,6 @@ export function generatePrimaryRecommendation(
       `Hospital capacity at ${zone.hospitalCapacityStress}% with limited medical teams on-site`,
       `Safe accessible path verified via ${routeDescription} (ETA: ${nh27Blocked ? '24' : '18'} min)`
     ],
-    expectedImpact: {
-      unmetDemandReduction: 18,
-      responseTimeReduction: 14,
-      coverageImprovement: 22
-    },
     status: 'PENDING',
     routeId: nh27Blocked ? 'route-ring-east' : 'route-nh27',
     suggestedAt: 'Just now'

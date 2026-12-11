@@ -30,7 +30,7 @@ class BackupPlan(BaseModel):
     proposed_quantity: int
     primary_eta_label: str
     backup_eta_label: str
-    projected_risk_reduction_pct: float
+    projected_risk_reduction_pct: Optional[float] = None
     status: Literal["PENDING", "APPROVED", "MODIFIED", "REJECTED"] = "PENDING"
     operator_id: Optional[str] = None
     operator_notes: Optional[str] = None
@@ -73,8 +73,7 @@ def generate_backup_plans(
                     target_node=str(sku.get("zone_id", "Z4")),
                     proposed_quantity=max(2, int(total * 0.2)),
                     primary_eta_label="PRIMARY: SHORTAGE (<10%)" if is_crit else "PRIMARY: <25% BUFFER",
-                    backup_eta_label="BACKUP: +14 min via Ring Road",
-                    projected_risk_reduction_pct=28.0 if is_crit else 18.0,
+                    backup_eta_label="Road ETA unavailable",
                 )
             )
 
@@ -94,8 +93,7 @@ def generate_backup_plans(
                 target_node=z_target,
                 proposed_quantity=3,
                 primary_eta_label=f"PRIMARY ({br}): BLOCKED",
-                backup_eta_label="BACKUP (Boat + Ring): +11 min",
-                projected_risk_reduction_pct=34.0,
+                backup_eta_label="Amphibious ETA unavailable",
             )
         )
 

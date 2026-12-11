@@ -1,3 +1,4 @@
+import type { PlanSnapshot, ReplanEvent } from './cityPlan';
 import { apiRequest } from './apiClient';
 
 export interface DispatchRecommendation {
@@ -63,17 +64,22 @@ export interface DispatchOptimizationResponse {
   };
 }
 
+interface PlanningInput {
+  previous?: PlanSnapshot;
+  simulation_id?: string;
+  demand_multiplier?: number;
+  road_depth_overrides_cm?: Record<string, number>;
+  reserve_stock?: boolean;
+}
+function plan(payload: PlanningInput) {
+  return apiRequest<PlanSnapshot & {replan_event: ReplanEvent | null; dispatch: DispatchOptimizationResponse; risk: import('./riskApi').RiskRankingResponse}>(
+    '/cities/varuna/plan', {method:'POST', body:JSON.stringify(payload)}
+  );
+}
+
 export const dispatchApi = {
-  optimize: (payload: {
-    simulation_id?: string;
-    demand_multiplier?: number;
-    road_depth_overrides_cm?: Record<string, number>;
-    reserve_stock?: boolean;
-  }) =>
-    apiRequest<DispatchOptimizationResponse>('/dispatch/optimize', {
-      method: 'POST',
-      body: JSON.stringify(payload)
-    }),
+  plan,
+  optimize: (payload: PlanningInput) => plan(payload).then(result => result.dispatch),
 
   getResults: (simulation_id?: string) =>
     apiRequest<DispatchOptimizationResponse>(

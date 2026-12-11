@@ -57,6 +57,8 @@ export const PriorityZonesView: React.FC = () => {
   const selectedSim = stateMap.get(selectedZone.id);
   const mlTest = evalMetrics?.models?.crisisgrid_ml;
 
+  if (!backendRisk || !backendState) return <EmptyState title="Awaiting district risk forecast" description="Start a Varuna session in Overview to load the five-zone ranking." />;
+
   return (
     <div className="flex-1 overflow-y-auto p-4 lg:p-5 space-y-4 bg-[#080E18] text-[#EAF1F8]">
       {/* Page Title */}
@@ -69,7 +71,7 @@ export const PriorityZonesView: React.FC = () => {
             Predictive Risk Intelligence
           </h1>
           <p className="text-xs text-[#A3B2C5] mt-0.5">
-            Zone-level 30-minute future impact prediction and explainable hybrid prioritization (Z1–Z5).
+            Zone-level 30-minute future impact prediction and forecast-based prioritization (Z1–Z5).
           </p>
         </div>
         <StatusBadge
@@ -83,7 +85,7 @@ export const PriorityZonesView: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         <MetricCard
           label="Model Algorithm"
-          value="RF + Hybrid"
+          value="RF composite impact"
           subtext={`Version ${backendRisk?.model_version ?? '1.0.0'}`}
           icon={<BrainCircuit className="w-4 h-4" />}
           accent="primary"
@@ -134,7 +136,7 @@ export const PriorityZonesView: React.FC = () => {
                   <th className="py-2 pr-3">Zone</th>
                   <th className="py-2 pr-3">Flood Depth</th>
                   <th className="py-2 pr-3">Pred Impact (T+30m)</th>
-                  <th className="py-2 pr-3">Hybrid Risk</th>
+                  <th className="py-2 pr-3">Risk score</th>
                   <th className="py-2 pr-3">Class</th>
                   <th className="py-2">Δ Prev</th>
                 </tr>

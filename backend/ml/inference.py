@@ -62,7 +62,7 @@ def predict_zone_risk(
     1. Extracts and validates features for all five Varuna zones.
     2. Loads the trained ML pipeline.
     3. Predicts 30-minute future impact Y_i(t+30).
-    4. Computes hybrid risk scores, classifications, and deterministic rankings.
+    4. Computes composite risk scores, classifications, and deterministic rankings.
     5. Returns structured JSON-serializable results.
     """
     features_by_zone = extract_all_zones_features(simulation_state)

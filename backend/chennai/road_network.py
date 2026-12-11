@@ -379,6 +379,10 @@ def compute_chennai_depot_routes(
             except nx.NetworkXNoPath:
                 pass
 
+            dry_roads = [g_dry[u][v]["road_id"] for u, v in zip(dry_path, dry_path[1:])]
+            dry_route_live_minutes = None
+            if dry_path and all(g_active.has_edge(u, v) for u, v in zip(dry_path, dry_path[1:])):
+                dry_route_live_minutes = round(sum(g_active[u][v]["weight"] for u, v in zip(dry_path, dry_path[1:])), 2)
             try:
                 path = nx.shortest_path(g_active, source=src, target=zid, weight="weight")
                 tt = float(nx.shortest_path_length(g_active, source=src, target=zid, weight="weight"))
@@ -396,7 +400,9 @@ def compute_chennai_depot_routes(
                         "zone_id": zid,
                         "accessible": True,
                         "travel_time_min": round(tt, 2),
-                        "baseline_dry_time_min": round(dry_time, 2),
+                        "baseline_dry_time_min": round(dry_time, 2) if dry_path else None,
+                        "dry_road_ids": dry_roads,
+                        "dry_route_live_minutes": dry_route_live_minutes,
                         "delay_min": round(max(0.0, tt - dry_time), 2),
                         "rerouted": rerouted,
                         "node_path": path,
@@ -413,7 +419,9 @@ def compute_chennai_depot_routes(
                         "zone_id": zid,
                         "accessible": False,
                         "travel_time_min": None,
-                        "baseline_dry_time_min": round(dry_time, 2),
+                        "baseline_dry_time_min": round(dry_time, 2) if dry_path else None,
+                        "dry_road_ids": dry_roads,
+                        "dry_route_live_minutes": dry_route_live_minutes,
                         "delay_min": None,
                         "rerouted": False,
                         "node_path": [],

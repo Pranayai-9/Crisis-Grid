@@ -1,12 +1,13 @@
 """Chennai Pilot Decision-Intelligence Engine.
 
-Reuses CrisisGrid's underlying ML Risk Engine, Layer-2 Hybrid Prioritization,
+Reuses CrisisGrid's underlying ML Risk Engine, forecast-based prioritization,
 MILP Resource Allocation Solver (scipy.optimize.milp), and Dijkstra Routing
 on Chennai's real-world Adyar-Velachery-Saidapet-T.Nagar-Guindy-Mylapore network.
 """
 
 from __future__ import annotations
 
+import math
 import time
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
@@ -21,11 +22,11 @@ from backend.ml.config import DEFAULT_HYBRID_RISK_CONFIG
 from backend.ml.inference import get_model_version, load_risk_model
 from backend.ml.risk_engine import (
     classify_risk_score,
-    compute_hybrid_risk_score,
+    composite_risk_score,
     extract_contributing_factors,
 )
 from backend.ml.schema import FEATURE_NAMES
-from backend.optimization.resources import ALL_RESOURCE_IDS
+from backend.optimization.resources import ALL_RESOURCE_IDS, RESOURCE_MAP
 from backend.optimization.solver import solve_resource_allocation
 
 
@@ -107,7 +108,7 @@ def evaluate_chennai_risk(
     rainfall_scale: float = 1.0,
     closed_roads: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
-    """Run CrisisGrid's ML + Layer-2 Hybrid Priority Risk Engine on Chennai's 6 pilot zones."""
+    """Run CrisisGrid's composite-impact forecast on Chennai's 6 pilot zones."""
     t0 = time.perf_counter()
     scenario = build_chennai_scenario_state(scenario_id, rainfall_scale=rainfall_scale)
     active_closed = list(closed_roads) if closed_roads is not None else list(scenario["default_closed_roads"])
@@ -135,8 +136,8 @@ def evaluate_chennai_risk(
         cond = scenario["zone_conditions"][zid]
         feat = features_by_zone[zid]
         pred_future = float(raw_preds[idx])
-        hybrid_score = compute_hybrid_risk_score(pred_future, feat, DEFAULT_HYBRID_RISK_CONFIG)
-        classification = classify_risk_score(hybrid_score, DEFAULT_HYBRID_RISK_CONFIG)
+        risk_score = composite_risk_score(pred_future)
+        classification = classify_risk_score(risk_score, DEFAULT_HYBRID_RISK_CONFIG)
         factors = extract_contributing_factors(pipeline, ordered_df.iloc[[idx]], feat, top_n=4)
 
         zone_results.append(
@@ -154,7 +155,7 @@ def evaluate_chennai_risk(
                 "active_incidents": cond["active_incidents"],
                 "road_accessibility_pct": feat["road_accessibility_pct"],
                 "predicted_future_impact": round(pred_future, 2),
-                "current_risk_score": round(hybrid_score, 2),
+                "current_risk_score": round(risk_score, 2),
                 "risk_classification": classification,
                 "priority_rank": 0,
                 "main_contributing_factors": factors,
@@ -240,7 +241,7 @@ def optimize_chennai_dispatch(
     depots = [d for d in CHENNAI_DEPOTS.keys() if d not in disabled_depots]
     zones = list(CHENNAI_ZONE_IDS)
     demand = estimate_chennai_demand(scenario, demand_multiplier=demand_multiplier)
-    zone_priority = {z["zone_id"]: float(z["current_risk_score"]) for z in risk_out["zones"]}
+    zone_priority = {z["zone_id"]: float(z["current_risk_score"]) / 100.0 for z in risk_out["zones"]}
 
     stock: Dict[Tuple[str, str], float] = {}
     dispatch_cap: Dict[str, float] = {}
@@ -308,6 +309,8 @@ def optimize_chennai_dispatch(
             for z in zones
         },
         "zone_risk_rankings": risk_out["zones"],
+        "risk_evaluation": risk_out,
+        "initial_demand": {z: {r: demand[z, r] for r in ALL_RESOURCE_IDS} for z in zones},
         "routes": routing["routes"],
         "road_edges": routing["edges"],
         "nodes": routing["nodes"],
@@ -325,13 +328,18 @@ def run_chennai_benchmark(
 ) -> Dict[str, Any]:
     """Compare Baseline (Static Nearest-Depot / Equal Split) vs. CrisisGrid (MILP + Flood-Aware Dijkstra)."""
     cg = optimize_chennai_dispatch(scenario_id=scenario_id, closed_roads=closed_roads)
-    scenario = build_chennai_scenario_state(scenario_id)
-    demand = estimate_chennai_demand(scenario)
+    return compare_chennai_plan(cg)
+
+
+def compare_chennai_plan(cg: Dict[str, Any]) -> Dict[str, Any]:
+    """Evaluate the static policy against the exact demand, availability and roads of this MILP run."""
+    scenario_id = cg["scenario_id"]
+    demand = {(z,r): qty for z, amounts in cg["initial_demand"].items() for r, qty in amounts.items()}
 
     # Naive Baseline: ignore flood road closures (assumes dry shortest path; fails if path is blocked!)
     # and splits depot stock equally across zones without risk-priority weighting.
     route_lookup = {(r["depot_id"], r["zone_id"]): r for r in cg["routes"]}
-    depots = list(CHENNAI_DEPOTS.keys())
+    depots = [d for d in CHENNAI_DEPOTS if d not in cg["unavailable_depots"]]
     zones = list(CHENNAI_ZONE_IDS)
 
     baseline_unmet: Dict[Tuple[str, str], float] = dict(demand)
@@ -339,20 +347,24 @@ def run_chennai_benchmark(
     baseline_blocked_failures = 0
 
     for d in depots:
+        slots = float(CHENNAI_DEPOTS[d]["dispatch_capacity"])
         for r in ALL_RESOURCE_IDS:
             avail = float(CHENNAI_DEPOTS[d]["stock"].get(r, 0.0))
             per_zone = avail / len(zones)
             for z in zones:
                 rt = route_lookup.get((d, z), {})
-                # Baseline blindly picks dry-weather shortest corridor; if its dry corridor
-                # shares a closed road or is inaccessible, dispatch fails/stalls.
-                if not rt.get("accessible", False) or rt.get("rerouted", False):
+                spec = RESOURCE_MAP[r]
+                used = min(baseline_unmet[(z, r)], per_zone, slots / spec.transport_requirements_slots)
+                if spec.is_discrete:
+                    used = math.floor(used)
+                if used <= 0:
+                    continue
+                slots -= used * spec.transport_requirements_slots
+                if rt.get("dry_route_live_minutes") is None:
                     baseline_blocked_failures += 1
                     continue
-                used = min(baseline_unmet[(z, r)], per_zone)
                 baseline_unmet[(z, r)] -= used
-                if used > 0 and rt.get("travel_time_min") is not None:
-                    baseline_travel_times.append(float(rt["travel_time_min"]))
+                baseline_travel_times.append(rt["dry_route_live_minutes"])
 
     total_demand = sum(demand.values())
     baseline_unmet_total = sum(baseline_unmet.values())
@@ -388,7 +400,7 @@ def run_chennai_benchmark(
             "varuna_environment": "Synthetic (5 zones, 73 nodes, 97 edges, controlled E1-E8)",
             "chennai_environment": "Real-World Pilot (6 Adyar-Velachery zones, 13 nodes, 19 arterial/bridge/subway edges, 2015/2020/2023 historical replay)",
             "shared_engines": [
-                "RandomForestRegressor (t+30 impact) + Layer-2 Hybrid Risk Scoring",
+                "RandomForestRegressor (t+30 composite impact) and forecast-based ranking",
                 "scipy.optimize.milp (HiGHS) Constrained Resource Allocator",
                 "NetworkX Flood-Aware Dijkstra Routing",
             ],

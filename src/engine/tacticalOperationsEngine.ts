@@ -57,8 +57,8 @@ export interface OptimizedDispatchRoute {
   toZone: VarunaZoneCode;
   pathNodeIds: string[];
   pathEdgeIds: string[];
-  etaMin: number;
-  detourDeltaMin: number;
+  etaMin: number | null;
+  detourDeltaMin: number | null;
   rerouted: boolean;
   reachable: boolean;
 }
@@ -91,7 +91,6 @@ export interface BackupPlan {
   proposedQuantity: number;
   primaryEtaLabel: string;
   backupEtaLabel: string;
-  projectedRiskReductionPct: number;
   previewEdgeIds: string[];
   status: 'PENDING' | 'APPROVED' | 'MODIFIED' | 'REJECTED';
   operatorId?: string;
@@ -299,9 +298,10 @@ export function runOptimizedAllocationAndRouting(
     const toNode = ZONE_TARGET_NODE[dt.toZone];
     const pathRes = findShortestRoute(fromNode, toNode, liveEdgeStates, failedBridges, `OPT_RT_${idx + 1}`, dt.callsign);
 
-    const baseEta = Math.max(5, Math.round(pathRes.totalDistanceMeters / 520));
-    const congEta = Math.round(baseEta * adversity.evacuationCongestionMult);
-    const rerouted = failedBridges.size > 0 || adversity.landslideNh48North;
+    const dry = findShortestRoute(fromNode, toNode, new Map(), new Set());
+    const congEta = pathRes.reachable ? Math.round(pathRes.estimatedMinutes * adversity.evacuationCongestionMult) : null;
+    const dryEta = dry.reachable ? Math.round(dry.estimatedMinutes * adversity.evacuationCongestionMult) : null;
+    const rerouted = dry.reachable && pathRes.reachable && dry.pathEdgeIds.join(',') !== pathRes.pathEdgeIds.join(',');
 
     routes.push({
       id: `OPT_RT_${idx + 1}`,
@@ -315,7 +315,7 @@ export function runOptimizedAllocationAndRouting(
       pathNodeIds: pathRes.pathNodeIds,
       pathEdgeIds: pathRes.pathEdgeIds,
       etaMin: congEta,
-      detourDeltaMin: rerouted ? Math.round(congEta * 0.28 + 4) : 0,
+      detourDeltaMin: congEta !== null && dryEta !== null ? congEta - dryEta : null,
       rerouted,
       reachable: pathRes.reachable
     });
@@ -364,8 +364,8 @@ export function runOptimizedAllocationAndRouting(
         targetZone: sku.zone_id,
         proposedQuantity: isCrit ? Math.max(2, Math.round(sku.total_stock * 0.2)) : sku.reserved_safety_buffer,
         primaryEtaLabel: isCrit ? 'PRIMARY: CRITICAL (<10%)' : 'PRIMARY: BUFFER (<25%)',
-        backupEtaLabel: `BACKUP (${altWh}): +${Math.max(8, Math.round(altPath.totalDistanceMeters / 480))} min`,
-        projectedRiskReductionPct: isCrit ? 29 : 18,
+        backupEtaLabel: altPath.reachable ? `Backup from ${altWh}: ${altPath.estimatedMinutes} min` : 'Backup route unreachable',
+
         previewEdgeIds: altPath.pathEdgeIds,
         status: 'PENDING'
       });
@@ -407,8 +407,8 @@ export function runOptimizedAllocationAndRouting(
       targetZone,
       proposedQuantity: 3,
       primaryEtaLabel: `PRIMARY (${br}): BLOCKED`,
-      backupEtaLabel: 'BACKUP (Amphibious): +11 min',
-      projectedRiskReductionPct: 34,
+      backupEtaLabel: altPath.reachable ? `Backup road route: ${altPath.estimatedMinutes} min` : 'Backup road route unreachable',
+
       previewEdgeIds: altPath.pathEdgeIds,
       status: 'PENDING'
     });

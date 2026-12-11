@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import {
   Zone,
   Hospital,
@@ -43,13 +43,6 @@ import {
   INITIAL_BRIDGES,
   INITIAL_DRAINAGE_NODES
 } from '../data/mockData';
-import {
-  updateZonePriorities,
-  runAllocationOptimization,
-  evaluateRoutes,
-  generatePrimaryRecommendation,
-  OptimizationResult
-} from '../simulation/engine';
 import { buildCanonicalSnapshots } from '../simulation/snapshots';
 import {
   calculateHydrologicalTelemetry,
@@ -64,9 +57,11 @@ import {
   TwinScenarioId,
   TwinSimulationState
 } from '../simulation/stepSimulation';
-import { checkBackendHealth, BackendHealthResponse } from '../services/apiClient';
+import { INFRA_ROAD_NODES, INFRA_ROAD_EDGES, type LiveEdgeState } from '../digital-twin/network/routingEngine';
+import { apiRequest, checkBackendHealth, BackendHealthResponse } from '../services/apiClient';
 import { simulationApi, BackendSimulationState, BackendZoneState } from '../services/simulationApi';
-import { riskApi, RiskRankingResponse, ZoneRiskPrediction } from '../services/riskApi';
+import { RiskRankingResponse, ZoneRiskPrediction } from '../services/riskApi';
+import { snapshotOf, type PlanSnapshot } from '../services/cityPlan';
 import { dispatchApi, DispatchOptimizationResponse } from '../services/dispatchApi';
 
 const CANONICAL_FRONTEND_ZONE_IDS = new Set(['zone-a', 'zone-h', 'zone-b', 'zone-c', 'zone-e']);
@@ -82,6 +77,10 @@ export interface AlertNotification {
 }
 
 interface SimulationContextType {
+  edgeStates: Map<string, LiveEdgeState>;
+  failedBridges: Set<string>;
+  setManualFailedBridges: React.Dispatch<React.SetStateAction<Set<string>>>;
+  setManualRoadOverrides: React.Dispatch<React.SetStateAction<Record<string, LiveEdgeState['status']>>>;
   currentMode: SimulationMode;
   setSimulationMode: (mode: SimulationMode) => void;
   snapshots: SimulationSnapshot[];
@@ -129,7 +128,6 @@ interface SimulationContextType {
   nh27Blocked: boolean;
   activeAlert: AlertNotification | null;
   currentRecommendation: Recommendation | null;
-  optimizationResult: { baseline: OptimizationResult; crisisGrid: OptimizationResult };
   isOptimizing: boolean;
   backendConnected: boolean;
   backendHealth: BackendHealthResponse | null;
@@ -168,7 +166,7 @@ interface SimulationContextType {
     criticalZonesCount: number;
     resourcesDeployedCount: number;
     totalResourcesCount: number;
-    unmetDemandPercent: number;
+    unmetDemandPercent: number | null;
     roadsBlockedCount: number;
     forecastStress: 'MODERATE' | 'HIGH' | 'CRITICAL';
   };
@@ -336,6 +334,44 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     buildInitialTwinState('SCENARIO_A')
   );
 
+  const [manualRoadOverrides, setManualRoadOverrides] = useState<
+    Record<string, 'OPEN' | 'AT_RISK' | 'BLOCKED'>
+  >({});
+  const [manualFailedBridges, setManualFailedBridges] = useState<Set<string>>(() => new Set());
+  const { edgeStates, failedBridges } = useMemo(() => {
+    const nodeMap = new Map(INFRA_ROAD_NODES.map((n) => [n.id, n]));
+    const floodStageOffsetY = Math.max(0, (twinSimState.riverLevel - 1.8) * 0.3);
+    const floodplainWaterY = Math.max(0.15, 0.28 + floodStageOffsetY * 0.85);
+    const failed = new Set<string>(manualFailedBridges);
+    if (twinSimState.riverLevel >= 5.5) failed.add('B3');
+
+    const map = new Map<string, LiveEdgeState>();
+    for (const edge of INFRA_ROAD_EDGES) {
+      const a = nodeMap.get(edge.startNodeId);
+      const b = nodeMap.get(edge.endNodeId);
+      const minY = Math.min(a?.position.y ?? 2, b?.position.y ?? 2);
+      const isSouthFloodplain = Math.max(a?.position.z ?? 0, b?.position.z ?? 0) > 15;
+      const floodDepth = Math.max(0, Number((floodplainWaterY - minY).toFixed(2)));
+
+      let status: LiveEdgeState['status'] = 'OPEN';
+      if (edge.bridgeId && failed.has(edge.bridgeId)) {
+        status = 'BLOCKED';
+      } else if (nh27Blocked && edge.roadClass === 'STATE_HIGHWAY') {
+        status = 'BLOCKED';
+      } else if (isSouthFloodplain && floodDepth > 0.35) {
+        status = 'BLOCKED';
+      } else if (isSouthFloodplain && floodDepth > 0.05) {
+        status = 'AT_RISK';
+      }
+
+      const override = manualRoadOverrides[edge.id];
+      if (override) status = override;
+
+      map.set(edge.id, { status, floodDepth });
+    }
+
+    return {edgeStates:map, failedBridges:failed};
+  }, [manualFailedBridges, twinSimState.riverLevel, nh27Blocked, manualRoadOverrides]);
   // Sync twinSimState hydrology & zones back into shared CrisisGrid state
   const syncTwinToSharedState = useCallback((next: TwinSimulationState) => {
     setFloodInputs({
@@ -350,94 +386,83 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     setIncidents(next.incidents);
   }, []);
 
-  // Fixed-step accumulator timer (decoupled from 3D rendering frame rate)
-  // Real 1s = 5 simulated minutes * speed (1x=5m/s, 2x=10m/s, 5x=25m/s, 10x=50m/s)
+  const twinRef = useRef(twinSimState);
+  const twinEpoch = useRef(0);
+  const pendingStep = useRef(Promise.resolve());
+  const autoStepPending = useRef(false);
+
+  const publishTwin = useCallback((state: TwinSimulationState) => {
+    twinRef.current = state;
+    setTwinSimState(state);
+  }, []);
+
+  const advanceTwin = useCallback((minutes: number, controls: Partial<TwinSimulationState> = {}) => {
+    const epoch = twinEpoch.current;
+    const task = pendingStep.current.then(async () => {
+      if (epoch !== twinEpoch.current) return;
+      const state = {...twinRef.current, ...controls};
+      const next = await apiRequest<TwinSimulationState>('/cities/varuna/twin/step', {
+        method:'POST', body:JSON.stringify({state, minutes, weights:priorityWeights})
+      });
+      if (epoch !== twinEpoch.current) return;
+      publishTwin({...next, speed:twinRef.current.speed, isRunning:twinRef.current.isRunning});
+      syncTwinToSharedState(next);
+    }).catch(error => {
+      if (epoch !== twinEpoch.current) return;
+      publishTwin({...twinRef.current, isRunning:false});
+      setIsPaused(true);
+      setActiveAlert({id:'twin-step-error', title:'Twin simulation paused', type:'WARNING',
+        message:String(error), timestamp:new Date().toLocaleTimeString()});
+    });
+    pendingStep.current = task;
+    return task;
+  }, [priorityWeights, publishTwin, syncTwinToSharedState]);
+
   useEffect(() => {
     if (!twinSimState.isRunning) return;
     const timer = setInterval(() => {
-      setTwinSimState((prev) => {
-        const next = stepSimulation(prev, 5 * prev.speed, priorityWeights);
-        syncTwinToSharedState(next);
-        return next;
-      });
+      if (autoStepPending.current) return;
+      autoStepPending.current = true;
+      void advanceTwin(5 * twinRef.current.speed).finally(() => { autoStepPending.current = false; });
     }, 1000);
     return () => clearInterval(timer);
-  }, [twinSimState.isRunning, priorityWeights, syncTwinToSharedState]);
+  }, [twinSimState.isRunning, advanceTwin]);
 
   const startTwinSim = useCallback(() => {
-    setTwinSimState((prev) => ({ ...prev, isRunning: true }));
+    publishTwin({...twinRef.current, isRunning:true});
     setIsPaused(false);
-  }, []);
-
+  }, [publishTwin]);
+  const resumeTwinSim = startTwinSim;
   const pauseTwinSim = useCallback(() => {
-    setTwinSimState((prev) => ({ ...prev, isRunning: false }));
+    twinEpoch.current++;
+    publishTwin({...twinRef.current, isRunning:false});
     setIsPaused(true);
-  }, []);
+  }, [publishTwin]);
 
-  const resumeTwinSim = useCallback(() => {
-    setTwinSimState((prev) => ({ ...prev, isRunning: true }));
-    setIsPaused(false);
-  }, []);
+  const selectTwinScenario = useCallback((scenarioId: TwinScenarioId) => {
+    twinEpoch.current++;
+    const fresh = buildInitialTwinState(scenarioId);
+    publishTwin(fresh);
+    syncTwinToSharedState(fresh);
+    setCurrentScenarioId(scenarioId);
+    const sc = TWIN_SCENARIOS.find(s => s.id === scenarioId);
+    if (sc) setCurrentScenarioName(sc.name);
+    setNh27Blocked(scenarioId === 'SCENARIO_C' || scenarioId === 'SCENARIO_D');
+  }, [buildInitialTwinState, publishTwin, syncTwinToSharedState]);
 
   const resetTwinSim = useCallback(() => {
-    setTwinSimState((prev) => {
-      const reset = buildInitialTwinState(prev.scenarioId);
-      syncTwinToSharedState(reset);
-      return reset;
-    });
+    selectTwinScenario(twinRef.current.scenarioId);
     setIsPaused(true);
-  }, [buildInitialTwinState, syncTwinToSharedState]);
+  }, [selectTwinScenario]);
 
-  const stepTwinSim = useCallback(
-    (deltaMinutes = 5) => {
-      setTwinSimState((prev) => {
-        const next = stepSimulation(prev, deltaMinutes, priorityWeights);
-        syncTwinToSharedState(next);
-        return next;
-      });
-    },
-    [priorityWeights, syncTwinToSharedState]
-  );
-
+  const stepTwinSim = useCallback((minutes = 5) => { void advanceTwin(minutes); }, [advanceTwin]);
   const setTwinSimSpeed = useCallback((speed: 1 | 2 | 5 | 10) => {
-    setTwinSimState((prev) => ({ ...prev, speed }));
-  }, []);
-
-  const selectTwinScenario = useCallback(
-    (scenarioId: TwinScenarioId) => {
-      const fresh = buildInitialTwinState(scenarioId);
-      setTwinSimState(fresh);
-      syncTwinToSharedState(fresh);
-      setCurrentScenarioId(scenarioId);
-      const sc = TWIN_SCENARIOS.find((s) => s.id === scenarioId);
-      if (sc) setCurrentScenarioName(sc.name);
-      setNh27Blocked(scenarioId === 'SCENARIO_C' || scenarioId === 'SCENARIO_D');
-    },
-    [buildInitialTwinState, syncTwinToSharedState]
-  );
-
-  const updateTwinEnvControls = useCallback(
-    (params: {
-      rainfallIntensity?: number;
-      damRelease?: number;
-      drainageEffectiveness?: number;
-      riverLevelOffset?: number;
-    }) => {
-      setTwinSimState((prev) => {
-        const updated: TwinSimulationState = {
-          ...prev,
-          rainfallIntensity: params.rainfallIntensity ?? prev.rainfallIntensity,
-          damRelease: params.damRelease ?? prev.damRelease,
-          drainageEffectiveness: params.drainageEffectiveness ?? prev.drainageEffectiveness,
-          riverLevelOffset: params.riverLevelOffset ?? prev.riverLevelOffset
-        };
-        const next = stepSimulation(updated, 0, priorityWeights);
-        syncTwinToSharedState(next);
-        return next;
-      });
-    },
-    [priorityWeights, syncTwinToSharedState]
-  );
+    publishTwin({...twinRef.current, speed});
+  }, [publishTwin]);
+  const updateTwinEnvControls = useCallback((controls: Partial<Pick<TwinSimulationState,
+    'rainfallIntensity' | 'damRelease' | 'drainageEffectiveness' | 'riverLevelOffset'>>) => {
+    void advanceTwin(0, controls);
+  }, [advanceTwin]);
 
   // Active snapshot for Mission Replay mode
   const activeSnapshot = useMemo(() => {
@@ -453,14 +478,20 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const [backendDispatch, setBackendDispatch] = useState<DispatchOptimizationResponse | null>(null);
   const [backendError, setBackendError] = useState<string | null>(null);
 
+  const previousPlan = useRef<PlanSnapshot | undefined>(undefined);
+  const syncSequence = useRef(0);
   const syncFromBackend = useCallback(async (simId: string, stateSnapshot?: BackendSimulationState) => {
+    const sequence = ++syncSequence.current;
     setBackendLoading(true);
     try {
-      const [st, rk, dp] = await Promise.all([
+      const [st, result] = await Promise.all([
         stateSnapshot ? Promise.resolve(stateSnapshot) : simulationApi.getState(simId),
-        riskApi.predict(simId),
-        dispatchApi.optimize({ simulation_id: simId })
+        dispatchApi.plan({ simulation_id: simId })
       ]);
+      if (sequence !== syncSequence.current) return;
+      const {risk:rk, dispatch:dp} = result;
+      if (st.state_version !== rk.state_version || st.state_version !== dp.state_version) throw new Error('Session advanced during sync. Refresh the current snapshot.');
+      previousPlan.current = snapshotOf(result);
       setBackendState(st);
       setBackendRisk(rk);
       setBackendDispatch(dp);
@@ -468,9 +499,10 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       setBackendConnected(true);
       setBackendError(null);
     } catch (err) {
+      if (sequence !== syncSequence.current) return;
       setBackendError(err instanceof Error ? err.message : 'Backend sync failed');
     } finally {
-      setBackendLoading(false);
+      if (sequence === syncSequence.current) setBackendLoading(false);
     }
   }, []);
 
@@ -503,6 +535,7 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       if (!backendSimulationId) return;
       setBackendLoading(true);
       try {
+        if (steps === 0) { await syncFromBackend(backendSimulationId); return; }
         const nextSt = await simulationApi.step(backendSimulationId, steps, roadOverrides);
         await syncFromBackend(backendSimulationId, nextSt);
       } catch (err) {
@@ -533,8 +566,9 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         if (cancelled) return;
         setBackendSimulationId(started.simulation_id);
         await syncFromBackend(started.simulation_id, started);
-      } catch {
+      } catch (err) {
         if (!cancelled) {
+          setBackendError(String(err));
           setBackendConnected(false);
         }
       }
@@ -546,15 +580,9 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
 
   // Compute live updated zones: use authoritative Python backend ML risk + simulation state when connected
   const zones = useMemo(() => {
-    const baseZones = updateZonePriorities(
-      CANONICAL_INITIAL_ZONES,
-      priorityWeights,
-      rainfallMultiplier,
-      waterLevelOffset,
-      incidentMultiplier
-    );
+    const baseZones = CANONICAL_INITIAL_ZONES;
     if (!backendConnected || !backendRisk || !backendState) {
-      return baseZones;
+      return baseZones; // Static scenario preview until the district session is ready.
     }
     const riskByFrontendId = new Map<string, ZoneRiskPrediction>(
       backendRisk.zones.map((z) => [z.frontend_id, z])
@@ -579,7 +607,7 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         );
         return {
           ...z,
-          priorityScore: Math.round(rk.current_risk_score),
+          priorityScore: rk.current_risk_score,
           priorityRank: rk.priority_rank,
           severity: sevMap[rk.risk_classification] || z.severity,
           predictedDemandLevel: sevMap[rk.risk_classification] || z.predictedDemandLevel,
@@ -588,6 +616,9 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
           populationExposed: Math.round(
             st.population_state.total_population * (st.population_state.population_exposure_pct / 100.0)
           ),
+          incidentGrowthRate: st.population_state.incident_growth_rate_pct,
+          hospitalCapacityStress: 100 - st.infrastructure_state.hospital_capacity_remaining_pct,
+          shelterOccupancy: 100 - st.infrastructure_state.shelter_capacity_remaining_pct,
           roadAccessibilityPercent: Math.round(st.infrastructure_state.road_accessibility_pct),
           reasoning: [
             `ML 30-min Predicted Impact: ${rk.predicted_future_impact.toFixed(1)}/100 (${rk.risk_classification})`,
@@ -608,24 +639,24 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     return incidents.find((i) => i.id === selectedIncidentId) || null;
   }, [incidents, selectedIncidentId]);
 
-  // Compute live routes for selected zone
-  const activeRoutes = useMemo(() => {
-    return evaluateRoutes(selectedZoneId, roads, nh27Blocked);
-  }, [selectedZoneId, roads, nh27Blocked]);
-
-  // Compute optimization result
-  const [optimizationResult, setOptimizationResult] = useState(() =>
-    runAllocationOptimization(zones, resources, roads, nh27Blocked)
-  );
-
-  // Compute current primary recommendation
-  const [currentRecommendation, setCurrentRecommendation] = useState<Recommendation | null>(() =>
-    generatePrimaryRecommendation(
-      zones.find((z) => z.id === 'zone-c') || zones[0],
-      resources.filter((r) => r.status === 'AVAILABLE'),
-      nh27Blocked
-    )
-  );
+  const activeRoutes = useMemo<RouteOption[]>(() => {
+    const recs = backendDispatch?.recommendations.filter(r => r.destination_zone === selectedZone.code) ?? [];
+    return recs.map(r => ({id:r.dispatch_id, name:r.road_segments_used.join(' → '), originName:r.warehouse_id,
+      destinationName:selectedZone.name, etaMinutes:r.estimated_travel_time_min, distanceKm:r.distance_km,
+      accessibilityPercent:null, riskLevel:null, blockedSegmentsCount:0, isRecommended:true, waypoints:[], hazards:[]}));
+  }, [backendDispatch, selectedZone]);
+  const [currentRecommendation, setCurrentRecommendation] = useState<Recommendation | null>(null);
+  useEffect(() => {
+    const rec = backendDispatch?.recommendations.find(r => r.destination_zone === selectedZone.code);
+    setCurrentRecommendation(rec ? {
+      id:rec.dispatch_id, zoneId:selectedZone.id, zoneName:selectedZone.name, resourceId:rec.resource_id,
+      resourceName:rec.resource_name, resourceType:rec.resource_id === 'ambulances' ? 'AMBULANCE' :
+        rec.resource_category === 'RESCUE' ? 'RESCUE_TEAM' : rec.resource_category === 'MEDICAL' ? 'MEDICAL_TEAM' : 'RELIEF_UNIT',
+      action:`Dispatch ${rec.allocated_quantity} ${rec.measurement_unit} from ${rec.warehouse_id} to ${selectedZone.name}`,
+      priorityScore:rec.allocation_priority, reasoning:[rec.dispatch_explanation], status:'PENDING',
+      suggestedAt:backendRisk?.zones[0]?.prediction_timestamp ?? ''
+    } : null);
+  }, [backendDispatch, selectedZone, backendRisk]);
 
   // Recompute KPIs
   const kpis = useMemo(() => {
@@ -646,11 +677,11 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       criticalZonesCount: criticalZones,
       resourcesDeployedCount: deployedRes,
       totalResourcesCount: resources.length,
-      unmetDemandPercent: nh27Blocked ? 28 : 22,
+      unmetDemandPercent: backendDispatch ? 100 - backendDispatch.metrics.normalized_fulfillment_percent : null,
       roadsBlockedCount: blockedRoads,
       forecastStress: stress
     };
-  }, [incidents, zones, resources, roads, nh27Blocked, rainfallMultiplier]);
+  }, [incidents, zones, resources, roads, nh27Blocked, rainfallMultiplier, backendDispatch]);
 
   // Update timestamps occasionally
   useEffect(() => {
@@ -661,25 +692,30 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     return () => clearInterval(timer);
   }, [isPaused]);
 
-  // Run Allocation Optimization with animation
-  const runOptimization = useCallback(() => {
+  const requestOptimization = useCallback(async (closure = false) => {
+    if (!backendSimulationId) {
+      setBackendError('Start a backend simulation to calculate dispatch.');
+      return;
+    }
     setIsOptimizing(true);
-    setTimeout(() => {
-      const res = runAllocationOptimization(zones, resources, roads, nh27Blocked);
-      setOptimizationResult(res);
-
-      const topZone = zones.find((z) => z.id === selectedZoneId) || zones[0];
-      const newRec = generatePrimaryRecommendation(
-        topZone,
-        resources.filter((r) => r.status === 'AVAILABLE'),
-        nh27Blocked
-      );
-      setCurrentRecommendation(newRec);
-
+    try {
+      const output = await dispatchApi.plan({simulation_id:backendSimulationId,
+        previous:closure && previousPlan.current?.context_id === backendSimulationId ? previousPlan.current : undefined,
+        road_depth_overrides_cm:closure ? {'NH-27':110} : undefined});
+      const result = output.dispatch;
+      previousPlan.current = snapshotOf(output);
+      setBackendDispatch(result);
+      setNh27Blocked(result.nh27_closed);
+      setBackendError(null);
+      setActiveAlert({id:'plan-'+Date.now(), title:'Dispatch plan updated', type:'INFO',
+        message:`${result.solver_status} · ${result.recommendations.length} proposed dispatches${output.replan_event ? ` · ${output.replan_event.invalidated_assignment_ids.length} previous assignments invalidated` : ''}`, timestamp:new Date().toLocaleTimeString()});
+    } catch (error) {
+      setBackendError(String(error));
+    } finally {
       setIsOptimizing(false);
-      setLastUpdated('Optimized just now');
-    }, 650);
-  }, [zones, resources, roads, nh27Blocked, selectedZoneId]);
+    }
+  }, [backendSimulationId]);
+  const runOptimization = useCallback(() => { void requestOptimization(); }, [requestOptimization]);
 
   // Select Zone
   const selectZone = useCallback((zoneId: string) => {
@@ -692,9 +728,18 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   }, []);
 
   // Accept Recommendation
-  const acceptRecommendation = useCallback((notes?: string) => {
+  const acceptRecommendation = useCallback(async (notes?: string) => {
     if (!currentRecommendation) return;
 
+    const item = backendDispatch?.recommendations.find(r => r.dispatch_id === currentRecommendation.id);
+    if (!item || !backendSimulationId || currentRecommendation.status !== 'PENDING') return;
+    try {
+      await dispatchApi.confirm(backendSimulationId, [{dispatch_id:item.dispatch_id, warehouse_id:item.warehouse_id,
+        resource_id:item.resource_id, quantity:item.allocated_quantity}]);
+    } catch (error) {
+      setBackendError(String(error));
+      return;
+    }
     const acceptedRec = { ...currentRecommendation, status: 'ACCEPTED' as const };
     setCurrentRecommendation(acceptedRec);
 
@@ -722,7 +767,7 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       operatorDecision: 'ACCEPTED',
       operatorNotes: notes || 'Operator accepted system recommendation with standard protocol.',
       result: `${acceptedRec.resourceName} dispatched; tracking transit via telemetry.`,
-      impactMetric: `Estimated unmet demand reduced by ${acceptedRec.expectedImpact.unmetDemandReduction}%`
+      impactMetric: `Confirmed ${item.allocated_quantity} ${item.measurement_unit}`
     };
 
     setDecisionLog((prev) => [logEntry, ...prev]);
@@ -734,7 +779,8 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       timestamp: '15:46',
       type: 'SUCCESS'
     });
-  }, [currentRecommendation, selectedZone]);
+    await syncFromBackend(backendSimulationId);
+  }, [currentRecommendation, selectedZone, backendSimulationId, backendDispatch, syncFromBackend]);
 
   // Modify Recommendation
   const modifyRecommendation = useCallback((modifiedTargetZoneId: string, notes?: string) => {
@@ -842,47 +888,7 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     });
   }, []);
 
-  // Run Replanning
-  const runReplanning = useCallback(() => {
-    setIsOptimizing(true);
-    setTimeout(() => {
-      const res = runAllocationOptimization(zones, resources, roads, true);
-      setOptimizationResult(res);
-
-      const zoneC = zones.find((z) => z.id === 'zone-c') || zones[0];
-      const newRec = generatePrimaryRecommendation(
-        zoneC,
-        resources.filter((r) => r.status === 'AVAILABLE'),
-        true
-      );
-      setCurrentRecommendation(newRec);
-
-      setIsOptimizing(false);
-
-      const logEntry: DecisionLogEntry = {
-        id: `dec-${Date.now()}`,
-        timestamp: '15:50',
-        situation: 'NH-27 Arterial Bypass breached; primary corridor inaccessible',
-        recommendation: 'Switch transit corridor to Route B (Ring Road East Link); adjust ETA to 24 min',
-        reason: 'Automated replanning identified optimal alternate path with zero flooded segments',
-        operatorDecision: 'ACCEPTED',
-        operatorNotes: 'Replanning plan confirmed by incident commander.',
-        result: 'All dispatched units instructed to take Ring Road East detour immediately.',
-        impactMetric: 'Zero vehicle stranding; uninterrupted patient transit'
-      };
-
-      setDecisionLog((prev) => [logEntry, ...prev]);
-
-      setActiveAlert({
-        id: `alert-replan-${Date.now()}`,
-        title: 'REPLANNING COMPLETE',
-        message: 'New operational plan generated. Route B (Ring Road East) designated as primary accessible corridor.',
-        timestamp: '15:50',
-        type: 'SUCCESS',
-        requiresReplanning: false
-      });
-    }, 700);
-  }, [zones, resources, roads]);
+  const runReplanning = useCallback(() => { void requestOptimization(true); }, [requestOptimization]);
 
   // Apply Scenario Preset
   const applyScenarioPreset = useCallback((presetId: string) => {
@@ -1248,7 +1254,7 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     setResources(snap.resources);
     setIncidents(snap.incidents);
     setSelectedZoneId(snap.selectedZoneId);
-    setCurrentRecommendation(snap.recommendation);
+    setCurrentRecommendation(null);
     setDecisionLog(snap.decisionLog);
     setCurrentMode('LIVE_COMMAND');
     setActiveAlert({
@@ -1340,6 +1346,7 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   return (
     <SimulationContext.Provider
       value={{
+        edgeStates, failedBridges, setManualFailedBridges, setManualRoadOverrides,
         currentMode,
         setSimulationMode: setCurrentMode,
         snapshots,
@@ -1377,7 +1384,6 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         nh27Blocked: effectiveNh27Blocked,
         activeAlert,
         currentRecommendation: effectiveRecommendation,
-        optimizationResult,
         isOptimizing,
         backendConnected,
         backendHealth,

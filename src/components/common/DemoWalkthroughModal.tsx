@@ -97,7 +97,7 @@ export const DemoWalkthroughModal: React.FC = () => {
       tagline: 'Maximizing priority coverage while respecting road & capacity limits',
       tab: 'allocation',
       description:
-        'Unlike naive "nearest available" dispatching, the CrisisGrid solver routes Trauma Response Alpha-03 and ALS ambulances to critical zones first, reducing unmet demand by 18%.',
+        'Inspect the proposed missions and the measured baseline results for the active scenario.',
       actionName: 'Run CrisisGrid Optimization Solver',
       actionHandler: () => runOptimization(),
       highlightedFocus: 'Baseline vs. CrisisGrid Comparative Solver'
@@ -117,7 +117,7 @@ export const DemoWalkthroughModal: React.FC = () => {
       tagline: 'Human-in-the-Loop retains ultimate command authority',
       tab: 'overview',
       description:
-        'CrisisGrid provides complete causal reasoning: why Trauma Response Alpha-03 was selected, expected impact on unmet demand (-18%), and safe route. The operator reviews and accepts the dispatch.',
+        'CrisisGrid provides complete causal reasoning: why Trauma Response Alpha-03 was selected, allocated quantities, and safe route. The operator reviews and accepts the dispatch.',
       actionName: 'Accept Recommendation',
       actionHandler: () => acceptRecommendation('Commander authorized dispatch in demo step 8.'),
       highlightedFocus: 'Explainable Reasoning Panel with Accept/Modify/Reject'

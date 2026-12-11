@@ -81,6 +81,7 @@ export type MissionStatus =
   | 'CLOSED';
 
 export interface DradiAssignment {
+  demandId: string;
   assignmentId: string;
   kind: 'UNIT_DISPATCH' | 'COMMODITY_FLOW';
   resourceId: string;
@@ -139,9 +140,9 @@ export interface DradiPlan {
 
 export interface BaselineMetricRow {
   strategy: string;
-  criticalFulfillmentPct: number;
+  criticalFulfillmentPct: number | null;
   weightedUnmetDemand: number;
-  avgResponseTimeMin: number;
+  avgResponseTimeMin: number | null;
   fairnessDispersion: number;
-  routeFeasibilityPct: number;
+  routeFeasibilityPct: number | null;
 }

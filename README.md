@@ -7,6 +7,8 @@
 [![Scikit-Learn](https://img.shields.io/badge/ML-RandomForest-F7931E?style=flat-square)](https://scikit-learn.org/)
 [![SciPy MILP](https://img.shields.io/badge/Optimization-MILP%20%2B%20Dijkstra-F59E0B?style=flat-square)](https://scipy.org/)
 
+[Current city architecture, scientific corrections and regression results](docs/CITY_PLATFORM.md)
+
 > **The Decision Intelligence Layer for Disaster Response.**  
 > *From fragmented disaster data to prioritized, constrained, and dynamically replanned action.*
 
@@ -61,7 +63,7 @@ India operates a mature institutional digital backbone steered by the **National
 +-----------------------------------------------------------------------------------+
 |                        FASTAPI BACKEND (backend/main.py)                          |
 |  ├── Simulation Engine      (backend/ml/simulator.py — Hydrological & E1–E8)      |
-|  ├── Predictive Risk Engine (backend/ml/inference.py — RandomForest + Hybrid)     |
+|  ├── Predictive Risk Engine (backend/ml/inference.py — composite impact forecast)     |
 |  ├── MILP & Routing Solver  (backend/optimization/ — scipy.optimize.milp + NX)    |
 |  └── Experimentation Lab    (backend/experiments/ — Sweeps, Invariants & Figures) |
 +-----------------------------------------------------------------------------------+

@@ -1,3 +1,4 @@
+import { useDecision } from '../../services/useDecision';
 import React, { useState, useMemo } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
@@ -105,7 +106,7 @@ export const LandingPage: React.FC = () => {
     labels: true
   };
 
-  const { edgeStates, liveRoutes } = useMemo(() => {
+  const edgeStates = useMemo(() => {
     const map = new Map<string, LiveEdgeState>();
     const nodeMap = new Map(INFRA_ROAD_NODES.map((n) => [n.id, n]));
     for (const edge of INFRA_ROAD_EDGES) {
@@ -116,12 +117,13 @@ export const LandingPage: React.FC = () => {
         floodDepth: previewFloodBoost && isSouth ? 0.3 : 0
       });
     }
-    return {
-      edgeStates: map,
-      liveRoutes: computeLiveEmergencyRoutes(map, new Set())
-    };
+    return map;
   }, [previewFloodBoost]);
 
+  const preview = useDecision<{routes:ReturnType<typeof computeLiveEmergencyRoutes>}>(
+    '/cities/varuna/routes', {edges:[...edgeStates], failedBridges:[]}
+  );
+  const liveRoutes = preview.data?.routes ?? [];
   const floodOffset = previewFloodBoost ? 1.15 : 0.45;
 
   return (

@@ -8,6 +8,7 @@ from typing import Any, Dict, List, Tuple
 
 import pandas as pd
 
+from backend.experiments.validation import check_optimization_invariants
 from backend.ml.config import CANONICAL_ZONES, REPORTS_DIR
 from backend.ml.inference import predict_zone_risk
 from backend.ml.simulator import ScenarioConfig, VarunaDistrictSimulator
@@ -20,6 +21,7 @@ from backend.optimization.routing import (
     calculate_route,
     identify_unreachable_destinations,
     update_road_accessibility,
+    serialize_road_edges,
 )
 
 
@@ -132,6 +134,13 @@ def _evaluate_heuristic_strategy(
     else:
         raise ValueError(f"Unknown baseline strategy: {strategy}")
 
+    checks = {"roads": serialize_road_edges(road_edges), "recommendations": [
+        {"dispatch_id": f"{w}-{z}-{r}", "warehouse_id": w, "resource_id": r, "allocated_quantity": qty,
+         "road_segments_used": routes[(w,z)]["road_segments_used"]} for (w,z,r), qty in alloc.items()
+    ]}
+    violations = check_optimization_invariants(checks, {
+        w: {r: inventory_manager.get_available_stock(w,r) for r in ALL_RESOURCE_IDS} for w in warehouses
+    })
     total_d_units = 0.0
     total_a_units = 0.0
     weighted_unmet = 0.0
@@ -153,7 +162,7 @@ def _evaluate_heuristic_strategy(
         "average_delivery_time_min": round(sum(dispatch_times) / len(dispatch_times), 2) if dispatch_times else 0.0,
         "total_estimated_travel_time_min": round(sum(dispatch_times), 2),
         "unreachable_zones_count": len(unreachable),
-        "constraint_violations": 0,
+        "constraint_violations": len(violations),
     }
 
 
@@ -207,7 +216,9 @@ def run_phase2_benchmark(reports_dir: Path = REPORTS_DIR) -> Dict[str, Any]:
                 "strategy": "crisisgrid_milp",
                 "solver_status": opt_res["solver_status"],
                 **opt_res["metrics"],
-                "constraint_violations": 0,
+                "constraint_violations": len(check_optimization_invariants(opt_res, {
+                    w: {r: inv_opt.get_available_stock(w,r) for r in ALL_RESOURCE_IDS} for w in inv_opt.warehouses
+                })),
             }
         )
         for rec in opt_res["recommendations"]:

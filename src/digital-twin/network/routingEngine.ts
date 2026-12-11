@@ -48,16 +48,8 @@ export function findShortestRoute(
   // Build adjacency list respecting oneWay & blocked/failed bridge exclusions
   const adj = new Map<string, Array<{ nextId: string; edge: InfraRoadEdge; cost: number }>>();
   for (const edge of INFRA_ROAD_EDGES) {
-    if (edge.bridgeId && failedBridgeIds.has(edge.bridgeId)) continue;
-    const live = edgeStates.get(edge.id);
-    const status = live?.status ?? edge.status;
-    if (status === 'BLOCKED') continue;
-
-    const floodDepth = live?.floodDepth ?? edge.floodDepth;
-    const baseTimeMin = (edge.distanceMeters / 1000 / edge.baseSpeedKmh) * 60;
-    const hazardPenalty = status === 'AT_RISK' ? baseTimeMin * 0.85 + floodDepth * 4 : 0;
-    const trafficPenalty = edge.roadClass === 'TERTIARY' ? 0.3 : 0;
-    const cost = baseTimeMin + hazardPenalty + trafficPenalty;
+    const cost = edgeTravelMinutes(edge, edgeStates.get(edge.id), failedBridgeIds);
+    if (!Number.isFinite(cost)) continue;
 
     if (!adj.has(edge.startNodeId)) adj.set(edge.startNodeId, []);
     adj.get(edge.startNodeId)!.push({ nextId: edge.endNodeId, edge, cost });
@@ -229,4 +221,16 @@ export function analyzeSettlementNetwork(
     nearestWarehouse,
     isolated: !nearestHospital && !nearestShelter && !nearestWarehouse
   };
+}
+
+export function edgeTravelMinutes(edge: InfraRoadEdge, live: LiveEdgeState | undefined, failedBridgeIds: Set<string>): number {
+  if (edge.bridgeId && failedBridgeIds.has(edge.bridgeId)) return Infinity;
+  const status = live?.status ?? edge.status;
+  if (status === 'BLOCKED') return Infinity;
+
+  const floodDepth = live?.floodDepth ?? edge.floodDepth;
+  const baseTimeMin = (edge.distanceMeters / 1000 / edge.baseSpeedKmh) * 60;
+  const hazardPenalty = status === 'AT_RISK' ? baseTimeMin * 0.85 + floodDepth * 4 : 0;
+  const trafficPenalty = edge.roadClass === 'TERTIARY' ? 0.3 : 0;
+  return baseTimeMin + hazardPenalty + trafficPenalty;
 }

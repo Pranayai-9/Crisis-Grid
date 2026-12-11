@@ -1,5 +1,7 @@
 # Phase 1 Completion Report — Predictive Risk Priority Engine
 
+Historical design record. The current city adapters and forecast-only ranking are documented in [City platform](CITY_PLATFORM.md).
+
 ## 1. Implemented Components & Files Created
 
 | Module / Artifact | Path | Purpose |

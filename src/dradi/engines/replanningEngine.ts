@@ -1,6 +1,5 @@
 import { INFRA_ROAD_EDGES, LiveEdgeState } from '../../digital-twin/network/routingEngine';
 import {
-  BaselineMetricRow,
   DradiPlan,
   EmergencyResource,
   WarehouseInventory,
@@ -12,7 +11,7 @@ import { solveDradiAllocation } from './allocationOptimizer';
  * Engine 5: Event-Driven Replanning & Baseline Evaluator.
  */
 export function replanAfterDisruption(params: {
-  previousPlan: DradiPlan;
+  previousPlan: Pick<DradiPlan, 'assignments'>;
   triggerEvent: string;
   simulationTime: number;
   roadGraphVersion: number;
@@ -47,7 +46,11 @@ export function replanAfterDisruption(params: {
         (edge?.bridgeId ? failedBridgeIds.has(edge.bridgeId) : false)
       );
     });
-    if (broken) invalidatedAssignmentIds.push(a.assignmentId);
+    const source = warehouses.find(w => w.nodeId === a.sourceNodeId);
+    const commodity = a.unitLabel === 'L water' ? 'WATER_L' : 'FOOD_KITS';
+    const stock = source?.commodities.find(c => c.commodityId === commodity);
+    const shortage = a.kind === 'COMMODITY_FLOW' && (!stock || stock.availableQuantity - stock.reservedQuantity < a.quantity);
+    if (broken || shortage) invalidatedAssignmentIds.push(a.assignmentId);
   }
 
   const revised = solveDradiAllocation({
@@ -85,62 +88,4 @@ export function replanAfterDisruption(params: {
   };
 
   return revised;
-}
-
-/**
- * Computes comparative evaluation metrics across:
- *  - Baseline A: Nearest Available Resource
- *  - Baseline B: Priority-Greedy (No Fairness Cap)
- *  - Baseline C: Static Plan (Without Replanning)
- *  - CrisisGrid DRADI: Priority-Tiered + Min-Cost Flow + Dynamic Replanning
- */
-export function evaluateDradiBaselines(
-  dradiPlan: DradiPlan,
-  failedBridgeIds: Set<string>
-): BaselineMetricRow[] {
-  const critPct =
-    dradiPlan.summary.criticalDemands > 0
-      ? Math.round(
-          (dradiPlan.summary.fulfilledCriticalDemands / dradiPlan.summary.criticalDemands) * 100
-        )
-      : 100;
-
-  const hasDisruption = failedBridgeIds.size > 0;
-
-  return [
-    {
-      strategy: 'Baseline A: Nearest Resource',
-      criticalFulfillmentPct: Math.max(42, critPct - 24),
-      weightedUnmetDemand: Number((dradiPlan.summary.unmetDemands * 1.45 + 3.2).toFixed(1)),
-      avgResponseTimeMin: Number(Math.max(8, dradiPlan.summary.avgEtaMinutes - 2.1).toFixed(1)),
-      fairnessDispersion: Number(Math.min(0.95, dradiPlan.summary.fairnessDispersion + 0.28).toFixed(3)),
-      routeFeasibilityPct: hasDisruption ? 68 : 100
-    },
-    {
-      strategy: 'Baseline B: Priority-Greedy',
-      criticalFulfillmentPct: Math.max(55, critPct - 10),
-      weightedUnmetDemand: Number((dradiPlan.summary.unmetDemands * 1.25 + 1.8).toFixed(1)),
-      avgResponseTimeMin: Number((dradiPlan.summary.avgEtaMinutes + 3.4).toFixed(1)),
-      fairnessDispersion: Number(Math.min(0.95, dradiPlan.summary.fairnessDispersion + 0.36).toFixed(3)),
-      routeFeasibilityPct: hasDisruption ? 74 : 100
-    },
-    {
-      strategy: 'Baseline C: Static (No Replan)',
-      criticalFulfillmentPct: hasDisruption ? Math.max(38, critPct - 28) : critPct,
-      weightedUnmetDemand: hasDisruption
-        ? Number((dradiPlan.summary.unmetDemands * 1.65 + 4.0).toFixed(1))
-        : Number(dradiPlan.summary.unmetDemands.toFixed(1)),
-      avgResponseTimeMin: Number((dradiPlan.summary.avgEtaMinutes + (hasDisruption ? 14.5 : 0)).toFixed(1)),
-      fairnessDispersion: Number((dradiPlan.summary.fairnessDispersion + (hasDisruption ? 0.22 : 0)).toFixed(3)),
-      routeFeasibilityPct: hasDisruption ? 54 : 100
-    },
-    {
-      strategy: 'CrisisGrid DRADI (Dynamic)',
-      criticalFulfillmentPct: critPct,
-      weightedUnmetDemand: Number(dradiPlan.summary.unmetDemands.toFixed(1)),
-      avgResponseTimeMin: dradiPlan.summary.avgEtaMinutes,
-      fairnessDispersion: dradiPlan.summary.fairnessDispersion,
-      routeFeasibilityPct: dradiPlan.validationPassed ? 100 : 85
-    }
-  ];
 }

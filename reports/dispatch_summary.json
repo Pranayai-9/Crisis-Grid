@@ -2,7 +2,7 @@
   "simulation_step": 14,
   "solver_name": "scipy.optimize.milp (HiGHS)",
   "solver_status": "OPTIMAL",
-  "objective_value": 20.62283,
+  "objective_value": 21.05587,
   "binding_constraints_explanation": [
     "Warehouse W1 dispatch capacity near limit (260.0/260.0 slots)",
     "10 warehouse-to-zone corridors excluded due to road closures"
@@ -34,10 +34,10 @@
       ],
       "estimated_travel_time_min": 133.49,
       "distance_km": 57.5,
-      "estimated_arrival_time": "2026-11-25T15:25:53.041284+00:00",
-      "allocation_priority": 94.39,
+      "estimated_arrival_time": "2026-12-11T09:45:29.776780+00:00",
+      "allocation_priority": 96.85,
       "solver_status": "OPTIMAL",
-      "dispatch_explanation": "Zone Z5 priority=0.94; dispatched from W1 (ETA 133.5 min via RD_W1_Z3 -> RD_Z3_Z1 -> RD_Z2_Z1 -> NH-48_NORTH)"
+      "dispatch_explanation": "Zone Z5 priority=0.97; dispatched from W1 (ETA 133.5 min via RD_W1_Z3 -> RD_Z3_Z1 -> RD_Z2_Z1 -> NH-48_NORTH)"
     },
     {
       "dispatch_id": "DSP-S14-002",
@@ -63,10 +63,10 @@
       ],
       "estimated_travel_time_min": 133.49,
       "distance_km": 57.5,
-      "estimated_arrival_time": "2026-11-25T15:25:53.041284+00:00",
-      "allocation_priority": 94.39,
+      "estimated_arrival_time": "2026-12-11T09:45:29.776780+00:00",
+      "allocation_priority": 96.85,
       "solver_status": "OPTIMAL",
-      "dispatch_explanation": "Zone Z5 priority=0.94; dispatched from W1 (ETA 133.5 min via RD_W1_Z3 -> RD_Z3_Z1 -> RD_Z2_Z1 -> NH-48_NORTH)"
+      "dispatch_explanation": "Zone Z5 priority=0.97; dispatched from W1 (ETA 133.5 min via RD_W1_Z3 -> RD_Z3_Z1 -> RD_Z2_Z1 -> NH-48_NORTH)"
     },
     {
       "dispatch_id": "DSP-S14-003",
@@ -92,10 +92,10 @@
       ],
       "estimated_travel_time_min": 133.49,
       "distance_km": 57.5,
-      "estimated_arrival_time": "2026-11-25T15:25:53.041284+00:00",
-      "allocation_priority": 94.39,
+      "estimated_arrival_time": "2026-12-11T09:45:29.776780+00:00",
+      "allocation_priority": 96.85,
       "solver_status": "OPTIMAL",
-      "dispatch_explanation": "Zone Z5 priority=0.94; dispatched from W1 (ETA 133.5 min via RD_W1_Z3 -> RD_Z3_Z1 -> RD_Z2_Z1 -> NH-48_NORTH)"
+      "dispatch_explanation": "Zone Z5 priority=0.97; dispatched from W1 (ETA 133.5 min via RD_W1_Z3 -> RD_Z3_Z1 -> RD_Z2_Z1 -> NH-48_NORTH)"
     },
     {
       "dispatch_id": "DSP-S14-004",
@@ -121,10 +121,10 @@
       ],
       "estimated_travel_time_min": 133.49,
       "distance_km": 57.5,
-      "estimated_arrival_time": "2026-11-25T15:25:53.041284+00:00",
-      "allocation_priority": 94.39,
+      "estimated_arrival_time": "2026-12-11T09:45:29.776780+00:00",
+      "allocation_priority": 96.85,
       "solver_status": "OPTIMAL",
-      "dispatch_explanation": "Zone Z5 priority=0.94; dispatched from W1 (ETA 133.5 min via RD_W1_Z3 -> RD_Z3_Z1 -> RD_Z2_Z1 -> NH-48_NORTH)"
+      "dispatch_explanation": "Zone Z5 priority=0.97; dispatched from W1 (ETA 133.5 min via RD_W1_Z3 -> RD_Z3_Z1 -> RD_Z2_Z1 -> NH-48_NORTH)"
     },
     {
       "dispatch_id": "DSP-S14-005",
@@ -150,10 +150,10 @@
       ],
       "estimated_travel_time_min": 133.49,
       "distance_km": 57.5,
-      "estimated_arrival_time": "2026-11-25T15:25:53.041284+00:00",
-      "allocation_priority": 94.39,
+      "estimated_arrival_time": "2026-12-11T09:45:29.776780+00:00",
+      "allocation_priority": 96.85,
       "solver_status": "OPTIMAL",
-      "dispatch_explanation": "Zone Z5 priority=0.94; dispatched from W1 (ETA 133.5 min via RD_W1_Z3 -> RD_Z3_Z1 -> RD_Z2_Z1 -> NH-48_NORTH)"
+      "dispatch_explanation": "Zone Z5 priority=0.97; dispatched from W1 (ETA 133.5 min via RD_W1_Z3 -> RD_Z3_Z1 -> RD_Z2_Z1 -> NH-48_NORTH)"
     },
     {
       "dispatch_id": "DSP-S14-006",
@@ -179,10 +179,10 @@
       ],
       "estimated_travel_time_min": 133.49,
       "distance_km": 57.5,
-      "estimated_arrival_time": "2026-11-25T15:25:53.041284+00:00",
-      "allocation_priority": 94.39,
+      "estimated_arrival_time": "2026-12-11T09:45:29.776780+00:00",
+      "allocation_priority": 96.85,
       "solver_status": "OPTIMAL",
-      "dispatch_explanation": "Zone Z5 priority=0.94; dispatched from W1 (ETA 133.5 min via RD_W1_Z3 -> RD_Z3_Z1 -> RD_Z2_Z1 -> NH-48_NORTH)"
+      "dispatch_explanation": "Zone Z5 priority=0.97; dispatched from W1 (ETA 133.5 min via RD_W1_Z3 -> RD_Z3_Z1 -> RD_Z2_Z1 -> NH-48_NORTH)"
     },
     {
       "dispatch_id": "DSP-S14-007",
@@ -208,25 +208,25 @@
       ],
       "estimated_travel_time_min": 133.49,
       "distance_km": 57.5,
-      "estimated_arrival_time": "2026-11-25T15:25:53.041284+00:00",
-      "allocation_priority": 94.39,
+      "estimated_arrival_time": "2026-12-11T09:45:29.776780+00:00",
+      "allocation_priority": 96.85,
       "solver_status": "OPTIMAL",
-      "dispatch_explanation": "Zone Z5 priority=0.94; dispatched from W1 (ETA 133.5 min via RD_W1_Z3 -> RD_Z3_Z1 -> RD_Z2_Z1 -> NH-48_NORTH)"
+      "dispatch_explanation": "Zone Z5 priority=0.97; dispatched from W1 (ETA 133.5 min via RD_W1_Z3 -> RD_Z3_Z1 -> RD_Z2_Z1 -> NH-48_NORTH)"
     }
   ],
   "zone_summaries": [
     {
       "zone_id": "Z1",
-      "current_risk_priority": 48.08,
+      "current_risk_priority": 44.63,
       "accessibility_status": "ACCESSIBLE",
       "initial_demand": {
         "rescue_teams": 1.0,
         "rescue_boats": 1.0,
         "ambulances": 1.0,
         "medical_kits": 0.0,
-        "food_supplies": 221.6,
-        "water_supplies": 604.7,
-        "shelter_kits": 21.0
+        "food_supplies": 216.1,
+        "water_supplies": 588.5,
+        "shelter_kits": 20.0
       },
       "allocated_resources": {
         "rescue_teams": 0.0,
@@ -242,24 +242,24 @@
         "rescue_boats": 1.0,
         "ambulances": 1.0,
         "medical_kits": 0.0,
-        "food_supplies": 221.6,
-        "water_supplies": 604.7,
-        "shelter_kits": 21.0
+        "food_supplies": 216.1,
+        "water_supplies": 588.5,
+        "shelter_kits": 20.0
       },
       "demand_fulfillment_percent": 0.0
     },
     {
       "zone_id": "Z2",
-      "current_risk_priority": 71.65,
+      "current_risk_priority": 73.51,
       "accessibility_status": "ACCESSIBLE",
       "initial_demand": {
         "rescue_teams": 3.0,
         "rescue_boats": 4.0,
         "ambulances": 3.0,
         "medical_kits": 94.0,
-        "food_supplies": 7758.2,
-        "water_supplies": 22586.4,
-        "shelter_kits": 334.0
+        "food_supplies": 7790.8,
+        "water_supplies": 22681.4,
+        "shelter_kits": 336.0
       },
       "allocated_resources": {
         "rescue_teams": 0.0,
@@ -275,23 +275,23 @@
         "rescue_boats": 4.0,
         "ambulances": 3.0,
         "medical_kits": 94.0,
-        "food_supplies": 7758.2,
-        "water_supplies": 22586.4,
-        "shelter_kits": 334.0
+        "food_supplies": 7790.8,
+        "water_supplies": 22681.4,
+        "shelter_kits": 336.0
       },
       "demand_fulfillment_percent": 0.0
     },
     {
       "zone_id": "Z3",
-      "current_risk_priority": 50.11,
+      "current_risk_priority": 46.16,
       "accessibility_status": "ACCESSIBLE",
       "initial_demand": {
         "rescue_teams": 2.0,
         "rescue_boats": 3.0,
         "ambulances": 2.0,
-        "medical_kits": 109.0,
-        "food_supplies": 9399.2,
-        "water_supplies": 27372.6,
+        "medical_kits": 108.0,
+        "food_supplies": 9312.3,
+        "water_supplies": 27119.2,
         "shelter_kits": 390.0
       },
       "allocated_resources": {
@@ -307,16 +307,16 @@
         "rescue_teams": 2.0,
         "rescue_boats": 3.0,
         "ambulances": 2.0,
-        "medical_kits": 109.0,
-        "food_supplies": 9399.2,
-        "water_supplies": 27372.6,
+        "medical_kits": 108.0,
+        "food_supplies": 9312.3,
+        "water_supplies": 27119.2,
         "shelter_kits": 390.0
       },
       "demand_fulfillment_percent": 0.0
     },
     {
       "zone_id": "Z4",
-      "current_risk_priority": 90.18,
+      "current_risk_priority": 95.06,
       "accessibility_status": "ACCESSIBLE",
       "initial_demand": {
         "rescue_teams": 11.0,
@@ -349,7 +349,7 @@
     },
     {
       "zone_id": "Z5",
-      "current_risk_priority": 94.39,
+      "current_risk_priority": 96.85,
       "accessibility_status": "ACCESSIBLE",
       "initial_demand": {
         "rescue_teams": 11.0,
@@ -712,7 +712,7 @@
   "metrics": {
     "total_dispatch_count": 7,
     "normalized_fulfillment_percent": 5.04,
-    "priority_weighted_unmet_index": 22.7101,
+    "priority_weighted_unmet_index": 22.8284,
     "average_delivery_time_min": 133.49,
     "total_estimated_travel_time_min": 934.43,
     "unreachable_zones_count": 0

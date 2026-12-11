@@ -133,11 +133,7 @@ class TargetIndexConfig:
 
 @dataclass(frozen=True)
 class HybridRiskConfig:
-    """Layer 2 Hybrid Decision Layer weights and classification thresholds (0..100 scale)."""
-
-    alpha_predicted_future_impact: float = 0.50
-    beta_current_vulnerability: float = 0.25
-    gamma_critical_infra_stress: float = 0.25
+    """Classification thresholds for the composite impact forecast."""
 
     thresholds: List[Tuple[float, str]] = field(
         default_factory=lambda: [

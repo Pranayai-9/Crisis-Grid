@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from backend.api import (
     chennai_routes,
+    city_routes,
     dispatch_routes,
     experiment_routes,
     risk_routes,
@@ -41,6 +42,7 @@ app.include_router(dispatch_routes.router)
 app.include_router(experiment_routes.router)
 app.include_router(tactical_routes.router)
 app.include_router(chennai_routes.router)
+app.include_router(city_routes.router)
 
 
 @app.get("/health", tags=["System"])

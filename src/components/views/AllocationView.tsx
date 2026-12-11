@@ -15,21 +15,12 @@ import { MetricCard } from '../ui/MetricCard';
 import { Panel } from '../ui/Panel';
 import { SectionHeader } from '../ui/SectionHeader';
 import { RiskBadge } from '../ui/RiskBadge';
-import {
-  INFRA_ROAD_EDGES,
-  INFRA_ROAD_NODES,
-  LiveEdgeState
-} from '../../digital-twin/network/routingEngine';
+import { useDecision } from '../../services/useDecision';
+import type { planDetail, Snapshot } from '../../../backend/varuna/planning';
 import {
   INITIAL_DRADI_RESOURCES,
   INITIAL_DRADI_WAREHOUSES
 } from '../../dradi/varunaDradiData';
-import { estimateZoneDemands } from '../../dradi/engines/demandEstimator';
-import { solveDradiAllocation } from '../../dradi/engines/allocationOptimizer';
-import {
-  evaluateDradiBaselines,
-  replanAfterDisruption
-} from '../../dradi/engines/replanningEngine';
 import {
   SYNTHETIC_DEMO_STAGES,
   buildDemoIncidentsForStage,
@@ -38,7 +29,7 @@ import {
 import { DradiAssignment, DradiPlan, MissionStatus } from '../../dradi/types';
 
 export const AllocationView: React.FC = () => {
-  const { zones, incidents, twinSimState, nh27Blocked, selectZone, setActiveTab } =
+  const { twinSimState, nh27Blocked, edgeStates, failedBridges, setManualFailedBridges, selectZone, setActiveTab } =
     useSimulation();
   const { user } = useAuth();
 
@@ -47,7 +38,7 @@ export const AllocationView: React.FC = () => {
   const [demoStageIdx, setDemoStageIdx] = useState(0);
   const [demoAutoPlay, setDemoAutoPlay] = useState(false);
 
-  const [b2Failed, setB2Failed] = useState(false);
+  const [demoB2Failed, setB2Failed] = useState(false);
   const [unavailableWarehouses, setUnavailableWarehouses] = useState<Set<string>>(
     () => new Set()
   );
@@ -57,112 +48,55 @@ export const AllocationView: React.FC = () => {
   const [rejectedIds, setRejectedIds] = useState<Set<string>>(() => new Set());
   const [replanHistory, setReplanHistory] = useState<DradiPlan['replanDiff'][]>([]);
 
+  const b2Failed = demoMode ? demoB2Failed : failedBridges.has('B2');
   const activeStage = SYNTHETIC_DEMO_STAGES[demoStageIdx] ?? SYNTHETIC_DEMO_STAGES[0];
 
   const applyDemoStage = (idx: number) => {
     const stage = SYNTHETIC_DEMO_STAGES[idx];
     if (!stage) return;
+    if (idx > 0 && data) setTrigger({previousAssignments:data.plan.assignments, version:roadGraphVersion + 1, event:stage.triggerEvent});
     setDemoStageIdx(idx);
     setUnavailableWarehouses(new Set(stage.unavailableWarehouses));
     setB2Failed(stage.failedBridges.includes('B2'));
     setRoadGraphVersion((v) => v + 1);
   };
 
-  useEffect(() => {
-    if (!demoMode || !demoAutoPlay) return;
-    const timer = setInterval(() => {
-      setDemoStageIdx((prev) => {
-        const next = prev + 1;
-        if (next >= SYNTHETIC_DEMO_STAGES.length) {
-          setDemoAutoPlay(false);
-          return prev;
-        }
-        const stage = SYNTHETIC_DEMO_STAGES[next];
-        setUnavailableWarehouses(new Set(stage.unavailableWarehouses));
-        setB2Failed(stage.failedBridges.includes('B2'));
-        setRoadGraphVersion((v) => v + 1);
-        return next;
-      });
-    }, 3200);
-    return () => clearInterval(timer);
-  }, [demoMode, demoAutoPlay]);
 
   const activeZones = useMemo(
-    () => (demoMode ? buildDemoZonesForStage(activeStage) : zones),
-    [demoMode, activeStage, zones]
+    () => (demoMode ? buildDemoZonesForStage(activeStage) : twinSimState.zones),
+    [demoMode, activeStage, twinSimState.zones]
   );
   const activeIncidents = useMemo(
-    () => (demoMode ? buildDemoIncidentsForStage(activeStage) : incidents),
-    [demoMode, activeStage, incidents]
+    () => (demoMode ? buildDemoIncidentsForStage(activeStage) : twinSimState.incidents),
+    [demoMode, activeStage, twinSimState.incidents]
   );
   const effectiveSimTime = demoMode ? activeStage.simTime : twinSimState.simulationTime;
   const effectiveRain = demoMode ? activeStage.rainfallMmHr : twinSimState.rainfallIntensity;
 
-  // Warehouse inventory reflecting unavailable / flooded depots
-  const effectiveWarehouses = useMemo(() => {
-    return INITIAL_DRADI_WAREHOUSES.map((w) => {
-      const isDown = unavailableWarehouses.has(w.warehouseId);
-      return {
-        ...w,
-        commodities: w.commodities.map((c) => ({
-          ...c,
-          availableQuantity: isDown ? 0 : c.availableQuantity
-        }))
-      };
-    });
-  }, [unavailableWarehouses]);
-
-  const { edgeStates, failedBridges } = useMemo(() => {
-    const nodeMap = new Map(INFRA_ROAD_NODES.map((n) => [n.id, n]));
-    const failed = new Set<string>();
-    if (b2Failed) failed.add('B2');
-    if (!demoMode && twinSimState.riverLevel >= 5.5) failed.add('B3');
-
-    const map = new Map<string, LiveEdgeState>();
-    for (const edge of INFRA_ROAD_EDGES) {
-      const a = nodeMap.get(edge.startNodeId);
-      const isSouth = (a?.position.z ?? 0) > 18;
-      let status: LiveEdgeState['status'] = 'OPEN';
-      if (edge.bridgeId && failed.has(edge.bridgeId)) status = 'BLOCKED';
-      else if (nh27Blocked && edge.roadClass === 'STATE_HIGHWAY') status = 'BLOCKED';
-      else if (isSouth && (demoMode ? activeStage.stageIndex >= 2 : twinSimState.riverLevel >= 4.5)) {
-        status = 'AT_RISK';
-      }
-      map.set(edge.id, { status, floodDepth: status === 'OPEN' ? 0 : 0.4 });
-    }
-    return { edgeStates: map, failedBridges: failed };
-  }, [b2Failed, nh27Blocked, twinSimState.riverLevel, demoMode, activeStage.stageIndex]);
-
-  const demands = useMemo(
-    () =>
-      estimateZoneDemands(
-        activeZones,
-        activeIncidents,
-        effectiveSimTime,
-        effectiveRain
-      ),
-    [activeZones, activeIncidents, effectiveSimTime, effectiveRain]
-  );
-
-  const basePlan = useMemo(
-    () =>
-      solveDradiAllocation({
-        planId: `PLAN_${String(roadGraphVersion).padStart(4, '0')}`,
-        simulationTime: effectiveSimTime,
-        roadGraphVersion,
-        demands: demands.map((d) => ({ ...d })),
-        resources: INITIAL_DRADI_RESOURCES,
-        warehouses: effectiveWarehouses,
-        edgeStates,
-        failedBridgeIds: failedBridges
-      }),
-    [roadGraphVersion, effectiveSimTime, demands, effectiveWarehouses, edgeStates, failedBridges]
-  );
-
-  const baselines = useMemo(
-    () => evaluateDradiBaselines(basePlan, failedBridges),
-    [basePlan, failedBridges]
-  );
+  const state: Snapshot = {zones:activeZones, incidents:activeIncidents, simulationTime:effectiveSimTime,
+    rainfall:effectiveRain, version:roadGraphVersion, unavailable:[...unavailableWarehouses],
+    failedBridges:demoMode ? (b2Failed ? ['B2'] : []) : [...failedBridges],
+    edges:demoMode ? undefined : [...edgeStates],
+    highwayClosed:demoMode ? activeStage.nh27Blocked : nh27Blocked, southAtRisk:demoMode ? activeStage.stageIndex >= 2 : twinSimState.riverLevel >= 4.5};
+  const [trigger, setTrigger] = useState<{previousAssignments:DradiAssignment[]; event:string; version:number}>();
+  const transition = trigger?.version === roadGraphVersion ? trigger : undefined;
+  const {data, error} = useDecision<ReturnType<typeof planDetail>>('/cities/varuna/dradi', {
+    state, previousAssignments:transition?.previousAssignments, event:transition?.event
+  });
+  useEffect(() => {
+    const diff = data?.plan.replanDiff;
+    if (diff) setReplanHistory(prev => [diff, ...prev].slice(0, 6));
+  }, [data]);
+  useEffect(() => {
+    if (!demoAutoPlay || !demoMode || !data) return;
+    const timer = setTimeout(() => {
+      if (demoStageIdx + 1 === SYNTHETIC_DEMO_STAGES.length) setDemoAutoPlay(false);
+      else applyDemoStage(demoStageIdx + 1);
+    }, 3200);
+    return () => clearTimeout(timer);
+  }, [demoAutoPlay, demoMode, data, demoStageIdx]);
+  if (!data) return <Panel>{error ?? 'Calculating Varuna dispatch plan…'}</Panel>;
+  const {plan:basePlan, baselines, demands, blockedEdgesCount} = data;
 
   const effectiveAssignments: DradiAssignment[] = basePlan.assignments
     .filter((a) => !rejectedIds.has(a.assignmentId))
@@ -181,60 +115,18 @@ export const AllocationView: React.FC = () => {
     const nextVersion = roadGraphVersion + 1;
     setRoadGraphVersion(nextVersion);
 
-    const nextWarehouses = INITIAL_DRADI_WAREHOUSES.map((w) => ({
-      ...w,
-      commodities: w.commodities.map((c) => ({
-        ...c,
-        availableQuantity: nextDown.has(w.warehouseId) ? 0 : c.availableQuantity
-      }))
-    }));
-
-    const revised = replanAfterDisruption({
-      previousPlan: basePlan,
-      triggerEvent: becomingUnavailable
-        ? `WAREHOUSE_${warehouseId}_INVENTORY_UNAVAILABLE`
-        : `WAREHOUSE_${warehouseId}_RESTORED`,
-      simulationTime: effectiveSimTime,
-      roadGraphVersion: nextVersion,
-      demands: demands.map((d) => ({ ...d })),
-      resources: INITIAL_DRADI_RESOURCES,
-      warehouses: nextWarehouses,
-      edgeStates,
-      failedBridgeIds: failedBridges
-    });
-    if (revised.replanDiff) {
-      setReplanHistory((prev) => [revised.replanDiff!, ...prev].slice(0, 6));
-    }
+    setTrigger({previousAssignments:data.plan.assignments, version:nextVersion, event:becomingUnavailable ? 'Warehouse '+warehouseId+' unavailable' : 'Warehouse '+warehouseId+' restored'});
   };
 
   const handleTriggerB2Replan = () => {
-    const nextB2 = !b2Failed;
-    setB2Failed(nextB2);
-    const nextVersion = roadGraphVersion + 1;
-    setRoadGraphVersion(nextVersion);
-
-    const nextFailed = new Set(failedBridges);
-    if (nextB2) nextFailed.add('B2');
-    else nextFailed.delete('B2');
-
-    const nextEdges = new Map(edgeStates);
-    nextEdges.set('E_SH27_B2', { status: nextB2 ? 'BLOCKED' : 'OPEN', floodDepth: nextB2 ? 1.2 : 0 });
-
-    const revised = replanAfterDisruption({
-      previousPlan: basePlan,
-      triggerEvent: nextB2 ? 'BRIDGE_B2_FAILURE' : 'BRIDGE_B2_RESTORED',
-      simulationTime: effectiveSimTime,
-      roadGraphVersion: nextVersion,
-      demands: demands.map((d) => ({ ...d })),
-      resources: INITIAL_DRADI_RESOURCES,
-      warehouses: effectiveWarehouses,
-      edgeStates: nextEdges,
-      failedBridgeIds: nextFailed
+    setTrigger({previousAssignments:data.plan.assignments, version:roadGraphVersion + 1, event:b2Failed ? 'BRIDGE_B2_RESTORED' : 'BRIDGE_B2_FAILURE'});
+    if (demoMode) setB2Failed(!b2Failed);
+    else setManualFailedBridges(prev => {
+      const next = new Set(prev);
+      if (b2Failed) next.delete('B2'); else next.add('B2');
+      return next;
     });
-
-    if (revised.replanDiff) {
-      setReplanHistory((prev) => [revised.replanDiff!, ...prev].slice(0, 6));
-    }
+    setRoadGraphVersion(v => v+1);
   };
 
   const handleApproveAll = () => {
@@ -269,9 +161,6 @@ export const AllocationView: React.FC = () => {
   const deliveriesInTransit = effectiveAssignments.filter(
     (a) => a.kind === 'COMMODITY_FLOW' && (a.status === 'DISPATCHED' || a.status === 'EN_ROUTE')
   ).length;
-  const blockedEdgesCount = Array.from(edgeStates.values()).filter(
-    (e) => e.status === 'BLOCKED'
-  ).length;
 
   const filteredResources = INITIAL_DRADI_RESOURCES.filter(
     (r) => resourceFilter === 'ALL' || r.resourceType === resourceFilter
@@ -289,7 +178,7 @@ export const AllocationView: React.FC = () => {
             Resource Operations &amp; Dynamic Dispatch
           </h1>
           <p className="text-xs text-[#A1A8B3] mt-0.5">
-            Synthetic end-to-end demo: Demand estimation, warehouse Min-Cost Flow, Dijkstra rerouting &amp; Bridge/Depot failure recovery.
+            Synthetic end-to-end demo: Demand estimation, warehouse shipment allocation, Dijkstra rerouting &amp; Bridge/Depot failure recovery.
           </p>
         </div>
 
@@ -430,7 +319,7 @@ export const AllocationView: React.FC = () => {
       <Panel className="space-y-3">
         <SectionHeader
           title="Warehouse Inventory & Depot Availability (W1, W2, W3)"
-          subtitle="Toggle any depot to UNAVAILABLE to test Min-Cost Flow redistribution and shortfall handling"
+          subtitle="Toggle any depot to UNAVAILABLE to test commodity redistribution and shortfall handling"
         />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {INITIAL_DRADI_WAREHOUSES.map((w) => {
@@ -710,7 +599,7 @@ export const AllocationView: React.FC = () => {
               <tr className="border-b border-[#2A2F3A] text-[10px] uppercase text-[#6E7685]">
                 <th className="py-2 pr-3">Strategy</th>
                 <th className="py-2 pr-3">Critical Fulfillment</th>
-                <th className="py-2 pr-3">Unmet Demands</th>
+                <th className="py-2 pr-3">Weighted unmet index</th>
                 <th className="py-2 pr-3">Avg ETA</th>
                 <th className="py-2 pr-3">Fairness Dispersion</th>
                 <th className="py-2">Route Feasibility</th>
@@ -724,11 +613,11 @@ export const AllocationView: React.FC = () => {
                     <td className={`py-2 pr-3 font-bold ${isDradi ? 'text-amber-300' : 'text-zinc-200'}`}>
                       {row.strategy}
                     </td>
-                    <td className="py-2 pr-3 text-emerald-300">{row.criticalFulfillmentPct}%</td>
+                    <td className="py-2 pr-3 text-emerald-300">{row.criticalFulfillmentPct == null ? '—' : row.criticalFulfillmentPct + '%'}</td>
                     <td className="py-2 pr-3 text-zinc-200">{row.weightedUnmetDemand}</td>
-                    <td className="py-2 pr-3 text-zinc-200">{row.avgResponseTimeMin} min</td>
+                    <td className="py-2 pr-3 text-zinc-200">{row.avgResponseTimeMin == null ? '—' : row.avgResponseTimeMin + ' min'}</td>
                     <td className="py-2 pr-3 text-zinc-200">{row.fairnessDispersion}</td>
-                    <td className="py-2 text-amber-300">{row.routeFeasibilityPct}%</td>
+                    <td className="py-2 text-amber-300">{row.routeFeasibilityPct == null ? '—' : row.routeFeasibilityPct + '%'}</td>
                   </tr>
                 );
               })}

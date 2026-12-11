@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { useSimulation } from '../../context/SimulationContext';
 import { formatSimTime, TWIN_SCENARIOS } from '../../simulation/stepSimulation';
+import { useDecision } from '../../services/useDecision';
 import settlementsData from '../../data/varuna_settlements.json';
 import { DistrictScene } from '../../digital-twin/scene/DistrictScene';
 import { ZoomLodLevel } from '../../digital-twin/scene/DetailedRoadLayer';
@@ -29,9 +30,6 @@ import { computeHydroField, sampleHydroAt } from '../../spatial/hydroGrid';
 import { getElevation } from '../../spatial/elevation';
 import { WORLD_CONFIG } from '../../spatial/worldConfig';
 import {
-  INFRA_ROAD_EDGES,
-  INFRA_ROAD_NODES,
-  LiveEdgeState,
   analyzeSettlementNetwork,
   computeLiveEmergencyRoutes
 } from '../../digital-twin/network/routingEngine';
@@ -122,6 +120,7 @@ export const VarunaDigitalTwin: React.FC = () => {
     nh27Blocked,
     hydrologicalTelemetry,
     twinSimState,
+    edgeStates, failedBridges, setManualFailedBridges, setManualRoadOverrides,
     updateRoadStatus,
     setActiveTab
   } = useSimulation();
@@ -155,10 +154,7 @@ export const VarunaDigitalTwin: React.FC = () => {
   const [fullscreen, setFullscreen] = useState(false);
   const [showLayerMenu, setShowLayerMenu] = useState(false);
   const [inspected, setInspected] = useState<InspectedEntity | null>(null);
-  const [manualRoadOverrides, setManualRoadOverrides] = useState<
-    Record<string, 'OPEN' | 'AT_RISK' | 'BLOCKED'>
-  >({});
-  const [manualFailedBridges, setManualFailedBridges] = useState<Set<string>>(() => new Set());
+
 
   // Advanced 4D GIS & Hydrodynamic State
   const [xrayDrainageMode, setXrayDrainageMode] = useState(false);
@@ -290,56 +286,12 @@ export const VarunaDigitalTwin: React.FC = () => {
   );
 
   // Live Road Graph Edge States, Failed Bridges, Dijkstra Routes & Selected Village Network
-  const { edgeStates, failedBridges, liveRoutes, villageReport } = useMemo(() => {
-    const nodeMap = new Map(INFRA_ROAD_NODES.map((n) => [n.id, n]));
-    const floodplainWaterY = Math.max(0.15, 0.28 + floodStageOffsetY * 0.85);
-    const failed = new Set<string>(manualFailedBridges);
-    if (twinSimState.riverLevel >= 5.5) failed.add('B3');
+  const routeDecision = useDecision<{routes: ReturnType<typeof computeLiveEmergencyRoutes>, report:ReturnType<typeof analyzeSettlementNetwork> | null}>(
+    '/cities/varuna/routes', {edges:[...edgeStates], failedBridges:[...failedBridges], settlementId:selectedSettlementId}
+  );
+  const liveRoutes = routeDecision.data?.routes ?? [];
+  const villageReport = routeDecision.data?.report;
 
-    const map = new Map<string, LiveEdgeState>();
-    for (const edge of INFRA_ROAD_EDGES) {
-      const a = nodeMap.get(edge.startNodeId);
-      const b = nodeMap.get(edge.endNodeId);
-      const minY = Math.min(a?.position.y ?? 2, b?.position.y ?? 2);
-      const isSouthFloodplain = Math.max(a?.position.z ?? 0, b?.position.z ?? 0) > 15;
-      const floodDepth = Math.max(0, Number((floodplainWaterY - minY).toFixed(2)));
-
-      let status: LiveEdgeState['status'] = 'OPEN';
-      if (edge.bridgeId && failed.has(edge.bridgeId)) {
-        status = 'BLOCKED';
-      } else if (nh27Blocked && edge.roadClass === 'STATE_HIGHWAY') {
-        status = 'BLOCKED';
-      } else if (isSouthFloodplain && floodDepth > 0.35) {
-        status = 'BLOCKED';
-      } else if (isSouthFloodplain && floodDepth > 0.05) {
-        status = 'AT_RISK';
-      }
-
-      const override = manualRoadOverrides[edge.id];
-      if (override) status = override;
-
-      map.set(edge.id, { status, floodDepth });
-    }
-
-    const baseRoutes = computeLiveEmergencyRoutes(map, failed);
-    let report = null;
-    if (selectedSettlementId) {
-      const s = settlementsData.settlements.find((st) => st.id === selectedSettlementId);
-      if (s) {
-        report = analyzeSettlementNetwork(s.id, s.name, s.nearestRoadNodeId, map, failed);
-      }
-    }
-
-    const combinedRoutes = report
-      ? [
-          ...(report.nearestHospital ? [report.nearestHospital] : []),
-          ...(report.nearestShelter ? [report.nearestShelter] : []),
-          ...(report.nearestWarehouse ? [report.nearestWarehouse] : [])
-        ]
-      : baseRoutes;
-
-    return { edgeStates: map, failedBridges: failed, liveRoutes: combinedRoutes, villageReport: report };
-  }, [floodStageOffsetY, manualFailedBridges, twinSimState.riverLevel, nh27Blocked, manualRoadOverrides, selectedSettlementId]);
 
   return (
     <div
@@ -347,6 +299,7 @@ export const VarunaDigitalTwin: React.FC = () => {
         fullscreen ? 'fixed inset-2 z-50 shadow-2xl' : 'h-full min-h-[600px]'
       }`}
     >
+      {routeDecision.error && <p role="alert">Route service unavailable. {routeDecision.error}</p>}
       {/* Top Command-Centre Header */}
       <div className="px-3 py-2 bg-[#121419] border-b border-[#2A2F3A] flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">

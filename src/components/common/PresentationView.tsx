@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 
 export const PresentationView: React.FC = () => {
-  const { showPresentationMode, setShowPresentationMode, zones, optimizationResult, kpis } = useSimulation();
+  const { showPresentationMode, setShowPresentationMode, zones, backendDispatch, kpis } = useSimulation();
   const [slideIndex, setSlideIndex] = useState(0);
 
   const slides = [
@@ -113,65 +113,14 @@ export const PresentationView: React.FC = () => {
       )
     },
     {
-      title: 'Resource Allocation: Baseline vs CrisisGrid',
-      tagline: 'Why naive nearest-resource dispatching fails under scarcity',
-      content: (
-        <div className="space-y-6 max-w-4xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="p-5 rounded-xl bg-slate-900/90 border border-slate-800">
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-mono text-sm font-bold text-slate-300">Baseline Dispatch</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">Nearest Available</span>
-              </div>
-              <p className="text-xs text-slate-400 mb-4">
-                Dispatches closest unit to first callers without evaluating severity weights, secondary downstream demand, or road water depths.
-              </p>
-              <div className="space-y-2.5 text-xs font-mono">
-                <div className="flex justify-between py-1 border-b border-slate-800">
-                  <span className="text-slate-400">Average Response Time</span>
-                  <span className="text-rose-400 font-bold">34 min</span>
-                </div>
-                <div className="flex justify-between py-1 border-b border-slate-800">
-                  <span className="text-slate-400">Unmet Critical Demand</span>
-                  <span className="text-rose-400 font-bold">31%</span>
-                </div>
-                <div className="flex justify-between py-1 border-b border-slate-800">
-                  <span className="text-slate-400">Priority Zone Coverage</span>
-                  <span className="text-slate-300">68%</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-5 rounded-xl bg-cyan-950/40 border border-cyan-700/80 shadow-lg shadow-cyan-950">
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-mono text-sm font-bold text-cyan-300">CrisisGrid Engine</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-900 text-cyan-200">Priority + Constraint Solver</span>
-              </div>
-              <p className="text-xs text-slate-300 mb-4">
-                Maximizes Served Demand weighted by Priority Score, constrained by capability matching, safe road accessibility, and minimum critical coverage.
-              </p>
-              <div className="space-y-2.5 text-xs font-mono">
-                <div className="flex justify-between py-1 border-b border-cyan-900/60">
-                  <span className="text-slate-300">Average Response Time</span>
-                  <span className="text-emerald-400 font-bold">21 min (-38%)</span>
-                </div>
-                <div className="flex justify-between py-1 border-b border-cyan-900/60">
-                  <span className="text-slate-300">Unmet Critical Demand</span>
-                  <span className="text-emerald-400 font-bold">18% (-42%)</span>
-                </div>
-                <div className="flex justify-between py-1 border-b border-cyan-900/60">
-                  <span className="text-slate-300">Priority Zone Coverage</span>
-                  <span className="text-emerald-400 font-bold">88% (+29%)</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="p-3 rounded bg-slate-950/80 border border-slate-800 text-center text-xs font-mono text-slate-400">
-            *Illustrative simulation results — demonstrating decision optimization under resource scarcity.
-          </div>
-        </div>
-      )
+      title: 'District resource allocation',
+      tagline: 'Current Varuna MILP session',
+      content: backendDispatch ? <div className="space-y-3 font-mono">
+        <p>{backendDispatch.solver_name} · {backendDispatch.solver_status}</p>
+        <p>{backendDispatch.metrics.total_dispatch_count} proposed dispatches</p>
+        <p>{backendDispatch.metrics.normalized_fulfillment_percent}% mean demand fulfillment</p>
+        <p>{backendDispatch.metrics.average_delivery_time_min} min average delivery time</p>
+      </div> : <p>Waiting for a backend plan.</p>
     },
     {
       title: 'Explainable AI & Human-in-the-Loop',

@@ -1,0 +1,50 @@
+# CrisisGrid city platform
+
+FastAPI owns operational decisions. Varuna and Chennai expose the same city description and district plan contracts. The models retain their original geography, identifiers, graph resolution and resource units.
+
+## Architecture and inventory
+
+| Subsystem | Authoritative inputs and execution | Consumers and scope |
+|---|---|---|
+| City adapters | `backend/services/city_service.py` registers a pack loader and planning operation per environment. Each loader projects the existing city registries into `backend/schemas/city.py`. | `GET /cities/varuna`, `GET /cities/chennai`. Each returns geography, hydrology description, facilities, district topology, stock, scenario configurations and source references. |
+| Varuna district | `config/scenarios/E1..E8.json`, `backend/ml/simulator.py`, five-minute zone progression, five zones and three warehouses. `state_manager.py` stores session inventory, road overrides and risk history. | `POST /simulation/start` returns a session ID. Send it to `POST /cities/varuna/plan`. The district graph has 12 edges including NH-27. |
+| Chennai pilot | Six Adyar-corridor zones, three depots, 19 routing edges and four configured historical or stress snapshots. `backend/chennai/engine.py` converts the city inputs into model features and depot-to-zone costs. | `POST /cities/chennai/plan` takes a scenario ID, rainfall scale, closures and unavailable depots. With `?benchmark=true` the pilot screen receives the risk evaluation, MILP plan and comparison from the same scenario run. |
+| Risk and district allocation | `backend/ml` performs feature extraction, saved-pipeline inference, classification and ranking. City demand estimators retain their different resource formulas. Both adapters call `backend/optimization/solver.py` for constrained SciPy MILP allocation using NetworkX routes. | Passing the previous plan snapshot returns a ReplanEvent covering invalidated routes, reroutes, quantity changes, additions and removals. City and session/scenario IDs must match. Both plan responses include risk, solver status, canonical recommendations and native dispatch diagnostics. Existing simulation, risk, dispatch, experiment and Chennai endpoints still operate. |
+| Detailed Varuna simulation | Four A–D scenarios and five guided DRADI stages. The Node worker launched by `backend/services/detail_service.py` runs the original TypeScript step function, demand estimator, eligible-unit matcher, warehouse shipments, Dijkstra and replanning code. | `POST /cities/varuna/twin/step`, `/cities/varuna/dradi`, `/cities/varuna/routes` and `/cities/varuna/tactical`. These operate on explicit snapshots. Twin rendering and live DRADI now share bridge failures and manual edge overrides. |
+| GIS and inventory | Varuna's spatial registry includes a 24-node schematic network and a separate detailed 73-node, 97-edge network. Buildings, drainage and bridges retain their asset IDs. Chennai uses GCC-derived geometry, WGS84 display coordinates and a SQLite pilot catalogue. | Detailed dispatch uses the 97-edge graph. The Chennai map's 15-zone illustration has six operational pilot zones. GIS centrelines, schematic edges and district solver edges have distinct meanings. |
+| React and Three.js | React retains controls, the latest returned snapshot, map selection, presentation, replay, mission acknowledgements and local visual water fields. API clients consume server risk, demand, allocation, route and replan results. | District sessions and twin scenarios have independent clocks. Guided stages and recorded mission replay are synthetic exercises. Legacy replay helpers retain the original authored narrative. |
+| Experiments and storage | `backend/experiments` runs seeded scenarios, records allocations and verifies simulation, prediction and dispatch invariants. `backend/optimization/benchmark.py` executes two heuristics and MILP on matched district inputs. | `reports/baseline_comparison.json` and its companion dispatch and metrics files were regenerated. Previously saved E1–E8 experiment directories retain their original scoring vintage. |
+
+### Conflicting sources found
+
+The original allocation screen solved DRADI locally and produced comparison rows by offsetting its summary. The shared React context also ran a different dispatch heuristic with fixed outcome metrics, while district views fetched Python MILP results. The active decision views now request the backend. The presentation's fixed solver comparison has been replaced by session metrics.
+
+Varuna district inventory is category stock. Detailed DRADI inventory includes individual callsigns and divisible shipments. Tactical inventory includes SKUs and a DELTA area. IDs such as W1 are meaningful within their registry, while capacities and graph nodes differ across these models. The city pack exposes district stock and points to the detailed data sources. The legacy Python tactical API retains its original SKU request and response contract. Callers should use the detailed Varuna endpoints to reproduce the tactical screen.
+
+The Chennai database, Python pilot configuration and simplified GIS layers represent different data products. The operational graph and scenario stock come from the pilot configuration. SQLite contains the catalogue and extracted spatial features. Neither the Chennai ingestion path nor its source datasets were replaced.
+
+## Scientific changes
+
+For the district model, the priority score is now `round(clip(predicted_future_impact, 0, 100), 2)`. Thresholds, forecast horizon, feature pipeline, trained regressor and supervised target are retained. The target includes flood depth, exposure, infrastructure disruption, evacuation and response capacity. The ranking layer previously added exposure, roads, hospital capacity and shelter capacity again. The change removes that explicit second weighting. Correlations among components of the original synthetic target still exist.
+
+Chennai now divides its risk score by 100 before passing priority to the shared MILP objective. The solver clips its input to [0, 1], so the old scale flattened otherwise different priorities. The model remains trained on Varuna trajectories. Chennai scenario performance has no external impact-label validation.
+
+The DRADI table executes four policies from independent inputs. The first visits zones in ID order and selects nearest feasible resources. The second visits priority tiers and removes the unit and commodity fairness caps. The static comparator retains the previous assignments on a disruption, or builds a dry-route plan for a standalone snapshot. The dynamic policy uses the existing capped allocator and stability preference. The warehouse algorithm greedily selects the shortest feasible shipment routes.
+
+The table measures critical fulfillment as the mean delivered fraction of critical requests. Weighted unmet demand sums each request's unserved fraction times its priority weight (1–4). Fairness dispersion is the range of mean unmet fractions across zones. Route feasibility counts paths still traversable on the observed graph. Mean arrival time uses delivered assignments and the live path costs. An empty denominator displays a dash.
+
+Chennai's static equal-share comparator now spends each depot's dispatch slots, respects discrete units, and checks the original dry path against the current road network. A newly faster alternative alone does not invalidate that path. The benchmark uses the same scaled demand and enabled depots as the MILP. Chennai's legacy total-unit fulfillment aggregates unlike resource units and is sensitive to commodity volume.
+
+## Contracts and operation
+
+`backend/schemas/city.py` defines Observation, Incident, Zone, Infrastructure, Resource, Depot, Vehicle, RoadEdge, Assignment, Recommendation and ReplanEvent. Resolve IDs within the enclosing city and network. Road lengths use kilometres, closure thresholds use centimetres, travel times use minutes, and quantities use the resource's declared unit. Native replay and detail payloads retain their existing field names for compatibility.
+
+Run the Python requirements and the repository's Node dependencies on the FastAPI host. Detailed Varuna requests use `node --import tsx` from the project root. Use `npm ci` with development dependencies included. Start `python -m uvicorn backend.main:app --port 8000` and `npm run dev`. The frontend reads `VITE_API_BASE_URL` and defaults to local port 8000. City schemas and request examples can be inspected in FastAPI's `/docs`.
+
+## Verification and remaining limits
+
+- The pre-change suite passed 27 Python tests and all three TypeScript validation scripts.
+- The Python regression suite now also checks pack references and plan outputs for both cities, the exact E1 flood depths after six steps, duplicate risk weighting, measured DRADI shortfalls, a depot outage, the tactical worker, and the B2 detour. The Chennai combined-response test disables every depot at 1.4× rainfall and verifies equal unserved demand for both policies.
+- `scripts/testVarunaPlanning.ts` compares all four worker-driven twin scenarios with the preserved function and exercises all five guided stages. `validateVarunaSpatial.ts`, `validateInfrastructure.ts` and `testDigitalTwinAcceptance.ts` cover geography, identity, connectivity, timing, controls and reproducibility. B2 failure changes the W3–H1 route from 20.7 to 46.3 minutes via B1.
+- The regenerated E1 district benchmark measured normalized fulfillment of 7.98% for MILP and 36.24% for nearest warehouse. The MILP objective includes priority-weighted unmet quantities and travel penalties. The reported fulfillment statistic averages fulfillment across nonempty zone/resource demands.
+- The detailed worker starts a Node process per request. Throughput under concurrent operators has not been benchmarked. District sessions remain in memory, and tactical mission acknowledgements remain local to the view. This phase supplies no live Chennai telemetry, model recalibration, or production dispatch authorization.

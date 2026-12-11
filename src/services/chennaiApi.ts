@@ -1,3 +1,4 @@
+import type { PlanSnapshot, ReplanEvent } from './cityPlan';
 import { apiRequest } from './apiClient';
 
 export interface ChennaiZoneMeta {
@@ -276,10 +277,16 @@ export async function optimizeChennaiDispatchApi(params: {
   closed_roads?: string[];
   unavailable_depots?: string[];
 }): Promise<ChennaiDispatchResponse> {
-  return apiRequest<ChennaiDispatchResponse>('/chennai/dispatch/optimize', {
+  return apiRequest<{dispatch:ChennaiDispatchResponse}>('/cities/chennai/plan', {
     method: 'POST',
     body: JSON.stringify(params),
-  });
+  }).then(result => result.dispatch);
+}
+
+export function analyzeChennaiApi(params: Parameters<typeof optimizeChennaiDispatchApi>[0] & {previous?:PlanSnapshot}) {
+  return apiRequest<PlanSnapshot & {replan_event:ReplanEvent | null; dispatch:ChennaiDispatchResponse; risk:ChennaiRiskResponse; benchmark:ChennaiBenchmarkResponse}>(
+    '/cities/chennai/plan?benchmark=true', {method:'POST', body:JSON.stringify(params)}
+  );
 }
 
 export async function runChennaiBenchmarkApi(params: {

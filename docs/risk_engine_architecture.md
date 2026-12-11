@@ -1,5 +1,7 @@
 # CrisisGrid — Risk Engine Architecture (Phase 1 Audit & Design)
 
+Historical design record. The current city adapters and forecast-only ranking are documented in [City platform](CITY_PLATFORM.md).
+
 ## 1. Executive Summary
 
 CrisisGrid is a simulation-driven disaster-response decision-intelligence prototype for the synthetic **Varuna District** (`Z1`–`Z5`, mapped in the frontend to `zone-a`, `zone-h`, `zone-b`, `zone-c`, `zone-e`). Previously, zone prioritization was computed directly in the browser via an embedded weighted-sum heuristic (`calculatePriorityScore` in `src/simulation/engine.ts`).

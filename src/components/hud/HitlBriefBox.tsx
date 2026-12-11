@@ -118,7 +118,7 @@ export const HitlBriefBox: React.FC<HitlBriefBoxProps> = ({
                     <span className="text-emerald-300">{plan.backupEtaLabel}</span>
                   </div>
                   <div className="text-[9.5px] text-cyan-200">
-                    Qty: {plan.proposedQuantity} · Risk Reduction: -{plan.projectedRiskReductionPct}%
+                    Qty: {plan.proposedQuantity}
                   </div>
                 </div>
 

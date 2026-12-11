@@ -34,7 +34,7 @@ export const SYNTHETIC_DEMO_STAGES: SyntheticDemoStage[] = [
     timeCode: 'T+20',
     title: 'First Optimal Allocation & Dispatch',
     narrative:
-      'DRADI estimates zone demands, filters capable units, solves discrete unit dispatch + Min-Cost Flow from W1/W2/W3, and computes shortest Dijkstra routes.',
+      'DRADI estimates zone demands, filters capable units, matches eligible units and allocates commodities from W1/W2/W3, and computes shortest Dijkstra routes.',
     rainfallMmHr: 118,
     unavailableWarehouses: [],
     failedBridges: [],
@@ -73,7 +73,7 @@ export const SYNTHETIC_DEMO_STAGES: SyntheticDemoStage[] = [
     timeCode: 'T+70',
     title: 'Revised Optimal Dispatch & Recovery',
     narrative:
-      'Revised plan stabilized with 0 hard-constraint violations. Critical demand prioritization and equity dispersion outperform static and greedy baselines.',
+      'Compare executed strategies after the warehouse and bridge disruptions.',
     rainfallMmHr: 110,
     unavailableWarehouses: ['W1'],
     failedBridges: ['B2'],

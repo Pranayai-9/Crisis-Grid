@@ -35,7 +35,7 @@ export const ForecastView: React.FC = () => {
             </h1>
           </div>
           <p className="text-xs text-slate-400 font-mono mt-1">
-            Catchment runoff projections &bull; 6-hour demand forecasting &bull; Capacity threshold warnings
+            Scripted six-hour Varuna exercise · scenario inputs and training directives
           </p>
         </div>
 
@@ -56,7 +56,7 @@ export const ForecastView: React.FC = () => {
           </div>
           <div className="text-3xl font-black text-white mt-2">{peakIncident} / hr</div>
           <div className="text-[11px] text-rose-400 mt-1 font-bold">
-            +69% increase from current baseline
+            {Math.round(100 * (peakIncident / forecastSeries[0].incidentVolume - 1))}% above the first exercise observation
           </div>
         </div>
 
@@ -67,7 +67,7 @@ export const ForecastView: React.FC = () => {
           </div>
           <div className="text-3xl font-black text-blue-400 mt-2">{peakWater.toFixed(1)} m</div>
           <div className="text-[11px] text-amber-400 mt-1">
-            +0.9m above official Danger Mark (4.8m)
+            {(peakWater - 4.8).toFixed(1)} m above the exercise threshold (4.8 m)
           </div>
         </div>
 
